@@ -77,6 +77,110 @@ function Invoke-NegativeCase {
 
 New-Item -ItemType Directory -Path $runRoot | Out-Null
 try {
+    # Exercise malformed data through the real repository gate, independently of coverage counts.
+    $evalContractCases = @(
+        @{
+            Name = "eval-output-root"
+            File = "evals.json"
+            Pattern = "Skill output evals must be a JSON object containing an evals array"
+            Mutate = { param($document) return ,@($document) }
+            ReplaceRoot = $true
+        },
+        @{
+            Name = "eval-output-containers"
+            File = "evals.json"
+            Pattern = "Skill output evals must be a JSON object containing an evals array"
+            Mutate = { param($document) $document.evals = $document.evals[0] }
+        },
+        @{
+            Name = "eval-output-case-object"
+            File = "evals.json"
+            Pattern = "Each output eval must be a JSON object"
+            Mutate = { param($document) $document.evals[0] = $true }
+        },
+        @{
+            Name = "eval-output-string-fields"
+            File = "evals.json"
+            Pattern = "Each output eval needs non-empty string prompt and expected_output fields"
+            Mutate = {
+                param($document)
+                $document.evals[0].prompt = $true
+                $document.evals[1].expected_output = " "
+                $document.evals[2].PSObject.Properties.Remove("prompt")
+            }
+        },
+        @{
+            Name = "eval-output-assertions-array"
+            File = "evals.json"
+            Pattern = "Each output eval needs a non-empty assertions array"
+            Mutate = {
+                param($document)
+                $document.evals[0].assertions = "not an array"
+                $document.evals[1].assertions = @()
+            }
+        },
+        @{
+            Name = "eval-output-assertion-values"
+            File = "evals.json"
+            Pattern = "Each output eval assertion must be a non-empty string"
+            Mutate = {
+                param($document)
+                $document.evals[0].assertions = @(@{ invalid = $true })
+                $document.evals[1].assertions = @(" ")
+            }
+        },
+        @{
+            Name = "eval-trigger-array"
+            File = "trigger-evals.json"
+            Pattern = "Skill trigger evals must be a JSON array"
+            Mutate = { param($document) $document = $document[0]; return $document }
+            ReplaceRoot = $true
+        },
+        @{
+            Name = "eval-trigger-case-object"
+            File = "trigger-evals.json"
+            Pattern = "Each trigger eval must be a JSON object"
+            Mutate = { param($document) $document[0] = $null }
+        },
+        @{
+            Name = "eval-trigger-query"
+            File = "trigger-evals.json"
+            Pattern = "Each trigger eval needs a non-empty string query"
+            Mutate = {
+                param($document)
+                $document[0].PSObject.Properties.Remove("query")
+                $document[1].query = " "
+                $document[2].query = $true
+            }
+        },
+        @{
+            Name = "eval-trigger-boolean"
+            File = "trigger-evals.json"
+            Pattern = "Each trigger eval should_trigger must be a JSON boolean"
+            Mutate = {
+                param($document)
+                foreach ($trigger in $document) { $trigger.should_trigger = ([string]$trigger.should_trigger).ToLowerInvariant() }
+            }
+        }
+    )
+    foreach ($evalContractCase in $evalContractCases) {
+        Invoke-NegativeCase -Name $evalContractCase.Name -ExpectedPattern $evalContractCase.Pattern -Mutate {
+            param($caseRoot)
+
+            foreach ($prefix in @("", "zh-CN/")) {
+                $path = Join-Path $caseRoot "${prefix}skills/rd-design/evals/$($evalContractCase.File)"
+                $document = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json -NoEnumerate
+                if ($evalContractCase.ReplaceRoot) {
+                    $document = & $evalContractCase.Mutate $document
+                }
+                else {
+                    & $evalContractCase.Mutate $document
+                }
+                Set-LfText -Path $path -Content (ConvertTo-Json -InputObject $document -Depth 30)
+            }
+        }
+    }
+
     Invoke-NegativeCase -Name "criterion-distribution" -ExpectedPattern "Each numbered Skill step must contain exactly one completion criterion" -Mutate {
         param($caseRoot)
 

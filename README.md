@@ -297,7 +297,15 @@ The validator checks common release blockers:
 - obvious secret leaks;
 - stale private/internal strings.
 
-The negative-test runner copies the current repository into verified system-temporary directories and proves that the real validator rejects thirty-two regression cases. In addition to Skill, mirror, evidence, global-rule, context, prompt, temporary-data, and platform-configuration cases, it covers the Codex schema/runtime-aligned configuration contract, cross-platform reasoning and durable-guidance governance, current-versus-archived GSD attribution, the explicit delivery-request boundary, Claude shared-import installation guards, Claude prompt invocation syntax, recommended model/MCP defaults, ordered environment-file exceptions, duplicate former rule sources, retired Cursor source roots, and CRLF line endings.
+The negative-test runner copies the current repository into verified system-temporary directories and proves that the real validator rejects forty-two regression cases. In addition to Skill, mirror, evidence, global-rule, context, prompt, temporary-data, and platform-configuration cases, it covers the Codex schema/runtime-aligned configuration contract, cross-platform reasoning and durable-guidance governance, current-versus-archived GSD attribution, the explicit delivery-request boundary, Claude shared-import installation guards, Claude prompt invocation syntax, recommended model/MCP defaults, ordered environment-file exceptions, duplicate former rule sources, retired Cursor source roots, CRLF line endings, and evaluation JSON containers and field types. Valid evaluation definitions are not evidence that a model executed them.
+
+When changing installation, packaging, or pilot persistence, also run the relevant offline behavior checks. They use isolated temporary destinations and do not install personal Skills, upload account content, or call the paid API:
+
+```powershell
+python scripts/test-skill-installation.py
+python scripts/test-skill-packaging.py
+python scripts/test-jev-pilot.py
+```
 
 Before publishing a release, also run the networked dynamic gate:
 
