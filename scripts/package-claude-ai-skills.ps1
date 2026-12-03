@@ -24,6 +24,29 @@ else {
     "skills"
 }
 $sourceRoot = [System.IO.Path]::GetFullPath((Join-Path $repoRoot $sourceRelative))
+$outputDir = Join-Path ([System.IO.Path]::GetFullPath($OutputRoot)) $Language
+
+function Assert-OutputSeparateFrom {
+    param([string]$InputRoot)
+    $inputPath = [IO.Path]::TrimEndingDirectorySeparator([IO.Path]::GetFullPath($InputRoot))
+    $outputPath = [IO.Path]::TrimEndingDirectorySeparator($outputDir)
+    $comparison = if ($IsWindows) { [StringComparison]::OrdinalIgnoreCase } else { [StringComparison]::Ordinal }
+    $separator = [IO.Path]::DirectorySeparatorChar
+    if ([string]::Equals($inputPath, $outputPath, $comparison) -or
+        $outputPath.StartsWith($inputPath.TrimEnd($separator) + $separator, $comparison) -or
+        $inputPath.StartsWith($outputPath.TrimEnd($separator) + $separator, $comparison)) {
+        throw 'Package output must not overlap canonical sources or the read-only synced input.'
+    }
+}
+
+Assert-OutputSeparateFrom (Join-Path $repoRoot 'skills')
+Assert-OutputSeparateFrom (Join-Path $repoRoot 'zh-CN/skills')
+for ($cursor = $outputDir; $cursor; $cursor = [IO.Path]::GetDirectoryName($cursor)) {
+    if ((Test-Path -LiteralPath $cursor) -and
+        ((Get-Item -LiteralPath $cursor -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw "Refusing linked package output path: $cursor"
+    }
+}
 
 $skillNames = @(
     "rd-requirement",
@@ -156,7 +179,11 @@ foreach ($name in $skillNames) {
     }
 }
 
-$commit = (git -C $repoRoot rev-parse HEAD).Trim()
+$commitOutput = git -C $repoRoot rev-parse --verify 'HEAD^{commit}'
+if ($LASTEXITCODE -ne 0) {
+    throw 'Cannot resolve the source commit; packaging requires an existing Git commit, including with -AllowDirty.'
+}
+$commit = ($commitOutput | Out-String).Trim()
 $dirty = @(git -C $repoRoot status --porcelain -- $sourceRelative)
 if ($LASTEXITCODE -ne 0) {
     throw "git status failed for $sourceRelative"
@@ -169,6 +196,7 @@ $selected = [System.Collections.Generic.List[object]]::new()
 $syncedPath = $null
 if ($Changed) {
     $syncedPath = if ($SyncedRoot) { (Resolve-Path -LiteralPath $SyncedRoot).Path } else { Resolve-SyncedRoot }
+    Assert-OutputSeparateFrom $syncedPath
 }
 foreach ($name in $skillNames) {
     $payload = Get-PayloadManifest -Root (Join-Path $sourceRoot $name)
@@ -191,13 +219,15 @@ foreach ($name in $skillNames) {
     }
 }
 
-$outputDir = Join-Path ([System.IO.Path]::GetFullPath($OutputRoot)) $Language
 [System.IO.Directory]::CreateDirectory($outputDir) | Out-Null
 # Clear only this script's own outputs so a stale archive is never mistaken for a pending upload.
-foreach ($name in $skillNames) {
-    Remove-Item -LiteralPath (Join-Path $outputDir "$name.zip") -Force -ErrorAction SilentlyContinue
+# Invalidate the old manifest first; a partial cleanup must never look like a complete package.
+foreach ($fileName in @('manifest.json') + @($skillNames | ForEach-Object { "$_.zip" })) {
+    $outputPath = Join-Path $outputDir $fileName
+    if (Test-Path -LiteralPath $outputPath) {
+        Remove-Item -LiteralPath $outputPath -Force -ErrorAction Stop
+    }
 }
-Remove-Item -LiteralPath (Join-Path $outputDir "manifest.json") -Force -ErrorAction SilentlyContinue
 
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 $fixedTime = [DateTimeOffset]::new(2000, 1, 1, 0, 0, 0, [TimeSpan]::Zero)

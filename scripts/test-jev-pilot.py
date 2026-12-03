@@ -5,6 +5,8 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -124,6 +126,68 @@ class PilotTests(unittest.TestCase):
 
     def test_redirects_are_not_followed(self):
         self.assertIsNone(pilot.NoRedirect().redirect_request(None, None, 302, "redirect", {}, "https://example.invalid"))
+
+    def test_request_identity_is_saved_before_call_and_existing_output_is_preserved(self):
+        run = {"sample_id": "S01", "request_sha256": "request-hash", "payload": {"questions": {}}}
+        with tempfile.TemporaryDirectory(prefix="jev-pilot-test-") as directory:
+            output = Path(directory) / "run.json"
+
+            def offline_call(payload, key):
+                record = json.loads(output.read_text(encoding="utf-8"))
+                self.assertEqual(record["planned_samples"][0]["request_sha256"], "request-hash")
+                self.assertEqual(record["in_flight"]["sample_id"], "S01")
+                self.assertEqual(record["in_flight"]["outcome"], "unknown")
+                return {"status": "completed"}
+
+            with patch.object(pilot, "prepare", return_value=("source-hash", [run])), \
+                    patch.object(pilot, "call", side_effect=offline_call) as call, \
+                    patch.dict(pilot.os.environ, {"TYPESAFE_API_KEY": "OFFLINE_SENTINEL"}), \
+                    patch.object(pilot.sys, "argv", ["pilot", "run", "--output", str(output)]), \
+                    patch("sys.stdout", new_callable=io.StringIO):
+                self.assertEqual(pilot.main(), 0)
+                completed = output.read_bytes()
+                self.assertNotIn("in_flight", json.loads(completed))
+                with self.assertRaises(FileExistsError):
+                    pilot.main()
+                self.assertEqual(call.call_count, 1)
+                self.assertEqual(output.read_bytes(), completed)
+
+    def test_process_exit_during_save_preserves_completed_calls_and_unknown_request(self):
+        # Exit inside serialization in a fresh process, after the first result was saved.
+        child = r'''
+import importlib.util, json, os, pathlib, sys
+from unittest.mock import patch
+spec = importlib.util.spec_from_file_location("pilot", sys.argv[1])
+p = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(p)
+runs = [{"sample_id": s, "payload": {"questions": {}}} for s in ("S01", "S02")]
+real_dump = json.dump
+def interrupted_dump(record, stream, *args, **kwargs):
+    if len(record.get("runs", [])) == 2:
+        stream.write('{"incomplete":')
+        stream.flush()
+        os.fsync(stream.fileno())
+        os._exit(91)
+    return real_dump(record, stream, *args, **kwargs)
+with patch.object(p, "prepare", return_value=("source-hash", runs)), \
+        patch.object(p, "call", return_value={"status": "completed"}), \
+        patch.object(p.json, "dump", side_effect=interrupted_dump), \
+        patch.dict(os.environ, {"TYPESAFE_API_KEY": "OFFLINE_SENTINEL"}), \
+        patch.object(sys, "argv", ["pilot", "run", "--output", sys.argv[2]]):
+    p.main()
+'''
+        with tempfile.TemporaryDirectory(prefix="jev-pilot-crash-test-") as directory:
+            output = Path(directory) / "run.json"
+            result = subprocess.run([sys.executable, "-c", child, str(Path(pilot.__file__)), str(output)],
+                                    capture_output=True, text=True, timeout=15)
+            self.assertEqual(result.returncode, 91, result.stderr)
+            self.assertIn("S01: completed", result.stdout)
+            record = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual([run["sample_id"] for run in record["runs"]], ["S01"])
+            self.assertEqual(record["runs"][0]["status"], "completed")
+            self.assertEqual(record["in_flight"]["sample_id"], "S02")
+            self.assertEqual(record["in_flight"]["outcome"], "unknown")
+            self.assertEqual(record["status"], "running")
 
 
 if __name__ == "__main__":

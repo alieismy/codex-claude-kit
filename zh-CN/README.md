@@ -218,7 +218,15 @@ pwsh ./scripts/validate.ps1
 pwsh ./scripts/test-validator.ps1
 ```
 
-Skill YAML/reference 和 Codex TOML/JSON Schema 门禁需要 Python 3.9+（以 `python` 或 `python3` 提供）及 `requirements-validation.txt` 中固定的依赖，建议安装到隔离环境。三十二项负向回归覆盖 Skill、镜像、证据、全局规则、上下文、提示词、临时数据与平台配置，以及 Codex Schema/运行基线一致的配置契约、跨平台推理与长期指引治理、GSD 当前/归档来源归属、明确交付编排请求边界、Claude 共享导入安装保护、Claude 提示词调用语法、推荐模型／MCP 默认值、按顺序生效的环境文件例外、旧规则源重复、已退役的 Cursor 源目录和 CRLF 行尾。
+Skill YAML/reference 和 Codex TOML/JSON Schema 门禁需要 Python 3.9+（以 `python` 或 `python3` 提供）及 `requirements-validation.txt` 中固定的依赖，建议安装到隔离环境。四十二项负向回归覆盖 Skill、镜像、证据、全局规则、上下文、提示词、临时数据与平台配置，以及 Codex Schema/运行基线一致的配置契约、跨平台推理与长期指引治理、GSD 当前/归档来源归属、明确交付编排请求边界、Claude 共享导入安装保护、Claude 提示词调用语法、推荐模型／MCP 默认值、按顺序生效的环境文件例外、旧规则源重复、已退役的 Cursor 源目录、CRLF 行尾和评测 JSON 容器与字段类型。评测定义有效不能证明模型实际执行过这些用例。
+
+修改安装、打包或试验持久化时，还应执行对应的离线行为检查。测试使用隔离临时目标，不安装个人 Skills、不上传账户内容、不调用付费 API：
+
+```powershell
+python scripts/test-skill-installation.py
+python scripts/test-skill-packaging.py
+python scripts/test-jev-pilot.py
+```
 
 公开发布前还必须执行联网动态门禁：
 

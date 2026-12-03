@@ -309,6 +309,15 @@ foreach ($skillRoot in $skillRoots) {
     Test-SkillFrontmatter -SkillRoot $skillRoot
 }
 
+function Test-EvalText {
+    param($Value)
+    # ConvertFrom-Json can turn a JSON timestamp string into DateTime. This
+    # predicate is only for parsed eval values: JSON has no native date type.
+    # Avoid requiring the DateKind parameter introduced in newer PowerShell.
+    return $Value -is [datetime] -or
+        ($Value -is [string] -and -not [string]::IsNullOrWhiteSpace($Value))
+}
+
 function Test-SkillEvals {
     param([string]$SkillRoot)
 
@@ -325,24 +334,56 @@ function Test-SkillEvals {
         }
 
         try {
-            $evals = Get-Content -LiteralPath $evalsPath -Raw | ConvertFrom-Json
-            $triggers = @(Get-Content -LiteralPath $triggerPath -Raw | ConvertFrom-Json)
+            # Preserve root arrays, including empty/singleton arrays, instead of accepting pipeline-unwrapped values.
+            $evals = Get-Content -LiteralPath $evalsPath -Raw | ConvertFrom-Json -NoEnumerate
+            $triggers = Get-Content -LiteralPath $triggerPath -Raw | ConvertFrom-Json -NoEnumerate
         }
         catch {
             Add-Failure "Invalid skill evaluation JSON in $($skillDirectory.FullName): $($_.Exception.Message)"
             continue
         }
 
-        if ($evals.skill_name -ne $skillDirectory.Name -or @($evals.evals).Count -lt 3) {
+        if ($evals -isnot [System.Management.Automation.PSCustomObject] -or
+            $evals.evals -isnot [array]) {
+            Add-Failure "Skill output evals must be a JSON object containing an evals array: $evalsPath"
+            continue
+        }
+        if ($evals.skill_name -isnot [string] -or $evals.skill_name -ne $skillDirectory.Name -or $evals.evals.Count -lt 3) {
             Add-Failure "Skill output evals must match the skill name and contain at least three cases: $evalsPath"
         }
-        foreach ($eval in @($evals.evals)) {
-            if (-not $eval.prompt -or -not $eval.expected_output -or @($eval.assertions).Count -lt 1) {
-                Add-Failure "Each output eval needs a prompt, expected output, and assertions: $evalsPath"
+        foreach ($eval in $evals.evals) {
+            if ($eval -isnot [System.Management.Automation.PSCustomObject]) {
+                Add-Failure "Each output eval must be a JSON object: $evalsPath"
+                continue
+            }
+            if (-not (Test-EvalText $eval.prompt) -or -not (Test-EvalText $eval.expected_output)) {
+                Add-Failure "Each output eval needs non-empty string prompt and expected_output fields: $evalsPath"
+            }
+            if ($eval.assertions -isnot [array] -or $eval.assertions.Count -lt 1) {
+                Add-Failure "Each output eval needs a non-empty assertions array: $evalsPath"
+            }
+            elseif (@($eval.assertions | Where-Object { -not (Test-EvalText $_) }).Count -gt 0) {
+                Add-Failure "Each output eval assertion must be a non-empty string: $evalsPath"
             }
         }
-        $positiveCount = @($triggers | Where-Object { $_.should_trigger -eq $true }).Count
-        $negativeCount = @($triggers | Where-Object { $_.should_trigger -eq $false }).Count
+        if ($triggers -isnot [array]) {
+            Add-Failure "Skill trigger evals must be a JSON array: $triggerPath"
+            continue
+        }
+        foreach ($trigger in $triggers) {
+            if ($trigger -isnot [System.Management.Automation.PSCustomObject]) {
+                Add-Failure "Each trigger eval must be a JSON object: $triggerPath"
+                continue
+            }
+            if (-not (Test-EvalText $trigger.query)) {
+                Add-Failure "Each trigger eval needs a non-empty string query: $triggerPath"
+            }
+            if ($trigger.should_trigger -isnot [bool]) {
+                Add-Failure "Each trigger eval should_trigger must be a JSON boolean: $triggerPath"
+            }
+        }
+        $positiveCount = @($triggers | Where-Object { $_.should_trigger -is [bool] -and $_.should_trigger -eq $true }).Count
+        $negativeCount = @($triggers | Where-Object { $_.should_trigger -is [bool] -and $_.should_trigger -eq $false }).Count
         if ($triggers.Count -lt 8 -or $positiveCount -lt 3 -or $negativeCount -lt 3) {
             Add-Failure "Trigger evals need at least eight cases, including three positive and three near-miss negative cases: $triggerPath"
         }

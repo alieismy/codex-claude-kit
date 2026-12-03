@@ -25,6 +25,8 @@ git diff --check
 
 Use Python 3.9+ and install the pinned validation dependencies in an isolated environment. The PowerShell gate invokes parser-backed Skill YAML/reference checks and offline Codex TOML/JSON-Schema validation; a missing parser dependency is a failed check, not an optional skip.
 
+For changes to installation, packaging, or pilot persistence, run the relevant behavioral suite from the [validation guide](README.md#validation). Include failure cases at the real script entry point; static string checks do not establish safe replacement, recovery, or evidence persistence.
+
 When changing the Codex schema snapshot, public config examples, or their compatibility claims, also run `pwsh ./scripts/validate-release.ps1` in an environment with network access and the matching Codex CLI. This dynamic release gate does not replace the ordinary repository checks.
 
 If you change MCP package versions, update `docs/compatibility.md` with:

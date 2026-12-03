@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import tempfile
 import time
 from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
@@ -218,6 +219,24 @@ def call(payload, key):
     return {"status": "error", "seconds": round(time.monotonic() - started, 3), "attempts": attempts}
 
 
+def save_snapshot(output, record):
+    """Replace only a complete, flushed snapshot; a torn write keeps the last one."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n",
+                                         dir=output.parent, prefix=output.name + ".", suffix=".tmp",
+                                         delete=False) as stream:
+            temporary = Path(stream.name)
+            json.dump(record, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, output)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("preview", "run"))
@@ -238,27 +257,30 @@ def main():
               "runner_sha256": digest(Path(__file__).read_bytes()), "python": sys.version.split()[0],
               "endpoint": ENDPOINT, "requested_model": MODEL, "question_catalog": CHECKS,
               "choice_criteria": POLICY, "blinding": "API receives selected synthetic inputs, response, and checks; no model labels, original grades, or expected labels.",
-              "planned_requests": len(runs), "runs": []}
-    # Keep every completed call if a later call or the process fails. No implicit resume/retry.
+              "planned_requests": len(runs),
+              "planned_samples": [{k: v for k, v in run.items() if k != "payload"} for run in runs],
+              "runs": []}
+    # Claim the destination exclusively before any request. Existing evidence is never replaced.
     with args.output.open("x", encoding="utf-8", newline="\n") as stream:
-        for run in runs:
-            result = call(run["payload"], key)
-            record["runs"].append({k: v for k, v in run.items() if k != "payload"} | result)
-            record["status"] = "partial" if result["status"] == "error" else "running"
-            stream.seek(0)
-            json.dump(record, stream, ensure_ascii=False, indent=2)
-            stream.write("\n")
-            stream.truncate()
-            stream.flush()
-            print(f"{run['sample_id']}: {result['status']}", flush=True)
-            if result["status"] == "error":
-                return 1
-        record["status"] = "completed"
-        record["finished_utc"] = datetime.now(timezone.utc).isoformat()
-        stream.seek(0)
         json.dump(record, stream, ensure_ascii=False, indent=2)
         stream.write("\n")
-        stream.truncate()
+        stream.flush()
+        os.fsync(stream.fileno())
+    for run in runs:
+        # A crash after this snapshot leaves the external outcome unknown. Do not resend it.
+        record["in_flight"] = {k: v for k, v in run.items() if k != "payload"} | {"outcome": "unknown"}
+        save_snapshot(args.output, record)
+        result = call(run["payload"], key)
+        record["runs"].append({k: v for k, v in run.items() if k != "payload"} | result)
+        record.pop("in_flight")
+        record["status"] = "partial" if result["status"] == "error" else "running"
+        save_snapshot(args.output, record)
+        print(f"{run['sample_id']}: {result['status']}", flush=True)
+        if result["status"] == "error":
+            return 1
+    record["status"] = "completed"
+    record["finished_utc"] = datetime.now(timezone.utc).isoformat()
+    save_snapshot(args.output, record)
     return 0
 
 
