@@ -309,6 +309,15 @@ foreach ($skillRoot in $skillRoots) {
     Test-SkillFrontmatter -SkillRoot $skillRoot
 }
 
+function Test-EvalText {
+    param($Value)
+    # ConvertFrom-Json can turn a JSON timestamp string into DateTime. This
+    # predicate is only for parsed eval values: JSON has no native date type.
+    # Avoid requiring the DateKind parameter introduced in newer PowerShell.
+    return $Value -is [datetime] -or
+        ($Value -is [string] -and -not [string]::IsNullOrWhiteSpace($Value))
+}
+
 function Test-SkillEvals {
     param([string]$SkillRoot)
 
@@ -347,14 +356,13 @@ function Test-SkillEvals {
                 Add-Failure "Each output eval must be a JSON object: $evalsPath"
                 continue
             }
-            if ($eval.prompt -isnot [string] -or [string]::IsNullOrWhiteSpace($eval.prompt) -or
-                $eval.expected_output -isnot [string] -or [string]::IsNullOrWhiteSpace($eval.expected_output)) {
+            if (-not (Test-EvalText $eval.prompt) -or -not (Test-EvalText $eval.expected_output)) {
                 Add-Failure "Each output eval needs non-empty string prompt and expected_output fields: $evalsPath"
             }
             if ($eval.assertions -isnot [array] -or $eval.assertions.Count -lt 1) {
                 Add-Failure "Each output eval needs a non-empty assertions array: $evalsPath"
             }
-            elseif (@($eval.assertions | Where-Object { $_ -isnot [string] -or [string]::IsNullOrWhiteSpace($_) }).Count -gt 0) {
+            elseif (@($eval.assertions | Where-Object { -not (Test-EvalText $_) }).Count -gt 0) {
                 Add-Failure "Each output eval assertion must be a non-empty string: $evalsPath"
             }
         }
@@ -367,7 +375,7 @@ function Test-SkillEvals {
                 Add-Failure "Each trigger eval must be a JSON object: $triggerPath"
                 continue
             }
-            if ($trigger.query -isnot [string] -or [string]::IsNullOrWhiteSpace($trigger.query)) {
+            if (-not (Test-EvalText $trigger.query)) {
                 Add-Failure "Each trigger eval needs a non-empty string query: $triggerPath"
             }
             if ($trigger.should_trigger -isnot [bool]) {

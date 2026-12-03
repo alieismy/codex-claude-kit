@@ -77,6 +77,24 @@ function Invoke-NegativeCase {
 
 New-Item -ItemType Directory -Path $runRoot | Out-Null
 try {
+    # Timestamp-valued JSON strings remain valid text, regardless of the parser's CLR representation.
+    $timestampRoot = Join-Path $runRoot 'eval-timestamp-strings'
+    Copy-RepositoryForCase -Destination $timestampRoot
+    foreach ($prefix in @('', 'zh-CN/')) {
+        $evalPath = Join-Path $timestampRoot "${prefix}skills/rd-design/evals/evals.json"
+        $evals = Get-Content -LiteralPath $evalPath -Raw | ConvertFrom-Json -NoEnumerate
+        $evals.evals += [pscustomobject]@{ id = 999; prompt = '2026-12-03T00:00:00Z'
+            expected_output = '2026-12-03T00:00:00Z'; assertions = @('2026-12-03T00:00:00Z') }
+        Set-LfText -Path $evalPath -Content (ConvertTo-Json -InputObject $evals -Depth 30)
+        $triggerPath = Join-Path $timestampRoot "${prefix}skills/rd-design/evals/trigger-evals.json"
+        $triggers = Get-Content -LiteralPath $triggerPath -Raw | ConvertFrom-Json -NoEnumerate
+        $triggers += [pscustomobject]@{ query = '2026-12-03T00:00:00Z'; should_trigger = $true }
+        Set-LfText -Path $triggerPath -Content (ConvertTo-Json -InputObject $triggers -Depth 30)
+    }
+    $timestampOutput = (& $pwshPath -NoProfile -File (Join-Path $timestampRoot 'scripts/validate.ps1') 2>&1 | Out-String)
+    if ($LASTEXITCODE -ne 0) { throw "Timestamp-valued JSON strings were rejected.`n$timestampOutput" }
+    Write-Host 'Validator positive case passed: timestamp strings in both languages.' -ForegroundColor Green
+
     # Exercise malformed data through the real repository gate, independently of coverage counts.
     $evalContractCases = @(
         @{
@@ -164,7 +182,11 @@ try {
         }
     )
     foreach ($evalContractCase in $evalContractCases) {
-        Invoke-NegativeCase -Name $evalContractCase.Name -ExpectedPattern $evalContractCase.Pattern -Mutate {
+        $expectedDiagnostics = foreach ($prefix in @('', 'zh-CN/')) {
+            $fixture = Join-Path (Join-Path $runRoot $evalContractCase.Name) "${prefix}skills/rd-design/evals/$($evalContractCase.File)"
+            [regex]::Escape("$($evalContractCase.Pattern): $fixture")
+        }
+        Invoke-NegativeCase -Name $evalContractCase.Name -ExpectedPattern $expectedDiagnostics -Mutate {
             param($caseRoot)
 
             foreach ($prefix in @("", "zh-CN/")) {
