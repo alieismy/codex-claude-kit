@@ -280,6 +280,9 @@ if (-not $Recover) {
     foreach ($canonical in $canonicalRoots) { Assert-SeparatePaths $backupSet $canonical }
     Assert-NoLinks $normalizedBackupRoot
 }
+if ($Recover -and -not (Test-Path -LiteralPath $destination -PathType Container)) {
+    throw "Recovery destination does not exist: $destination"
+}
 [IO.Directory]::CreateDirectory($destination) | Out-Null
 try {
     $installLock = [IO.File]::Open($lockPath, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)

@@ -125,7 +125,17 @@ function Move-Item {
         self.destination.mkdir()
         interrupted = self.invoke(script=self.interrupt_wrapper())
         self.assertNotEqual(interrupted.returncode, 0)
-        (self.root / "skills/rd-requirement/SKILL.md").write_text("new upstream", encoding="utf-8")
+        (self.root / "zh-CN/skills/rd-requirement/SKILL.md").write_text("new upstream", encoding="utf-8")
+        self.assert_success(self.invoke("-Recover"))
+        self.assertEqual(self.snapshot(), {})
+
+    def test_recovery_requires_an_existing_destination(self):
+        result = self.invoke("-Recover")
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("Recovery destination does not exist", result.stderr)
+        self.assertFalse(self.destination.exists())
+        self.assertFalse(self.backups.exists())
+        self.destination.mkdir()
         self.assert_success(self.invoke("-Recover"))
         self.assertEqual(self.snapshot(), {})
 
@@ -177,27 +187,44 @@ function Move-Item {
         self.assertEqual(before, self.snapshot())
         self.assertFalse((self.destination / ".rd-skills-operation.json").exists())
 
-    def test_failure_during_recursive_removal_never_leaves_a_partial_target(self):
+    def test_installation_never_recursively_removes_live_targets(self):
         self.assert_success(self.invoke())
-        before = self.snapshot()
         wrapper = self.root / "partial-removal.ps1"
         wrapper.write_text("""param($DestinationRoot, $BackupRoot)
 function Remove-Item {
     [CmdletBinding()] param($LiteralPath, [switch]$Recurse, [switch]$Force)
     if ($LiteralPath -eq (Join-Path $DestinationRoot 'rd-requirement')) {
-        Microsoft.PowerShell.Management\\Remove-Item -LiteralPath (Join-Path $LiteralPath 'SKILL.md') -Force
-        throw 'Injected interruption after partial directory removal'
+        Set-Content -LiteralPath (Join-Path $PSScriptRoot 'live-removal-reached') -Value 'reached'
+        throw 'Live target must be displaced intact, not recursively removed'
     }
     Microsoft.PowerShell.Management\\Remove-Item @PSBoundParameters
 }
 & (Join-Path $PSScriptRoot 'scripts/install-rd-skills.ps1') -Language zh-CN -DestinationRoot $DestinationRoot -BackupRoot $BackupRoot
 """, encoding="utf-8")
         result = self.invoke(script=wrapper)
-        if result.returncode:
-            self.assertEqual(before, self.snapshot(), result.stderr)
-        else:
-            # An implementation that avoids recursive target deletion may complete safely.
-            self.assert_success(self.invoke("-Language", "zh-CN", "-CheckOnly"))
+        self.assertFalse((self.root / "live-removal-reached").exists(), result.stderr)
+        self.assert_success(result)
+        self.assert_success(self.invoke("-Language", "zh-CN", "-CheckOnly"))
+
+    def test_stage_cleanup_failure_reports_error_without_rolling_back_verified_installation(self):
+        self.assert_success(self.invoke())
+        wrapper = self.root / "cleanup-failure.ps1"
+        wrapper.write_text("""param($DestinationRoot, $BackupRoot)
+function Remove-Item {
+    [CmdletBinding()] param($LiteralPath, [switch]$Recurse, [switch]$Force)
+    if ((Split-Path -Leaf $LiteralPath) -like '.rd-skills-stage-*') {
+        Set-Content -LiteralPath (Join-Path $PSScriptRoot 'cleanup-reached') -Value 'reached'
+        throw 'Injected stage cleanup failure'
+    }
+    Microsoft.PowerShell.Management\\Remove-Item @PSBoundParameters
+}
+& (Join-Path $PSScriptRoot 'scripts/install-rd-skills.ps1') -Language zh-CN -DestinationRoot $DestinationRoot -BackupRoot $BackupRoot
+""", encoding="utf-8")
+        result = self.invoke(script=wrapper)
+        self.assertTrue((self.root / "cleanup-reached").exists(), result.stdout + result.stderr)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Injected stage cleanup failure", result.stderr)
+        self.assert_success(self.invoke("-Language", "zh-CN", "-CheckOnly"))
 
     def test_same_destination_is_locked_across_processes(self):
         self.assert_success(self.invoke())
