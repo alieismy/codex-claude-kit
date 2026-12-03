@@ -108,7 +108,8 @@ pwsh -File ./scripts/package-claude-ai-skills.ps1 -Language zh-CN -Changed   # �
 ```
 
 - 脚本把所选语言的 canonical `skills/` 或 `zh-CN/skills/` 源打包到 `.tmp/local/claude-ai-skills/<language>/rd-*.zip`（已被忽略，可随时重新生成）：每个 Skill 一个压缩包，压缩包顶层是 Skill 文件夹，这是 claude.ai 的要求（[Create custom skills](https://claude.com/docs/skills/how-to)）。`evals/` 和 `agents/` 是仓库测试定义和 Codex 元数据，不打包。`manifest.json` 记录源提交和压缩包哈希。
-- 源目录存在未提交改动时脚本拒绝打包，使每次上传都能对应到提交；试验性打包可加 `-AllowDirty`。
+- 源目录存在未提交改动时脚本拒绝打包，使每次上传都能对应到提交；试验性打包可加 `-AllowDirty`，但仍必须能够解析源提交。该参数允许未提交的内容改动，不允许无效或尚无提交的 `HEAD`。
+- 输出必须与两棵权威语言源、只读同步输入相互分离；链接输出路径会被拒绝。脚本先使旧 manifest 失效，再删除托管压缩包；清理失败会报错退出。运行失败后，不应把残留 ZIP 当作完整上传集合，应解决报告的文件冲突后重新运行。
 - `-Changed` 将运行时载荷与 Claude Code 最近同步的副本比较，因此 Claude Code 必须以同一账户登录并开启技能同步。claude.ai 上传时会改写 `SKILL.md` frontmatter 的排版，因此比较时 `name` 和 `description` 按取值比较，其余内容逐字节比较。存在多个同步账户目录时，用 `-SyncedRoot` 指定。
 - 在 **Customize > Skills** 中逐个上传：选择 **+**，再选 **Create skill > Upload a skill**。每个 Skill 只保留一份：claude.ai 文档未说明上传同名 Skill 是否会替换原有版本，因此应删除或替换旧版本。下次同步后再运行 `-Changed`，输出 "nothing to upload" 只表示本地最近同步副本与源一致，不确认远端账户当前状态。
 - 每个环境只保留一个来源。项目 `.claude/skills/rd-*` 或个人 `~/.claude/skills/rd-*` 副本不会隐藏同步副本：两者都会加载，本地副本占用 `/rd-*`，同步副本仍可通过 `/anthropic-skills:rd-*` 使用。使用上传的 Skill 时，项目规则配方保持不复制 Skills，也不另行默认安装本地 fallback 副本。
