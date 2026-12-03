@@ -1,0 +1,237 @@
+"""Exercise the real installer in isolated directories; no personal installation is used."""
+
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+
+REPO = Path(__file__).resolve().parents[1]
+NAMES = sorted(p.name for p in (REPO / "skills").iterdir() if p.is_dir())
+PWSH = shutil.which("pwsh")
+
+
+class InstallationTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="codex-claude-kit-install-")
+        self.root = Path(self.temp.name).resolve()
+        self.addCleanup(self.temp.cleanup)
+        (self.root / "scripts").mkdir()
+        self.script = self.root / "scripts/install-rd-skills.ps1"
+        shutil.copyfile(REPO / "scripts/install-rd-skills.ps1", self.script)
+        for language in ("skills", "zh-CN/skills"):
+            for name in NAMES:
+                target = self.root / language / name / "SKILL.md"
+                target.parent.mkdir(parents=True)
+                target.write_text(f"{language}: {name}\n", encoding="utf-8")
+        self.destination = self.root / "installed"
+        self.backups = self.root / "backups"
+
+    def invoke(self, *args, script=None):
+        return subprocess.run(
+            [PWSH, "-NoProfile", "-File", str(script or self.script),
+             "-DestinationRoot", str(self.destination), "-BackupRoot", str(self.backups), *args],
+            capture_output=True, text=True, encoding="utf-8", timeout=45,
+        )
+
+    def assert_success(self, result):
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def snapshot(self):
+        return {str(p.relative_to(self.destination)): p.read_bytes()
+                for name in NAMES for p in (self.destination / name).rglob("*") if p.is_file()}
+
+    def interrupt_wrapper(self):
+        # Kill the actual child process after the first destination replacement.
+        # The production script contains no failure-injection flags.
+        wrapper = self.root / "interrupt.ps1"
+        wrapper.write_text("""param($DestinationRoot, $BackupRoot)
+function Move-Item {
+    [CmdletBinding()] param($LiteralPath, $Destination, [switch]$Force)
+    Microsoft.PowerShell.Management\\Move-Item @PSBoundParameters
+    if ((Split-Path -Leaf $Destination) -eq 'rd-requirement' -and
+        (Split-Path -Parent $Destination) -eq $DestinationRoot) {
+        Stop-Process -Id $PID -Force
+    }
+}
+& (Join-Path $PSScriptRoot 'scripts/install-rd-skills.ps1') -Language zh-CN -DestinationRoot $DestinationRoot -BackupRoot $BackupRoot
+""", encoding="utf-8")
+        return wrapper
+
+    def test_install_both_languages_check_and_preserve_unmanaged(self):
+        # Exercise the actual shipped nested payload as well as the small failure fixtures.
+        for language_root in ("skills", "zh-CN/skills"):
+            for name in NAMES:
+                shutil.copytree(REPO / language_root / name, self.root / language_root / name, dirs_exist_ok=True)
+        self.destination.mkdir()
+        sentinel = self.destination / "unmanaged.txt"
+        sentinel.write_text("keep", encoding="utf-8")
+        for language in ("en", "zh-CN"):
+            self.assert_success(self.invoke("-Language", language))
+            self.assert_success(self.invoke("-Language", language, "-CheckOnly"))
+        self.assertEqual(sentinel.read_text(), "keep")
+
+    def test_canonical_source_cannot_be_destination(self):
+        self.destination = self.root / "skills"
+        before = self.snapshot()
+        result = self.invoke("-Language", "zh-CN")
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertEqual(before, self.snapshot())
+
+    def test_check_only_can_compare_canonical_source_without_writes(self):
+        self.destination = self.root / "skills"
+        before = self.snapshot()
+        self.assert_success(self.invoke("-CheckOnly"))
+        self.assertEqual(before, self.snapshot())
+        self.assertFalse((self.destination / ".rd-skills-install.lock").exists())
+        self.assertFalse(self.backups.exists())
+
+    def test_backup_parent_can_contain_separate_source_and_destination_trees(self):
+        self.backups = self.root
+        self.assert_success(self.invoke())
+        self.assert_success(self.invoke("-CheckOnly"))
+        self.assertEqual(len(list(self.root.glob("rd-skills-*/manifest.sha256.json"))), 1)
+
+    def test_backup_cannot_be_inside_managed_tree(self):
+        self.assert_success(self.invoke())
+        before = self.snapshot()
+        self.backups = self.destination / NAMES[0] / "backups"
+        result = self.invoke("-Language", "zh-CN")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(before, self.snapshot())
+
+    def test_forced_termination_requires_explicit_persisted_recovery(self):
+        self.assert_success(self.invoke())
+        # Include an originally absent tree, so recovery must preserve absence too.
+        absent = self.destination / NAMES[-1]
+        self.assertTrue(absent.resolve().is_relative_to(self.root))
+        shutil.rmtree(absent)
+        before = self.snapshot()
+        interrupted = self.invoke(script=self.interrupt_wrapper())
+        self.assertNotEqual(interrupted.returncode, 0)
+        self.assertNotEqual(before, self.snapshot())
+        blocked = self.invoke("-Language", "zh-CN")
+        self.assertNotEqual(blocked.returncode, 0, "A restart silently accepted a partial installation")
+        self.assertIn("Recover", blocked.stdout + blocked.stderr)
+        self.assert_success(self.invoke("-Recover"))
+        self.assertEqual(before, self.snapshot())
+        self.assertFalse(absent.exists())
+        self.assert_success(self.invoke("-Recover"))
+
+    def test_recovery_preserves_original_absence_and_ignores_changed_source(self):
+        self.destination.mkdir()
+        interrupted = self.invoke(script=self.interrupt_wrapper())
+        self.assertNotEqual(interrupted.returncode, 0)
+        (self.root / "skills/rd-requirement/SKILL.md").write_text("new upstream", encoding="utf-8")
+        self.assert_success(self.invoke("-Recover"))
+        self.assertEqual(self.snapshot(), {})
+
+    def test_recovery_can_itself_be_interrupted_and_repeated(self):
+        self.assert_success(self.invoke())
+        before = self.snapshot()
+        wrapper = self.interrupt_wrapper()
+        self.assertNotEqual(self.invoke(script=wrapper).returncode, 0)
+        wrapper.write_text(wrapper.read_text(encoding="utf-8").replace("-Language zh-CN", "-Recover"), encoding="utf-8")
+        self.assertNotEqual(self.invoke(script=wrapper).returncode, 0)
+        self.assertTrue((self.destination / ".rd-skills-operation.json").exists())
+        self.assert_success(self.invoke("-Recover"))
+        self.assertEqual(before, self.snapshot())
+
+    def test_recovery_rejects_damaged_backup_before_changing_targets(self):
+        self.assert_success(self.invoke())
+        self.assertNotEqual(self.invoke(script=self.interrupt_wrapper()).returncode, 0)
+        record = json.loads((self.destination / ".rd-skills-operation.json").read_text(encoding="utf-8"))
+        backup = Path(record["backupSet"]) / "rd-requirement/SKILL.md"
+        backup.write_text("corrupt", encoding="utf-8")
+        interrupted = self.snapshot()
+        result = self.invoke("-Recover")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("backup verification failed", result.stderr)
+        self.assertEqual(interrupted, self.snapshot())
+        self.assertTrue((self.destination / ".rd-skills-operation.json").exists())
+
+    def test_recovery_refuses_to_overwrite_later_user_edit(self):
+        self.assert_success(self.invoke())
+        self.assertNotEqual(self.invoke(script=self.interrupt_wrapper()).returncode, 0)
+        (self.destination / "rd-requirement/SKILL.md").write_text("user edit", encoding="utf-8")
+        before = self.snapshot()
+        result = self.invoke("-Recover")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Recovery conflict", result.stderr)
+        self.assertEqual(before, self.snapshot())
+
+    def test_ordinary_failure_restores_previous_state(self):
+        self.assert_success(self.invoke())
+        before = self.snapshot()
+        wrapper = self.interrupt_wrapper()
+        wrapper.write_text(wrapper.read_text(encoding="utf-8").replace(
+            "function Move-Item {", "$global:failedOnce = $false\nfunction Move-Item {").replace(
+            "Stop-Process -Id $PID -Force",
+            "if (-not $global:failedOnce) { $global:failedOnce = $true; throw 'Injected replacement failure' }"), encoding="utf-8")
+        result = self.invoke(script=wrapper)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("restored and verified", result.stderr)
+        self.assertEqual(before, self.snapshot())
+        self.assertFalse((self.destination / ".rd-skills-operation.json").exists())
+
+    def test_failure_during_recursive_removal_never_leaves_a_partial_target(self):
+        self.assert_success(self.invoke())
+        before = self.snapshot()
+        wrapper = self.root / "partial-removal.ps1"
+        wrapper.write_text("""param($DestinationRoot, $BackupRoot)
+function Remove-Item {
+    [CmdletBinding()] param($LiteralPath, [switch]$Recurse, [switch]$Force)
+    if ($LiteralPath -eq (Join-Path $DestinationRoot 'rd-requirement')) {
+        Microsoft.PowerShell.Management\\Remove-Item -LiteralPath (Join-Path $LiteralPath 'SKILL.md') -Force
+        throw 'Injected interruption after partial directory removal'
+    }
+    Microsoft.PowerShell.Management\\Remove-Item @PSBoundParameters
+}
+& (Join-Path $PSScriptRoot 'scripts/install-rd-skills.ps1') -Language zh-CN -DestinationRoot $DestinationRoot -BackupRoot $BackupRoot
+""", encoding="utf-8")
+        result = self.invoke(script=wrapper)
+        if result.returncode:
+            self.assertEqual(before, self.snapshot(), result.stderr)
+        else:
+            # An implementation that avoids recursive target deletion may complete safely.
+            self.assert_success(self.invoke("-Language", "zh-CN", "-CheckOnly"))
+
+    def test_same_destination_is_locked_across_processes(self):
+        self.assert_success(self.invoke())
+        before = self.snapshot()
+        wrapper = self.root / "locked.ps1"
+        wrapper.write_text("""param($DestinationRoot, $BackupRoot)
+$lock = [IO.File]::Open((Join-Path $DestinationRoot '.rd-skills-install.lock'), 'Open', 'ReadWrite', 'None')
+try {
+    & pwsh -NoProfile -File (Join-Path $PSScriptRoot 'scripts/install-rd-skills.ps1') -Language zh-CN -DestinationRoot $DestinationRoot -BackupRoot $BackupRoot
+    exit $LASTEXITCODE
+} finally { $lock.Dispose() }
+""", encoding="utf-8")
+        result = self.invoke(script=wrapper)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("destination lock", result.stderr)
+        self.assertEqual(before, self.snapshot())
+
+    def test_linked_destination_is_rejected(self):
+        real = self.root / "actual"
+        real.mkdir()
+        if os.name == "nt":
+            # Windows junctions do not require symbolic-link privilege.
+            wrapper = self.root / "link.ps1"
+            wrapper.write_text("param($Link, $Target)\nNew-Item -ItemType Junction -Path $Link -Target $Target\n", encoding="utf-8")
+            result = subprocess.run([PWSH, "-NoProfile", "-File", str(wrapper), str(self.destination), str(real)],
+                                    capture_output=True, text=True, timeout=15)
+            self.assertEqual(result.returncode, 0, result.stderr)
+        else:
+            self.destination.symlink_to(real, target_is_directory=True)
+        result = self.invoke()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("linked installation path", result.stderr)
+        self.assertEqual(list(real.iterdir()), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

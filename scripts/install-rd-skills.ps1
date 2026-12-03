@@ -7,7 +7,10 @@ param(
 
     [string]$BackupRoot = (Join-Path ([Environment]::GetFolderPath("UserProfile")) ".agents/backups"),
 
-    [switch]$CheckOnly
+    [switch]$CheckOnly,
+
+    # Explicitly restore an interrupted operation from its persisted, verified backup.
+    [switch]$Recover
 )
 
 $ErrorActionPreference = "Stop"
@@ -36,10 +39,42 @@ $skillNames = @(
 function Get-NormalizedFullPath {
     param([Parameter(Mandatory)][string]$Path)
 
-    return [System.IO.Path]::GetFullPath($Path).TrimEnd(
-        [System.IO.Path]::DirectorySeparatorChar,
-        [System.IO.Path]::AltDirectorySeparatorChar
-    )
+    return [System.IO.Path]::TrimEndingDirectorySeparator([System.IO.Path]::GetFullPath($Path))
+}
+
+$pathComparison = if ($IsWindows) { [StringComparison]::OrdinalIgnoreCase } else { [StringComparison]::Ordinal }
+
+function Test-WithinPath {
+    param([string]$Path, [string]$Root)
+    return [string]::Equals($Path, $Root, $pathComparison) -or
+        $Path.StartsWith($Root.TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar, $pathComparison)
+}
+
+function Assert-NoLinks {
+    param([string]$Path, [switch]$Recurse)
+    $cursor = $Path
+    while ($cursor) {
+        if (Test-Path -LiteralPath $cursor) {
+            if ((Get-Item -LiteralPath $cursor -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+                throw "Refusing linked installation path: $cursor"
+            }
+        }
+        $cursor = [IO.Path]::GetDirectoryName($cursor)
+    }
+    if ($Recurse -and (Test-Path -LiteralPath $Path)) {
+        foreach ($item in Get-ChildItem -LiteralPath $Path -Force -Recurse) {
+            if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+                throw "Refusing linked Skill payload: $($item.FullName)"
+            }
+        }
+    }
+}
+
+function Assert-SeparatePaths {
+    param([string]$First, [string]$Second)
+    if ((Test-WithinPath $First $Second) -or (Test-WithinPath $Second $First)) {
+        throw "Installation, backup, and canonical source paths must not overlap: $First ; $Second"
+    }
 }
 
 function Get-SafeSkillPath {
@@ -55,7 +90,7 @@ function Get-SafeSkillPath {
     $normalizedRoot = Get-NormalizedFullPath -Path $Root
     $candidate = Get-NormalizedFullPath -Path (Join-Path $normalizedRoot $Name)
     $expected = [System.IO.Path]::Combine($normalizedRoot, $Name)
-    if (-not [string]::Equals($candidate, $expected, [System.StringComparison]::OrdinalIgnoreCase)) {
+    if (-not [string]::Equals($candidate, $expected, $pathComparison)) {
         throw "Refusing unexpected Skill path: $candidate"
     }
 
@@ -68,6 +103,7 @@ function Get-TreeManifest {
     if (-not (Test-Path -LiteralPath $Root -PathType Container)) {
         throw "Missing Skill directory: $Root"
     }
+    Assert-NoLinks -Path $Root -Recurse
 
     $manifest = @{}
     foreach ($file in Get-ChildItem -LiteralPath $Root -Recurse -File -Force) {
@@ -111,167 +147,236 @@ function Compare-SkillTree {
     return @($differences)
 }
 
-foreach ($name in $skillNames) {
-    $source = Get-SafeSkillPath -Root $sourceRoot -Name $name
-    if (-not (Test-Path -LiteralPath $source -PathType Container)) {
-        throw "Missing source Skill: $source"
+function Test-Manifest {
+    param([hashtable]$Expected, [string]$Tree)
+    if (-not (Test-Path -LiteralPath $Tree -PathType Container)) { return $false }
+    $actual = Get-TreeManifest $Tree
+    if ($actual.Count -ne $Expected.Count) { return $false }
+    foreach ($key in $Expected.Keys) {
+        if (-not $actual.ContainsKey($key) -or $actual[$key] -ne $Expected[$key]) { return $false }
+    }
+    return $true
+}
+
+function Write-Operation {
+    param([hashtable]$Record, [string]$Path)
+    $temporary = "$Path.$([guid]::NewGuid().ToString('N')).tmp"
+    try {
+        $bytes = [Text.Encoding]::UTF8.GetBytes(($Record | ConvertTo-Json -Depth 10) + "`n")
+        $stream = [IO.File]::Open($temporary, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
+        try { $stream.Write($bytes); $stream.Flush($true) } finally { $stream.Dispose() }
+        [IO.File]::Move($temporary, $Path, $true)
+    }
+    finally {
+        if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary -Force }
     }
 }
 
-$destination = Get-NormalizedFullPath -Path $DestinationRoot
+function Restore-Operation {
+    param([hashtable]$Record)
+    # Validate every recovery input before removing any destination content.
+    if ($Record.version -ne 1 -or $Record.id -notmatch '^[a-f0-9]{32}$' -or
+        $Record.destination -ne $destination -or $Record.originals -isnot [hashtable] -or
+        $Record.replacements -isnot [hashtable] -or $Record.touched -isnot [array] -or
+        $Record.status -notin @('replacing', 'restored', 'completed')) {
+        throw 'Invalid installation recovery record; no automatic recovery was performed.'
+    }
+    $expectedStage = Join-Path ([IO.Path]::GetDirectoryName($destination)) ".rd-skills-stage-$($Record.id)"
+    if ($Record.backupSet -isnot [string] -or
+        $Record.backupSet -ne (Get-NormalizedFullPath $Record.backupSet) -or
+        $Record.stageRoot -ne $expectedStage -or
+        (Split-Path -Leaf $Record.backupSet) -ne "rd-skills-$($Record.id)") {
+        throw 'Unexpected recovery paths; no automatic recovery was performed.'
+    }
+    Assert-SeparatePaths $destination $Record.backupSet
+    Assert-NoLinks $Record.backupSet -Recurse
+    Assert-NoLinks $Record.stageRoot -Recurse
+    foreach ($canonical in $canonicalRoots) { Assert-SeparatePaths $Record.backupSet $canonical }
+    foreach ($name in @($Record.originals.Keys) + @($Record.replacements.Keys) + @($Record.touched)) {
+        if ($name -notin $skillNames) { throw "Unmanaged recovery Skill: $name" }
+    }
+    foreach ($name in $Record.originals.Keys) {
+        $backup = Get-SafeSkillPath $Record.backupSet $name
+        if (-not (Test-Manifest $Record.originals[$name] $backup)) {
+            throw "Recovery backup verification failed: $name. Retain the operation and repair the backup before recovery."
+        }
+    }
+    if ($Record.status -eq 'replacing') {
+        foreach ($name in $Record.touched) {
+            $target = Get-SafeSkillPath $destination $name
+            if ((Test-Path -LiteralPath $target) -and
+                -not (Test-Manifest $Record.replacements[$name] $target) -and
+                -not ($Record.originals.ContainsKey($name) -and (Test-Manifest $Record.originals[$name] $target))) {
+                throw "Recovery conflict in $name; destination differs from both recorded trees. Preserve it and resolve manually."
+            }
+        }
+        [IO.Directory]::CreateDirectory($Record.stageRoot) | Out-Null
+        foreach ($name in $Record.touched) {
+            $target = Get-SafeSkillPath $destination $name
+            if ($Record.originals.ContainsKey($name) -and (Test-Manifest $Record.originals[$name] $target)) { continue }
+            $restoreStage = Join-Path $Record.stageRoot "restore-$name"
+            if (Test-Path -LiteralPath $restoreStage) { Remove-Item -LiteralPath $restoreStage -Recurse -Force }
+            if ($Record.originals.ContainsKey($name)) {
+                Copy-Item -LiteralPath (Get-SafeSkillPath $Record.backupSet $name) -Destination $restoreStage -Recurse
+                if (-not (Test-Manifest $Record.originals[$name] $restoreStage)) { throw "Recovery staging verification failed: $name" }
+            }
+            if (Test-Path -LiteralPath $target) {
+                # Move the complete tree aside; interruption during recursive deletion is not recoverable by a full-tree hash.
+                $discard = Join-Path $Record.stageRoot "discard-$name-$([guid]::NewGuid().ToString('N'))"
+                Move-Item -LiteralPath $target -Destination $discard
+            }
+            if ($Record.originals.ContainsKey($name)) { Move-Item -LiteralPath $restoreStage -Destination $target }
+        }
+        foreach ($name in $Record.touched) {
+            $target = Get-SafeSkillPath $destination $name
+            if ($Record.originals.ContainsKey($name)) {
+                if (-not (Test-Manifest $Record.originals[$name] $target)) { throw "Recovery verification failed: $name" }
+            }
+            elseif (Test-Path -LiteralPath $target) { throw "Recovery failed to restore absence: $name" }
+        }
+        $Record.status = 'restored'
+        Write-Operation $Record $operationPath
+    }
+    Write-Operation $Record (Join-Path $Record.backupSet 'operation.json')
+    if (Test-Path -LiteralPath $Record.stageRoot) { Remove-Item -LiteralPath $Record.stageRoot -Recurse -Force }
+    Remove-Item -LiteralPath $operationPath -Force
+}
+
+if ($CheckOnly -and $Recover) { throw '-CheckOnly and -Recover are mutually exclusive.' }
+$destination = Get-NormalizedFullPath $DestinationRoot
+$canonicalRoots = @((Get-NormalizedFullPath (Join-Path $repoRoot 'skills')), (Get-NormalizedFullPath (Join-Path $repoRoot 'zh-CN/skills')))
+Assert-NoLinks $destination
+$operationPath = Join-Path $destination '.rd-skills-operation.json'
+$lockPath = Join-Path $destination '.rd-skills-install.lock'
+Assert-NoLinks $operationPath
+Assert-NoLinks $lockPath
+foreach ($name in $skillNames) { Assert-NoLinks (Get-SafeSkillPath $destination $name) -Recurse }
 
 if ($CheckOnly) {
-    $failures = [System.Collections.Generic.List[string]]::new()
-    foreach ($name in $skillNames) {
-        $source = Get-SafeSkillPath -Root $sourceRoot -Name $name
-        $target = Get-SafeSkillPath -Root $destination -Name $name
-        foreach ($difference in Compare-SkillTree -Source $source -Target $target) {
-            $failures.Add("$name - $difference")
+    if (Test-Path -LiteralPath $operationPath) { throw 'Pending installation operation; run with -Recover before checking or installing.' }
+    $readLock = $null
+    try {
+        if (Test-Path -LiteralPath $lockPath) {
+            $readLock = [IO.File]::Open($lockPath, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::None)
         }
-    }
-
-    if ($failures.Count -gt 0) {
-        Write-Host "RD Skill installation differs from the $Language source:" -ForegroundColor Red
-        foreach ($failure in $failures) {
-            Write-Host " - $failure" -ForegroundColor Red
+        $failures = foreach ($name in $skillNames) {
+            foreach ($difference in Compare-SkillTree (Get-SafeSkillPath $sourceRoot $name) (Get-SafeSkillPath $destination $name)) {
+                "$name - $difference"
+            }
         }
-        exit 1
+        if ($failures) { throw "RD Skill installation differs from the $Language source: $($failures -join '; ')" }
+        Write-Host "RD Skill installation matches all nine $Language source trees." -ForegroundColor Green
     }
-
-    Write-Host "RD Skill installation matches all nine $Language source trees." -ForegroundColor Green
+    finally { if ($readLock) { $readLock.Dispose() } }
     exit 0
 }
 
-[System.IO.Directory]::CreateDirectory($destination) | Out-Null
-$normalizedBackupRoot = Get-NormalizedFullPath -Path $BackupRoot
-[System.IO.Directory]::CreateDirectory($normalizedBackupRoot) | Out-Null
-$stamp = Get-Date -Format "yyyyMMdd-HHmmss-fff"
-$backupSet = Join-Path $normalizedBackupRoot "rd-skills-$stamp"
-[System.IO.Directory]::CreateDirectory($backupSet) | Out-Null
-
-$backedUp = [System.Collections.Generic.List[string]]::new()
+foreach ($canonical in $canonicalRoots) { Assert-SeparatePaths $destination $canonical }
+$normalizedBackupRoot = Get-NormalizedFullPath $BackupRoot
+if (-not $Recover) {
+    $id = [guid]::NewGuid().ToString('N')
+    $backupSet = Join-Path $normalizedBackupRoot "rd-skills-$id"
+    Assert-SeparatePaths $destination $backupSet
+    foreach ($canonical in $canonicalRoots) { Assert-SeparatePaths $backupSet $canonical }
+    Assert-NoLinks $normalizedBackupRoot
+}
+[IO.Directory]::CreateDirectory($destination) | Out-Null
 try {
+    $installLock = [IO.File]::Open($lockPath, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+}
+catch { throw 'Another installer/check holds this destination lock, or the lock is inaccessible; installation was not started.' }
+
+$stageRoot = $null
+try {
+    if (Test-Path -LiteralPath $operationPath) {
+        if (-not $Recover) { throw 'Pending installation operation; run with -Recover before checking or installing.' }
+        $record = Get-Content -LiteralPath $operationPath -Raw | ConvertFrom-Json -AsHashtable
+        Restore-Operation $record
+        Write-Host "Recovered the recorded operation ($($record.status)); verified backup retained: $($record.backupSet)" -ForegroundColor Green
+        exit 0
+    }
+    if ($Recover) {
+        Write-Host 'No pending installation operation; nothing to recover.'
+        exit 0
+    }
+    $stageRoot = Join-Path ([IO.Path]::GetDirectoryName($destination)) ".rd-skills-stage-$id"
+    [IO.Directory]::CreateDirectory($backupSet) | Out-Null
+    [IO.Directory]::CreateDirectory($stageRoot) | Out-Null
+    $record = @{ version = 1; id = $id; destination = $destination; backupSet = $backupSet; stageRoot = $stageRoot
+        language = $Language; status = 'replacing'; originals = @{}; replacements = @{}; touched = @() }
+    # Finish and verify all backups and staged trees before publishing the recovery record.
     foreach ($name in $skillNames) {
-        $target = Get-SafeSkillPath -Root $destination -Name $name
+        $source = Get-SafeSkillPath $sourceRoot $name
+        $target = Get-SafeSkillPath $destination $name
+        $stage = Get-SafeSkillPath $stageRoot $name
+        $record.replacements[$name] = Get-TreeManifest $source
+        Copy-Item -LiteralPath $source -Destination $stage -Recurse
+        if (-not (Test-Manifest $record.replacements[$name] $stage)) { throw "Staging verification failed: $name" }
         if (Test-Path -LiteralPath $target) {
-            $backupTarget = Get-SafeSkillPath -Root $backupSet -Name $name
-            Copy-Item -LiteralPath $target -Destination $backupTarget -Recurse
-            $backedUp.Add($name)
+            $record.originals[$name] = Get-TreeManifest $target
+            $backup = Get-SafeSkillPath $backupSet $name
+            Copy-Item -LiteralPath $target -Destination $backup -Recurse
+            if (-not (Test-Manifest $record.originals[$name] $backup)) { throw "Backup verification failed: $name" }
         }
     }
-
-    foreach ($name in $backedUp) {
-        $original = Get-SafeSkillPath -Root $destination -Name $name
-        $backup = Get-SafeSkillPath -Root $backupSet -Name $name
-        $backupDifferences = @(Compare-SkillTree -Source $original -Target $backup)
-        if ($backupDifferences.Count -gt 0) {
-            throw "Backup verification failed for $name`: $($backupDifferences -join '; ')"
-        }
-    }
-
-    $backupManifest = foreach ($name in $backedUp) {
-        $backup = Get-SafeSkillPath -Root $backupSet -Name $name
-        $tree = Get-TreeManifest -Root $backup
-        foreach ($relative in $tree.Keys | Sort-Object) {
-            [pscustomobject]@{
-                skill = $name
-                path = $relative
-                sha256 = $tree[$relative]
+    # Keep the former manifest interface for manual inspection of verified backups.
+    $manifest = @(
+        foreach ($name in $record.originals.Keys | Sort-Object) {
+            foreach ($relative in $record.originals[$name].Keys | Sort-Object) {
+                @{ skill = $name; path = $relative; sha256 = $record.originals[$name][$relative] }
             }
         }
-    }
-    $manifestPath = Join-Path $backupSet "manifest.sha256.json"
-    $manifestJson = if ($null -eq $backupManifest) {
-        "[]"
-    }
-    else {
-        $backupManifest | ConvertTo-Json -Depth 4
-    }
-    [System.IO.File]::WriteAllText(
-        $manifestPath,
-        $manifestJson,
-        [System.Text.UTF8Encoding]::new($false)
     )
-}
-catch {
-    $backupError = $_
-    $failedBackupSet = Join-Path $normalizedBackupRoot "failed-rd-skills-$stamp-before-replacement"
-    if (Test-Path -LiteralPath $backupSet) {
-        Move-Item -LiteralPath $backupSet -Destination $failedBackupSet
-    }
-    throw "Backup creation failed; the installation was not changed. Incomplete backup: $failedBackupSet. Error: $($backupError.Exception.Message)"
-}
-
-$destinationParent = Get-NormalizedFullPath -Path ([System.IO.Path]::GetDirectoryName($destination))
-$stageRoot = Get-NormalizedFullPath -Path (Join-Path $destinationParent ".rd-skills-stage-$([guid]::NewGuid().ToString('N'))")
-$expectedStagePrefix = "$destinationParent$([System.IO.Path]::DirectorySeparatorChar).rd-skills-stage-"
-if (-not $stageRoot.StartsWith($expectedStagePrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
-    throw "Refusing unexpected staging path: $stageRoot"
-}
-[System.IO.Directory]::CreateDirectory($stageRoot) | Out-Null
-
-try {
-    foreach ($name in $skillNames) {
-        $source = Get-SafeSkillPath -Root $sourceRoot -Name $name
-        $stage = Get-SafeSkillPath -Root $stageRoot -Name $name
-        Copy-Item -LiteralPath $source -Destination $stage -Recurse
-        $stageDifferences = @(Compare-SkillTree -Source $source -Target $stage)
-        if ($stageDifferences.Count -gt 0) {
-            throw "Staging verification failed for $name`: $($stageDifferences -join '; ')"
+    [IO.File]::WriteAllText((Join-Path $backupSet 'manifest.sha256.json'), (ConvertTo-Json -InputObject $manifest -Depth 4) + "`n")
+    Write-Operation $record (Join-Path $backupSet 'operation.json')
+    Write-Operation $record $operationPath
+    try {
+        foreach ($name in $skillNames) {
+            $target = Get-SafeSkillPath $destination $name
+            # Detect an external edit since backup before declaring this tree ours to replace.
+            if ($record.originals.ContainsKey($name)) {
+                if (-not (Test-Manifest $record.originals[$name] $target)) { throw "Destination changed since backup: $name" }
+            }
+            elseif (Test-Path -LiteralPath $target) { throw "Destination appeared since backup: $name" }
+            $record.touched += $name
+            Write-Operation $record $operationPath
+            if (Test-Path -LiteralPath $target) {
+                Move-Item -LiteralPath $target -Destination (Join-Path $stageRoot "displaced-$name")
+            }
+            Move-Item -LiteralPath (Get-SafeSkillPath $stageRoot $name) -Destination $target
         }
-    }
-
-    foreach ($name in $skillNames) {
-        $target = Get-SafeSkillPath -Root $destination -Name $name
-        $stage = Get-SafeSkillPath -Root $stageRoot -Name $name
-        if (Test-Path -LiteralPath $target) {
-            Remove-Item -LiteralPath $target -Recurse -Force
+        foreach ($name in $skillNames) {
+            if (-not (Test-Manifest $record.replacements[$name] (Get-SafeSkillPath $destination $name))) {
+                throw "Installed RD Skills failed verification: $name"
+            }
         }
-        Move-Item -LiteralPath $stage -Destination $target
+        $completed = $record.Clone()
+        $completed.status = 'completed'
+        Write-Operation $completed $operationPath
+        $record = $completed
+        Write-Operation $record (Join-Path $backupSet 'operation.json')
+        Remove-Item -LiteralPath $operationPath -Force
     }
-}
-catch {
-    $installError = $_
-    foreach ($name in $skillNames) {
-        $target = Get-SafeSkillPath -Root $destination -Name $name
-        if (Test-Path -LiteralPath $target) {
-            Remove-Item -LiteralPath $target -Recurse -Force
+    catch {
+        $installError = $_.Exception.Message
+        if ($record.status -eq 'completed') {
+            throw "Installation was verified, but finalization failed: $installError. Run -Recover to finalize the recorded completed operation."
         }
-        if ($backedUp -contains $name) {
-            $backup = Get-SafeSkillPath -Root $backupSet -Name $name
-            Copy-Item -LiteralPath $backup -Destination $target -Recurse
-        }
+        try { Restore-Operation $record }
+        catch { throw "Installation failed: $installError. Recovery incomplete: $($_.Exception.Message). Retain backups and run -Recover after resolving the conflict." }
+        throw "Installation failed; the recorded previous state was restored and verified: $installError"
     }
-    throw "RD Skill installation failed and the previous installation was restored: $($installError.Exception.Message)"
+    Write-Host "Installed and verified all nine $Language RD Skills in $destination" -ForegroundColor Green
+    Write-Host "Verified backup: $backupSet" -ForegroundColor Green
+    Write-Host 'Restart the client and verify Skill discovery separately.'
 }
 finally {
-    if (Test-Path -LiteralPath $stageRoot) {
-        Remove-Item -LiteralPath $stageRoot -Recurse -Force
-    }
-}
-
-$installFailures = [System.Collections.Generic.List[string]]::new()
-foreach ($name in $skillNames) {
-    $source = Get-SafeSkillPath -Root $sourceRoot -Name $name
-    $target = Get-SafeSkillPath -Root $destination -Name $name
-    foreach ($difference in Compare-SkillTree -Source $source -Target $target) {
-        $installFailures.Add("$name - $difference")
-    }
-}
-if ($installFailures.Count -gt 0) {
-    foreach ($name in $skillNames) {
-        $target = Get-SafeSkillPath -Root $destination -Name $name
-        if (Test-Path -LiteralPath $target) {
-            Remove-Item -LiteralPath $target -Recurse -Force
-        }
-        if ($backedUp -contains $name) {
-            $backup = Get-SafeSkillPath -Root $backupSet -Name $name
-            Copy-Item -LiteralPath $backup -Destination $target -Recurse
+    # Never discard staging or recovery evidence while an operation is unresolved.
+    try {
+        if ($stageRoot -and -not (Test-Path -LiteralPath $operationPath) -and (Test-Path -LiteralPath $stageRoot)) {
+            Assert-NoLinks $stageRoot -Recurse
+            Remove-Item -LiteralPath $stageRoot -Recurse -Force
         }
     }
-    throw "Installed RD Skills failed verification and the previous installation was restored: $($installFailures -join '; ')"
+    finally { $installLock.Dispose() }
 }
-
-Write-Host "Installed and verified all nine $Language RD Skills in $destination" -ForegroundColor Green
-Write-Host "Verified backup: $backupSet" -ForegroundColor Green
-Write-Host "Restart Codex if the updated Skill metadata is not visible in the current session."

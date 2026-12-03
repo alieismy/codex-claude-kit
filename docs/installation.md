@@ -107,7 +107,15 @@ pwsh -File ./scripts/install-rd-skills.ps1 -Language en
 pwsh -File ./scripts/install-rd-skills.ps1 -Language en -CheckOnly
 ```
 
-The installer manages only the nine declared `rd-*` directories, verifies a SHA-256 backup under `$HOME/.agents/backups`, stages and verifies the replacement, restores the previous installation if replacement fails, and then compares every installed file with the selected source tree. `-CheckOnly` performs the final comparison without writing.
+The installer manages only the nine declared `rd-*` directories, verifies a SHA-256 backup under `$HOME/.agents/backups`, stages and verifies the replacement, and compares every installed file with the staged source snapshot. For installation, the destination, generated backup directory, and both canonical language trees must be separate; `-BackupRoot` may be their common parent if the generated backup directory is separate. Linked paths and linked payloads are refused. A per-destination file lock prevents overlapping installer operations. `-CheckOnly` performs the final comparison without writing, permits comparison with a canonical source, and refuses an unresolved operation.
+
+Before replacement, the installer persists the original file hashes, originally absent directories, replacement hashes, and backup/staging locations. It moves complete target directories into the same-volume staging area before moving replacements into place; recursive cleanup happens after completion. Ordinary failures attempt a verified restoration. A killed process leaves the operation record in the destination, and a later install stops rather than treating the partial tree as a new baseline. Recover that recorded operation explicitly:
+
+```powershell
+pwsh -File ./scripts/install-rd-skills.ps1 -DestinationRoot 'path/to/your-project/.agents/skills' -Recover
+```
+
+Use the same destination as the interrupted install; recovery reads its persisted backup location and does not require the original `-Language` or `-BackupRoot`. It verifies backups before changing targets, restores the recorded pre-install state, and refuses to overwrite later edits that match neither recorded tree. If installation had already been verified and marked complete, recovery only finalizes that completed operation. Repeating recovery after completion is a no-op. Keep the operation record, backup, and staging tree until recovery succeeds; an incomplete recovery is an error, not a restored-state claim. The small lock file may remain after exit; its presence alone is not an active lock. Close clients that might read or edit these Skills while replacing them: the nine-directory switch is not atomic for unrelated readers. Process-interruption checks on Windows do not establish power-loss durability or network-filesystem guarantees.
 
 Project-level install:
 
