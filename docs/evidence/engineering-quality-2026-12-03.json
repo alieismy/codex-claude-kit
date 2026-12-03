@@ -128,6 +128,27 @@
     {"command": "pwsh -NoProfile -File scripts/test-validator.ps1", "exit_code": 0, "cases": 42, "skipped": 0, "result": "Validator negative tests passed (42/42)", "note": "Full suite rerun during the strict recheck; no existing negative case was omitted."},
     {"command": "git diff --check", "exit_code": 0}
   ],
+  "pull_request_followup": {
+    "date": "2026-12-04",
+    "pull_request": "https://github.com/alieismy/codex-claude-kit/pull/31",
+    "reviewed_head": "9f65097f44b86b5210d9237d7f8b512d06fa47ce",
+    "confirmed_and_fixed": [
+      "A missing recovery destination was created and returned exit 0 without an operation. A new regression failed against the reviewed head; Recover now rejects the missing directory without creating it, while an existing directory without a pending operation remains a successful no-op.",
+      "ConvertFrom-Json converts timestamp-valued JSON strings into DateTime. The field-type gate rejected valid prompt, expected_output, assertion, and query strings in both languages. The parsed-eval text predicate now recognizes this representation without requiring a newer parser parameter; booleans, numbers, nulls, arrays, objects, and blank text remain invalid. The positive regression failed before the fix."
+    ],
+    "test_corrections": [
+      "Change the interrupted installation's live Chinese source, matching the language actually installed, before recovery.",
+      "The old recursive-removal regression could reject the earlier destructive implementation, but did not inject a failure into the final whole-directory-move implementation. Rename and tighten it to assert that live-target removal is never reached. Add a separate stage-cleanup failure case that requires an injected marker, a nonzero exit, and a fully verified installed tree.",
+      "Require every malformed-eval case to emit its diagnostic for each exact English and Chinese fixture path; one language can no longer satisfy both assertions."
+    ],
+    "validation": [
+      {"command": "python scripts/test-skill-installation.py", "exit_code": 0, "cases": 16, "skipped": 0},
+      {"command": "pwsh -NoProfile -File scripts/test-validator.ps1", "exit_code": 0, "cases": 42, "positive_cases": 1, "skipped": 0},
+      {"command": "pwsh -NoProfile -File scripts/validate.ps1", "exit_code": 0, "result": "Validation passed"},
+      {"probe": "Actual parsed-eval text predicate with eight representative JSON values", "exit_code": 0, "note": "Timestamp/plain strings accepted; number, boolean, null, blank string, array, and object rejected."}
+    ],
+    "limits": "The first CodeRabbit review covered the reviewed_head above. Subsequent check status and review coverage must be read from the PR; a green check is not a claim of additional substantive review. The existing runtime and release limitations remain."
+  },
   "closure": {
     "maintenance_record": "CHANGELOG.md: Unreleased",
     "temporary_probes": "Removed the task-owned isolated reproductions after retaining the findings and executable regressions; unrelated local material was preserved.",
