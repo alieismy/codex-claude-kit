@@ -4,6 +4,14 @@ All notable changes to this project should be documented here.
 
 This project uses GitHub releases for versioning. Directory names should not contain edition or version suffixes such as `v4` or `-en`.
 
+## Unreleased
+
+- Audit the executable maintenance paths, canonical Skills, adapters, and verification boundaries; retain the declared nine-Skill suite and frozen Jev experiment rather than introduce speculative plugin abstractions. Record scope, reproductions, fixes, and limitations in the [2026-12-03 engineering audit](docs/evidence/engineering-quality-2026-12-03.json).
+- Prevent Skill installation into overlapping source/backup paths and linked trees while retaining read-only canonical comparisons and safe common-parent backup locations. Serialize operations per destination, persist verified recovery inputs before replacement, and add explicit `-Recover` for interrupted operations. Preserve later user edits as recovery conflicts and distinguish verified restoration from incomplete recovery. Add isolated script-entry tests for replacement, locking, interruption, and recovery, with bilingual installation guidance.
+- Validate the actual JSON containers and field types of all Skill output and trigger evaluation definitions. Add ten malformed-data negative cases to the existing 32-case validator suite; definitions and coverage counts remain distinct from model-execution evidence.
+- Save Jev request identity before calls and persist results through atomic snapshot replacement. An interrupted save retains previous completed results and marks the in-flight outcome unknown; no automatic resume or resubmission is introduced. Add a fresh-process interruption regression and synchronize both language guides without changing historical judgments.
+- Fail Skill packaging when existing output cleanup fails instead of reporting success with stale archives left behind. Invalidate the previous manifest before cleanup, keep output separate from canonical and synced inputs, and require a successfully resolved source commit even for dirty trial packages. Add real script/ZIP, file-contention, and unborn-HEAD regressions; account upload and current remote synchronization remain outside these local checks.
+
 ## 4.0.2 - 2026-11-19
 
 - Rerun the Claude guardrail probes on Claude Code `2.1.322` and `2.1.328`: the seven file-tool cases match the `2.1.321` record. A new case that changes directory first shows that on `2.1.322` the project example's relative `Read(.env)` rule stopped covering the project root, so `.env` was read and then overwritten; `2.1.328` refused both. Raise the bilingual Claude guide's recommended minimum from `2.1.321` to `2.1.325`, following the `2.1.323` and `2.1.325` changelog fixes, and record the rerun in the bilingual compatibility record and sanitized evidence.

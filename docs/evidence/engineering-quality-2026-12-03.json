@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-03",
+  "status": "strict_recheck_completed",
+  "baseline": "f68b794cae5b96cabcf0375537a6ec4839c22f3d",
+  "initial_worktree": "clean",
+  "scope": "Repository engineering audit and reversible fixes; no commit, publication, global installation, or paid API calls.",
+  "coverage_plan": {
+    "entry_points": ["install-rd-skills.ps1", "package-claude-ai-skills.ps1", "validate.ps1", "test-validator.ps1", "validate-release.ps1", "run-jev-pilot.py", "test-jev-pilot.py"],
+    "domain": "Nine declared RD Skills, shared project rules, Codex/Claude adapters, English authority and Chinese translation pack",
+    "persistence": "Installed trees, verified backups, archive manifests, pilot evidence JSON; no application database",
+    "dependencies": "PowerShell, Python parsers and JSON Schema, Git; optional Codex strict-load and TypeSafe HTTP service",
+    "consumers": "Local agent installations, account upload archives, documentation recipes, static and behavioral verification",
+    "not_applicable": ["Application frontend", "Persistent worker service", "Business database transactions"],
+    "review_categories": ["Sample hardcoding", "Replaceable adapters", "Responsibility and authority", "Test isolation", "Concurrency and recovery", "Error semantics", "Maintainability", "Delivery consistency", "Validation evidence limits"]
+  },
+  "baseline_validation": {"command": "pwsh -NoProfile -File scripts/validate.ps1", "exit_code": 0},
+  "findings": [
+    {
+      "id": "EQ-01",
+      "severity": "P2",
+      "severity_correction": "Originally labeled P1. This requires a caller-selected unsafe path and a verified backup remains available; no default-path or irreversible loss was demonstrated.",
+      "location": "scripts/install-rd-skills.ps1: destination/backup validation before mutation",
+      "trigger": "Select zh-CN and pass the canonical English skills directory as DestinationRoot.",
+      "observed_before": "Isolated real-script invocation exited 0 and replaced the English source content with Chinese content.",
+      "impact": "An installation can mutate its authoritative source or place recovery data inside a replaced tree.",
+      "fix": "Reject overlap involving the actual generated backup directory, installation destination, and canonical sources before replacement; retain safe common-parent backup locations and read-only canonical comparisons. Linked paths and payloads remain unsupported.",
+      "regression": "scripts/test-skill-installation.py: canonical source, nested backup, linked destination cases"
+    },
+    {
+      "id": "EQ-02",
+      "severity": "P2",
+      "severity_correction": "Originally labeled P1. A process interruption leaves a mixed installation and no script-level cross-process recovery; the original verified backups remain available for manual recovery. Irreversible loss was not demonstrated.",
+      "location": "scripts/install-rd-skills.ps1: replacement, recovery, and operation finalization",
+      "trigger": "Kill the installer process after its first destination replacement, then invoke installation again.",
+      "observed_before": "The second process exited 0, accepting the partial state as the next backup baseline; the script had no persisted operation recovery entry point or destination lock.",
+      "impact": "A subsequent installation can back up a mixed-version tree as its new baseline. In-memory catch state cannot recover process termination, but older verified backups are retained; this is not evidence that original data has been irretrievably lost.",
+      "additional_reproduction": "The first repair candidate still recursively deleted managed targets. A wrapper that removed one file and then threw exposed a partial tree that its full-hash recovery rejected. The final implementation moves intact directories aside instead, and the regression remains.",
+      "fix": "Persist original/replacement hashes, absence, backup/staging paths, and write-ahead touched names; move whole directories into same-volume staging rather than recursively deleting live targets; lock each destination; refuse new installation while unresolved; explicitly recover and verify from that record. Keep backup corruption and later edits as errors/conflicts.",
+      "regression": "scripts/test-skill-installation.py: actual child-process termination, new-process recovery, absence, repeated/interrupted recovery, partial-deletion failure, backup corruption, external edit, ordinary exception, and cross-process lock"
+    },
+    {
+      "id": "EQ-03",
+      "severity": "P2",
+      "location": "scripts/validate.ps1: Test-SkillEvals",
+      "trigger": "Remove trigger queries, use string boolean labels, or replace text assertions with objects.",
+      "observed_before": "Three independent malformed-data variants each passed the real repository gate with exit 0.",
+      "impact": "Unexecutable evaluation definitions can satisfy claimed positive/negative coverage counts.",
+      "fix": "Validate actual JSON object/array containers and nonempty string/boolean field types across both complete canonical language trees.",
+      "regression": "Ten independent malformed-data cases added to scripts/test-validator.ps1; original 32 cases retained."
+    },
+    {
+      "id": "EQ-04",
+      "severity": "P2",
+      "location": "scripts/run-jev-pilot.py: main and save_snapshot",
+      "trigger": "Terminate a fresh child process while saving the second result after S01 was already saved and reported completed.",
+      "observed_before": "Exit 91 left an unreadable 5187-byte JSON file; all seven preexisting offline tests passed.",
+      "impact": "A later torn write destroys previously completed-call evidence, with ambiguous external results.",
+      "fix": "Persist planned/in-flight identity before requests and atomically replace flushed complete snapshots. Preserve unknown outcomes and prohibit implicit resume/resubmission.",
+      "regression": "scripts/test-jev-pilot.py: fresh-process interrupted serialization and existing-output/no-additional-call checks"
+    },
+    {
+      "id": "EQ-05",
+      "severity": "P2",
+      "location": "scripts/package-claude-ai-skills.ps1: managed output cleanup",
+      "trigger": "Hold a previous ZIP with FileShare.None, then run Changed mode against matching local copies.",
+      "observed_before": "The real script exited 0 and reported no archives selected while the stale ZIP remained.",
+      "impact": "A successful output directory can still contain an obsolete upload artifact.",
+      "fix": "Invalidate the previous manifest first; treat failure to remove an existing managed output as fatal. Keep output separate from canonical and synced inputs, reject linked output paths, and verify with real files and ZIPs.",
+      "regression": "scripts/test-skill-packaging.py"
+    },
+    {
+      "id": "EQ-06",
+      "severity": "P2",
+      "location": "scripts/package-claude-ai-skills.ps1: source commit resolution",
+      "trigger": "Initialize a source checkout with no commits and run the packager with -AllowDirty.",
+      "observed_before": "An isolated run of the HEAD baseline script exited 0, emitted nine archives, and recorded the literal string HEAD as the source commit after git rev-parse failed.",
+      "impact": "The package manifest asserts source traceability without a valid commit; a later successful git status hides the earlier native-command failure.",
+      "fix": "Verify HEAD resolves to a commit and check the native exit code before creating outputs. AllowDirty permits source edits but still requires an existing commit.",
+      "regression": "scripts/test-skill-packaging.py: test_unborn_head_is_not_recorded_as_a_source_commit"
+    }
+  ],
+  "coverage_results": {
+    "sample_hardcoding": "The nine Skills, six public Codex configs, and frozen Jev sample set are declared scope, not accidental production business limits. Retained.",
+    "adapters": "Shared project core is imported by the thin Claude project adapter; native settings and invocation syntax retain their separate platform contracts. No provider-dispatch framework is warranted.",
+    "responsibility_and_authority": "English source, Chinese translation, installed copies, synced account caches, and historical evidence have documented roles. Installation and packaging read canonical trees; clients consume installed or synced copies. No business database exists.",
+    "test_isolation": "Packaging excludes evals and agents metadata. Test fault injection lives in temporary child wrappers/tests, not production switches. Jev remains an explicitly optional historical experiment.",
+    "state_and_recovery": "Confirmed installer and pilot persistence defects are addressed; filesystem recovery is tested with isolated real processes, not just object copies.",
+    "errors": "Malformed eval data, unsafe paths, unresolved operations, backup corruption, recovery conflicts, lock contention, and stale-output cleanup are failures rather than silent success.",
+    "maintainability": "Changes stay within existing scripts and the affected behavior tests; no service, dependency, provider framework, or unused compatibility layer added.",
+    "delivery": "Installation/recovery and pilot evidence guidance synchronized in English/Chinese; README validation inventory, CONTRIBUTING, and CHANGELOG updated.",
+    "validation_limits": "Static repository validation checks definitions and text contracts. It does not execute model evals, establish native client discovery, current remote sync, or production acceptance."
+  },
+  "review_inventory": {
+    "canonical_skill_entries_read": 18,
+    "agent_metadata_checked": 18,
+    "reference_files_validated": 30,
+    "output_case_definitions_per_language": 59,
+    "trigger_case_definitions_per_language": 84,
+    "validation_sources_reviewed": ["scripts/validate.ps1", "scripts/validate-skill-metadata.py", "scripts/validate-codex-configs.py", "scripts/test-validator.ps1", "scripts/validate-release.ps1"],
+    "authority_and_design": ["AGENTS.md", "README.md", "CONTRIBUTING.md", "docs/design-principles.md", "docs/installation.md", "docs/release-checklist.md", "codex/project/AGENTS.md.template", "claude/project/CLAUDE.md.template"],
+    "semantic_limit": "All Skill entry points were read; referenced-file existence/containment was parser-validated. This is not a fresh semantic evaluation of every historical report or every generated model output."
+  },
+  "environment": {"os": "Windows", "powershell": "7.6.9", "python": "3.13.12"},
+  "strict_recheck": {
+    "status": "completed",
+    "request": "Recheck the prior audit for false positives, weak evidence, omissions, and overengineering.",
+    "baseline_unchanged": "Repository HEAD and the prior local change inventory were unchanged at recheck start.",
+    "original_findings": "All five original failure mechanisms remain supported. EQ-01 and EQ-02 are downgraded to P2, and retained manual-recovery backups are now explicit.",
+    "overrestriction_fixed": [
+      "CheckOnly against the canonical source passed with the HEAD installer, failed after the first repair, and passes after moving mutation-only overlap checks out of the read-only path.",
+      "A BackupRoot that is a common parent of separate source/destination trees passed with the HEAD installer, failed after the first repair, and passes after checking the generated backup directory instead of its parent."
+    ],
+    "omission_fixed": "EQ-06: a failed Git source-commit lookup could still produce a successful dirty trial package.",
+    "additional_boundary_probes": [
+      "PASS: terminate after moving the old tree aside but before installing the replacement; recover the touched tree while preserving a later edit to an untouched Skill.",
+      "PASS: terminate after persisting completed but before removing the operation record; Recover finalizes without rolling back the verified new installation."
+    ],
+    "retained_design": "A destination lock, persisted write-ahead record, verified backup, whole-directory moves, and explicit recovery address distinct observed failure modes. No generic transaction framework, provider abstraction, new dependency, or Skill behavior change was added.",
+    "evidence_limits": "The additional boundary probes are isolated Windows process tests. They do not extend claims to power loss, all filesystem semantics, live client loading, all possible interleavings, or model execution. Initial parser checks of references are not full semantic reviews of every referenced document.",
+    "prior_verified_counts": {"installer": 12, "packaging": 4, "jev_offline": 9, "validator_negative": 42}
+  },
+  "validation": [
+    {"command": "python scripts/test-skill-installation.py", "exit_code": 0, "cases": 14, "skipped": 0, "note": "Rerun after the strict-review corrections. Includes full shipped English/Chinese payloads, process termination/recovery, partial-deletion failure injection, read-only canonical comparison, and safe common-parent backups."},
+    {"command": "python scripts/test-skill-packaging.py", "exit_code": 0, "cases": 5, "skipped": 0, "note": "Rerun after source-commit validation. Includes both real language payloads, ZIP/manifest lock subcases, and unborn HEAD rejection."},
+    {"command": "python scripts/test-jev-pilot.py", "exit_code": 0, "cases": 9, "skipped": 0, "note": "Reused from the initial audit: implementation, tests, and relevant environment remain unchanged in the strict recheck."},
+    {"command": "python scripts/run-jev-pilot.py preview", "exit_code": 0, "requests": 22, "questions": 78, "request_bytes": 184583, "source_sha256": "42078a84826c734903b7f7d25502ba4da8207c8e83302f32b4c2322f40c318fe", "live_requests_sent": 0},
+    {"command": "pwsh -NoProfile -File scripts/validate.ps1", "exit_code": 0, "result": "Validation passed", "note": "Rerun after the final installer source and bilingual guidance edits."},
+    {"command": "pwsh -NoProfile -File scripts/test-validator.ps1", "exit_code": 0, "cases": 42, "skipped": 0, "result": "Validator negative tests passed (42/42)", "note": "Full suite rerun during the strict recheck; no existing negative case was omitted."},
+    {"command": "git diff --check", "exit_code": 0}
+  ],
+  "closure": {
+    "maintenance_record": "CHANGELOG.md: Unreleased",
+    "temporary_probes": "Removed the task-owned isolated reproductions after retaining the findings and executable regressions; unrelated local material was preserved.",
+    "instruction_changes": "No AGENTS.md, global instructions, or Skill bodies changed. CONTRIBUTING points to the focused behavioral checks instead of duplicating a new rule checklist.",
+    "publication": "The audit and strict recheck completed before publication. The user subsequently authorized Git commits and a GitHub push; Git history records those results. No tag or GitHub Release is part of this authorization."
+  },
+  "limitations": [
+    "The audit and strict recheck did not perform personal Skill installation, account upload, global configuration edits, live paid TypeSafe requests, commits, pushes, or releases. Git publication was authorized in a subsequent step.",
+    "Historical client probes are not current client acceptance; no native Codex/Claude behavior or model-evaluation execution is claimed.",
+    "The release-only dynamic gate was not run: no schema, public config value, or client compatibility claim changed and no release is authorized.",
+    "Windows process interruption and contention tests do not establish power-loss durability, Linux/macOS execution, or network-filesystem semantics.",
+    "Directory replacement is not atomic across all nine Skills for unrelated readers. Clients should be closed during replacement; later external edits are recovery conflicts.",
+    "Interrupted in_flight requests retain outcome unknown. This does not classify every network error; the runner has no implicit resume, and its existing bounded 429/529 response retry policy is unchanged."
+  ]
+}
