@@ -39,6 +39,16 @@ If you change MCP package versions, update `docs/compatibility.md` with:
 
 Use `.tmp/local/` for task-local clones, downloads, logs, and probes. Do not place durable artifacts or the only copy of evidence there. Files already tracked directly under `.tmp/` are not implicitly disposable.
 
+## Pull Request Automation
+
+The [PR validation workflow](.github/workflows/validate.yml) runs one Windows job for pull requests targeting `main`, including drafts. It installs the pinned validation dependencies and directly invokes the repository validator, its regression suite, and the three existing offline installation, packaging, and pilot-persistence suites. All five entry points run on each PR update; there is no separate path-selection policy to maintain.
+
+The checks run against GitHub's PR merge result. Whitespace validation uses the PR base/head merge-base diff, so a clean checkout does not hide whitespace errors introduced by the PR. Each command has its own step, uses the built-in PowerShell shell's failure propagation, and must succeed. Superseded runs for the same PR are cancelled.
+
+The workflow uses a GitHub-hosted Windows environment and read-only repository permission. It does not load personal agent configuration, install personal Skills, call model APIs, or publish anything. CI results are available in the PR checks and Actions logs; passing them establishes the covered offline contracts, not native client or business acceptance.
+
+The existing networked `validate-release.ps1` gate remains a separate release-preparation step. This workflow does not change release procedures or branch-protection requirements.
+
 ## Rules and Skills Guidelines
 
 - Keep rules concrete and verifiable.
