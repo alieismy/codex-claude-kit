@@ -6,6 +6,8 @@ This project uses GitHub releases for versioning. Directory names should not con
 
 ## Unreleased
 
+- Add a minimal Windows PR validation workflow that invokes the existing repository, validator-regression, installation, packaging, and offline pilot checks. Check whitespace against the PR diff, preserve native failure exit codes, and cancel superseded runs. Personal installations, rule bodies, release procedures, and branch-protection settings are unchanged.
+
 ## 4.1.0 - 2026-12-04
 
 - Refresh the vendored Codex schema to `0.174.0`, matching its tagged source and the live official schema. Validate all six unchanged public configuration values with an isolated official `0.174.0` CLI without replacing the desktop CLI or personal configuration. Record upstream schema changes and refresh all nine registry observations in the bilingual compatibility record; historical runtime acceptance remains separate.

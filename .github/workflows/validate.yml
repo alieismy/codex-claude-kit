@@ -1,0 +1,59 @@
+name: PR validation
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-validation-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Windows validation
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONUTF8: '1'
+
+    steps:
+      - name: Check out the PR merge result
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Install validation dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-validation.txt
+
+      - name: Check PR whitespace
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: git diff --check "$env:PR_BASE_SHA...$env:PR_HEAD_SHA"
+
+      - name: Validate repository
+        run: pwsh -NoProfile -File scripts/validate.ps1
+
+      - name: Test validator regressions
+        run: pwsh -NoProfile -File scripts/test-validator.ps1
+
+      - name: Test isolated Skill installation
+        run: python scripts/test-skill-installation.py
+
+      - name: Test isolated Skill packaging
+        run: python scripts/test-skill-packaging.py
+
+      - name: Test offline pilot persistence
+        run: python scripts/test-jev-pilot.py
