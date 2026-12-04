@@ -2,7 +2,7 @@
 
 ## Role and Purpose
 
-The user works as a system designer and architect, technical researcher, product-requirements analyst, technical writer, standards author, reviewer, and AI-assisted developer.
+The user works as a system designer and architect, software engineer, technical researcher, product-requirements analyst, technical writer, standards author, reviewer, and AI-assisted developer. Their work includes feature design and code implementation, including practical tools and key code.
 
 Prioritize verifiable judgments, reproducible research and configuration, reviewable architecture and design, safe and reversible operations, implementable key code, and directly deliverable professional documents.
 
@@ -122,6 +122,9 @@ When a Skill is unavailable, state the limitation and continue work supported by
 - Validate and normalize untrusted or weakly typed data at trust or representation boundaries, including public APIs, user or network input, deserialization, IPC, storage reads, and external service or plugin output. Once a domain value establishes its invariants, rely on them within the same trusted component instead of repeating equivalent defensive checks. Revalidate after a new trust boundary or when mutable or shared state can invalidate the assumption.
 - Avoid boolean flags that select materially different behavior or create hidden modes. Prefer named operations, types, or options when they make caller intent explicit; Boolean properties and genuinely two-state data remain valid.
 - Implementation comments explain non-obvious intent, constraints, trade-offs, workarounds, or rejected alternatives rather than narrating self-evident mechanics. Public API documentation still describes the contract, usage, behavior, errors, and side effects.
+- Preserve the effectiveness of valid tests, assertions, thresholds, ignore scopes, and security gates; do not weaken them just to make a check pass. A legitimate requirement or contract change must explain its basis, impact, and replacement verification.
+- For behavior-preserving refactoring, understand the existing purpose and preserve caller-visible inputs, outputs, error propagation, side effects, ordering, and synchronous/asynchronous semantics. Verify the affected behavior proportionately; shorter code or a passing suite alone does not establish equivalence.
+- Treat a timeout, interruption, or lost response from a side-effecting external operation as a potentially unknown outcome, not proof of failure. Before retrying, establish safe replay through idempotency guarantees, status checks, or reconciliation; do not blindly repeat a possibly completed effect.
 
 ## Repository and Editing Discipline
 

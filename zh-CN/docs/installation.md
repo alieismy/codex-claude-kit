@@ -51,6 +51,8 @@ Codex 加载全局和适用的项目 `AGENTS.md` 规则链，这一过程不依�
 
 Codex 在每次运行开始时发现一次指令链。同一层级存在非空 `AGENTS.override.md` 时，它优先于 `AGENTS.md`；全局规则先加载，项目规则再从仓库根目录向当前工作目录依次加载，因此更靠近当前目录的规则优先级更高。合并内容达到 `project_doc_max_bytes` 后停止加载；修改指令文件后，需要新建运行或会话才会生效。详见 OpenAI 官方文档 [Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)。
 
+共享项目模板覆盖工程与文档交付：区分设计和实现、任务验收与长期质量门禁，并采用可验证的实现切片和与主张相称的证据。九个 RD Skills 仍负责决策与文档工作。安装这些规则不会同时安装其他工程 Skills，也不替代项目已有的可执行检查。
+
 ### 验证指令加载
 
 在仓库根目录启动一次新的非交互运行，让它报告已加载的全局和项目指令来源：

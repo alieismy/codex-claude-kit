@@ -1,10 +1,10 @@
-# AGENTS.md — Project Instructions for Document Delivery
+# AGENTS.md — Project Instructions for Engineering and Document Delivery
 
 ## Purpose and Scope
 
-This repository governs requirements, feasibility studies, research, solutions, detailed designs, specifications, professional writing, independent reviews, and explicit multi-stage delivery. It does not define a software coding, testing, deployment, or ticket-management workflow.
+This file governs requirements, feasibility studies, research, solutions, detailed designs, specifications, professional writing, independent reviews, software implementation, and explicitly requested multi-stage delivery. It provides shared project controls; coding, testing, deployment, and ticket-management execution follow the project's established entry points and the client's core or applicable specialist workflows.
 
-Use this file as the project control plane: authority, routing, boundaries, and completion rules live here. Detailed methods live in the owning RD Skill and must not be duplicated here.
+Use this file as the project control plane: authority, routing, boundaries, and completion rules live here. Detailed methods live in the owning workflow and must not be duplicated here. The RD Skills retain their decision and document-delivery scope.
 
 This file is the shared project core for every agent that reads `AGENTS.md`. Agent-specific files, such as the Claude Code `CLAUDE.md` adapter, import or point to it and add only platform-specific guidance.
 
@@ -66,6 +66,17 @@ When a task crosses boundaries, keep one primary controlling deliverable for rou
 - Keep documentation claims, source implementation, static configuration, final generated or effective configuration, runtime state, and business or production acceptance as distinct evidence states. State the highest state actually observed; never infer a higher state from a lower one.
 - If the available evidence does not justify a modification, record a bounded no-change conclusion and the evidence that would reopen it. Do not manufacture improvements.
 
+## Software Implementation
+
+Apply this section when code implementation is in scope. For design-only requests, use the owning design workflow and deliver the design.
+
+- Identify whether the request calls for design, code, or both. Sufficient approved requirements, contracts, or a clear bounded request permit implementation directly; do not invent a mandatory PRD or architecture stage. Keep material unresolved decisions explicit and continue independent authorized work.
+- Separate task acceptance criteria from the project's standing quality baseline. Discover checks from current scripts, configuration, and CI; keep those executable sources authoritative rather than copying their commands or thresholds into another mandatory constraints document.
+- Break complex implementation into verifiable slices that exercise a useful behavior across the necessary layers or resolve a material risk early. State each slice's outcome, dependencies, and checks; use change risk and coherence rather than fixed line or file counts. Slicing does not add approval or commit requirements.
+- For interface or state changes, account for affected callers, compatibility, error propagation, ordering, idempotency, retry outcomes, and migration or recovery where relevant. Keep detailed contracts in their owning design or source artifact.
+- Use focused checks while editing and complete applicable project gates before delivery. Select evidence for the actual claim: exercise affected interactions for UI behavior; compare controlled measurements for performance; a build or passing unit suite does not establish business acceptance or a speedup.
+- Check that verification still detects the relevant failure, especially when tests, assertions, thresholds, exclusions, or security controls change. Explain legitimate baseline changes and their replacement evidence. Attribute failures to this change or the existing baseline before deciding what to fix.
+
 ## Execution and Validation
 
 Use a plan when work spans multiple artifacts, has irreversible consequences, or changes structure or authority. Keep it tied to observable outputs and update it when evidence changes the route.
@@ -76,8 +87,8 @@ Use a plan when work spans multiple artifacts, has irreversible consequences, or
 
 For each deliverable:
 
-1. Define completion criteria before drafting.
-2. Use the owning Skill's workflow and quality gate. Reuse valid upstream work and combine, reorder, or parallelize independent steps when required outcomes, prerequisites, and completion criteria remain covered. Justify material exclusions and preserve mandatory sequences and gates.
+1. Define completion criteria before drafting or implementing.
+2. Use the owning workflow and its applicable quality gate; load a matching Skill when available and appropriate. Reuse valid upstream work and combine, reorder, or parallelize independent steps when required outcomes, prerequisites, and completion criteria remain covered. Justify material exclusions and preserve mandatory sequences and gates.
 3. Reuse project templates and terminology; avoid introducing new document structures without need.
 4. Run the smallest sufficient project validation, then expand checks for mirrored content, shared contracts, authority changes, security-sensitive material, or release impact.
 5. Compare the final artifact against the request, approved inputs, completion criteria, and repository diff.

@@ -49,6 +49,8 @@ Codex loads the global and applicable project `AGENTS.md` chain independently of
 
 Codex discovers the instruction chain once at the start of each run. At a given level, a non-empty `AGENTS.override.md` takes precedence over `AGENTS.md`; global guidance is loaded before project files from the repository root toward the working directory, so closer project guidance has higher precedence. Loading stops at `project_doc_max_bytes`, and changed instructions require a new run or session to take effect. See the official OpenAI documentation for [custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
 
+The shared project template covers engineering and document delivery: distinguish design from implementation, separate task acceptance from standing quality gates, and use verifiable implementation slices with claim-appropriate evidence. The nine RD Skills remain decision/document workflows. Installing these rules does not install additional engineering Skills or replace a project's executable checks.
+
 ### Verify instruction loading
 
 Start a new non-interactive run from the repository root and ask it to report the global and project instruction sources it loaded:

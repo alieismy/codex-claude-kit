@@ -41,6 +41,7 @@ Apply the steps, baseline reads, and quality gates to the authorized design scop
 - Distinguish and label internal vs. external interfaces
 - Specify API versioning strategy
 - Define backward compatibility constraints for interface changes
+- For boundary validation, compatibility, or state-changing APIs with retries, use [API contracts and retry outcomes](references/api-contracts-and-retries.md) to specify the relevant obligations without inventing unapproved policy.
 
 **Completion criterion:** every interface has ownership, inputs, outputs, invariants, failure behavior, ordering or idempotency semantics where applicable, and a compatibility boundary.
 
@@ -151,3 +152,5 @@ Pre-delivery checklist:
 - Do not leave items as "TBD" without a verification action and an explicit assignment state
 - Do not design abstraction layers that will never be used
 - Do not write implementation code, tests, deployment commands, or operational runbooks
+
+The API reference includes adapted methods under the [upstream MIT notice](references/agent-skills-LICENSE.txt).

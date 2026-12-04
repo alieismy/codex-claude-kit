@@ -1,14 +1,14 @@
 {
   "schema_file": "codex-config.schema.json",
   "product": "OpenAI Codex",
-  "source_version": "0.170.0",
-  "tagged_source_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.170.0/codex-rs/core/config.schema.json",
+  "source_version": "0.174.0",
+  "tagged_source_url": "https://raw.githubusercontent.com/openai/codex/rust-v0.174.0/codex-rs/core/config.schema.json",
   "live_source_url": "https://developers.openai.com/codex/config-schema.json",
-  "retrieved_date": "2026-11-19",
-  "sha256": "424EDE5C2E3D9183A92D0A1C361139BF3664B2EE95D03D730063463FE865DEC5",
-  "byte_length": 272670,
+  "retrieved_date": "2026-12-04",
+  "sha256": "F12BE375858CF1F3EC0681E6A3EF3BB651C85169AEAFABF4A465F5515E768016",
+  "byte_length": 290113,
   "license": "Apache-2.0",
-  "license_source_url": "https://github.com/openai/codex/blob/rust-v0.170.0/LICENSE",
+  "license_source_url": "https://github.com/openai/codex/blob/rust-v0.174.0/LICENSE",
   "license_file": "LICENSE-APACHE-2.0.txt",
   "notice_file": "NOTICE"
 }
