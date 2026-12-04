@@ -16,7 +16,7 @@ The framework is influenced by these broad public document and agent-operation p
 
 ## Inspiration References
 
-The following repositories were reviewed as public inspiration references. They are listed for transparency and comparison. This project does not claim upstream endorsement, compatibility, or direct derivation from these repositories.
+The following repositories were reviewed as public inspiration references. They are listed for transparency and comparison. This project does not claim upstream endorsement or compatibility. Specific adaptations are identified separately below; other references do not imply direct derivation.
 
 License data was checked through GitHub repository metadata and canonical repository files. The 2026-10-05 follow-up refreshed the seven references identified below; other rows retain their earlier observation scope. The [follow-up and bounded pilot](docs/upstream-learning-pilot.md) records source pins, independently expressed methods, execution evidence, and adoption limits. The [professional-scenario follow-up](docs/rd-method-adoption.md) maps those methods to the nine RD responsibilities and applies a reader-use observation to one actual decision brief; proxy results do not establish human or cross-domain benefits. Re-check before making any stronger claim than the recorded scoped use.
 
@@ -40,6 +40,16 @@ License data was checked through GitHub repository metadata and canonical reposi
 | Trellis | https://github.com/mindfold-ai/Trellis | AGPL-3.0; inspected package declares AGPL-3.0-only | The 2026-10-05 follow-up pinned `main@f089cb3286071199e84118dee86b6d76aab032f1`. Role-scoped context lists and visible partial/index-only reads informed independently written handoff fixtures and a bounded method comparison. No upstream context injector, directory model, or substantial protected expression was copied; further copying requires AGPL compatibility review. |
 | MiniMax Skills | https://github.com/MiniMax-AI/skills | MIT | Broad inspiration only. |
 
+## Engineering Method Adoption
+
+The 2026-12-04 software-engineering follow-up reviewed [Addy Osmani Agent Skills at `57d90c8b288b6d87787e6451f24af6e095ef4488`](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488). The earlier table entry retains its historical scope. The adopted methods are expressed for this repository's authority and evidence boundaries:
+
+- The Codex and Claude global templates preserve effective checks, caller-visible behavior during refactoring, and safe handling of unknown outcomes from side-effecting operations.
+- The [shared project template](codex/project/AGENTS.md.template) adds conditional software-implementation controls: deliverable routing, task acceptance versus standing gates, verifiable slices, interface/state obligations, and evidence appropriate to behavior or performance claims.
+- The [rd-design API reference](skills/rd-design/references/api-contracts-and-retries.md) adapts interface and retry methods, with semantic parity in the Chinese translation. Its [upstream MIT notice](skills/rd-design/references/agent-skills-LICENSE.txt) is included in each language's Skill payload. Storage-boundary validation and unknown-outcome reconciliation take precedence over broader upstream shortcuts.
+
+This change does not expand the distributed nine-Skill suite. Separately selected user-level engineering Skills are local adaptations with their own source pins and notices; the repository installer does not manage them. Upstream automatic commits, destructive resets, fixed size thresholds, mandatory constraints documents, and repeated approvals are not adopted. Static checks and bounded synthetic behavior probes do not establish production benefits or native loading in every client.
+
 ## Validation Dependency
 
 | Dependency | Canonical URL | License observed | Use in this project |
@@ -47,7 +57,7 @@ License data was checked through GitHub repository metadata and canonical reposi
 | PyYAML 6.0.3 | https://pyyaml.org/ | MIT | Pinned, non-runtime validation dependency used to parse Skill frontmatter and `agents/openai.yaml` with a real YAML parser. The repository does not vendor PyYAML source. |
 | jsonschema 4.25.1 | https://github.com/python-jsonschema/jsonschema | MIT | Pinned, non-runtime validation dependency used to validate public Codex TOML examples against the tracked JSON Schema. The repository does not vendor jsonschema source. |
 | tomli 2.4.1 | https://github.com/hukkin/tomli | MIT | Pinned fallback TOML parser for Python 3.9-3.10 validation environments. Python 3.11+ uses the standard-library `tomllib`; the repository does not vendor tomli source. |
-| OpenAI Codex config schema 0.170.0 | https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/core/config.schema.json | Apache-2.0 | Vendored as an offline validation snapshot with source URL, retrieval date, byte length, SHA-256 metadata, applicable notice, and a copy of the Apache-2.0 license under `schemas/`. The release-only gate compares it with the current official schema before publication. |
+| OpenAI Codex config schema 0.174.0 | https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/core/config.schema.json | Apache-2.0 | Vendored as an offline validation snapshot with source URL, retrieval date, byte length, SHA-256 metadata, applicable notice, and a copy of the Apache-2.0 license under `schemas/`. The release-only gate compares it with the current official schema before publication. |
 
 ## No Upstream Endorsement
 

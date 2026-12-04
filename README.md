@@ -1,13 +1,13 @@
 # Codex & Claude Kit
 
-An unofficial toolkit of configurations, global and project rules, custom instructions, task prompts, and reusable Skills for evidence-driven professional work with Codex and Claude. Its specialist focus is system design, architecture, research, requirements, standards, writing, and review.
+An unofficial toolkit of configurations, global and project rules, custom instructions, task prompts, and reusable Skills for evidence-driven professional work with Codex and Claude. Its focus includes system design, architecture, software engineering, research, requirements, standards, writing, and review.
 
 Codex and Claude Code are the primary local-agent entry points. Claude web/desktop instructions and Skills are also in scope, and ChatGPT web custom instructions remain a supported companion. Select each asset separately and retain its product-specific installation location and verification boundary.
 
 The rules and Skills retain a three-layer operating model within the broader toolkit:
 
 1. **Global directives**: personal behavioral rules for accuracy, evidence discipline, and response style.
-2. **Project document-delivery discipline**: project-level `AGENTS.md` rules for scope control, quality gates, security, MCP routing, and verification.
+2. **Project engineering and document-delivery discipline**: project-level `AGENTS.md` rules for scope control, software implementation, quality gates, security, MCP routing, and verification.
 3. **Research and document-delivery skills**: eight independent specialist `rd-*` skills plus one explicit delivery orchestrator for requirements, feasibility studies, evidence research, technical proposals, detailed designs, standards work, professional writing, independent review, and cross-session handoff.
 
 Codex retains the most extensive configuration examples. Claude Code has native global/project rules and selected settings/MCP entry points; support does not imply identical capabilities or full CLI/cloud coverage. The RD Skills remain focused on decision and document work; coding, test execution, deployment, and release execution use the client's core or specialist workflows.
@@ -18,11 +18,12 @@ Simplified Chinese users can start from `zh-CN/`. The English root remains the c
 
 ## Who This Is For
 
-Use this repository to configure a professional AI work environment and produce verifiable judgments, research, system designs, and documents.
+Use this repository to configure a professional AI work environment and produce verifiable judgments, research, system and feature designs, code implementations, and documents.
 
 It is designed for:
 
 - system designers, solution architects, and technical leads writing PRDs, feasibility reports, proposals, and designs;
+- software engineers working on feature design and code implementation;
 - product managers who need requirements to remain structured, prioritized, and traceable;
 - standards contributors and reviewers working on national, industry, enterprise, or internal specifications;
 - researchers and technical writers producing evidence reports, articles, and decision briefs;
@@ -53,9 +54,9 @@ Layer 1: Global rules
 Layer 2: Project rules
   {project}/AGENTS.md
   {project}/CLAUDE.md imports the shared core
-  - document delivery discipline
+  - engineering and document delivery discipline
   - spec injection
-  - document quality gates
+  - task acceptance and project quality gates
   - security and MCP routing
   - task routing
 
@@ -80,7 +81,7 @@ Source mappings (templates are inactive until installed):
   Simplified Chinese adapters: zh-CN/{codex,claude}/
 ```
 
-The source repository's root `AGENTS.md` is a maintainer-specific Layer 2 instruction file. It governs changes to this repository and is intentionally distinct from the distributable `codex/project/AGENTS.md.template` template copied into downstream document-delivery projects.
+The source repository's root `AGENTS.md` is a maintainer-specific Layer 2 instruction file. It governs changes to this repository and is intentionally distinct from the distributable `codex/project/AGENTS.md.template` template copied into downstream engineering and document-delivery projects. The shared template supports design-only, implementation-only, and combined requests without making the nine RD Skills a mandatory coding pipeline. See the [engineering-method adoption record](ATTRIBUTION.md#engineering-method-adoption).
 
 ## Quick Start
 
@@ -94,7 +95,7 @@ if [ ! -s "$codex_home/AGENTS.override.md" ] && [ ! -e "$codex_home/AGENTS.md" ]
   cp codex/global/AGENTS.md.template "$codex_home/AGENTS.md"
 fi
 
-# Project document-delivery discipline: only when the target does not exist
+# Project engineering and document-delivery discipline: only when the target does not exist
 if [ ! -s /path/to/your-project/AGENTS.override.md ] && [ ! -e /path/to/your-project/AGENTS.md ]; then
   cp codex/project/AGENTS.md.template /path/to/your-project/AGENTS.md
 fi

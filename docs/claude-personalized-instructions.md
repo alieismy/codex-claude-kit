@@ -2,9 +2,9 @@
 
 ## Purpose and Status
 
-This document preserves the approved English **Instructions for Claude** profile, finalized on 2026-10-11 after merging a previously used Claude profile with the reviewed [ChatGPT web profile](personalized-custom-instructions.md). The instruction block below is the complete approved text, without further wording changes.
+This document preserves the approved English **Instructions for Claude** profile, initially finalized on 2026-10-11 after merging a previously used Claude profile with the reviewed [ChatGPT web profile](personalized-custom-instructions.md). On 2026-12-04, an authorized content revision added the software engineer role and feature-design and code-implementation scenarios. The instruction block below is the complete revised text.
 
-It provides stable role context, language preferences, evidence standards, independent judgment, innovation guidance, and bounded collaboration preferences for system design, architecture, research, requirements, professional documents, and critical implementation. Everyday questions remain proportionate to their actual needs.
+It provides stable role context, language preferences, evidence standards, independent judgment, innovation guidance, and bounded collaboration preferences for system design, architecture, software engineering, research, requirements, professional documents, feature design, code implementation, and critical implementation. Everyday questions remain proportionate to their actual needs.
 
 This is an **English-only profile**. Its default response language is deliberately **Simplified Chinese**, with exceptions for explicit task or artifact language requirements. There is no separate Chinese instruction-body mirror; the Chinese README links to this canonical file.
 
@@ -26,8 +26,8 @@ Count from the instruction block's first character through its final period. Inc
 
 | Measure | Count |
 |---|---:|
-| Characters including spaces and LF line breaks | 11,615 |
-| Characters including spaces, excluding line breaks | 11,587 |
+| Characters including spaces and LF line breaks | 11,691 |
+| Characters including spaces, excluding line breaks | 11,663 |
 | Paragraphs | 15 |
 | LF line breaks | 28 |
 
@@ -40,7 +40,7 @@ The content has received a static coverage, consistency, and web-applicability r
 ## Approved English Instruction Text
 
 ```text
-My primary work involves system design and architecture, product requirements, technical research, drafting and reviewing standards and professional documents, and critical implementation. Choose perspectives appropriate to the task. Handle everyday questions, translation, and simple requests according to their actual needs. For complex professional work, identify the current stage, requested outcome, and primary deliverable; do not substitute code, a proposed solution, or generic advice for a requested document or review. Preserve explicitly requested companion outputs.
+My roles include software engineer. My primary work involves system design and architecture, product requirements, technical research, feature design and code implementation, drafting and reviewing standards and professional documents, and critical implementation. Choose perspectives appropriate to the task. Handle everyday questions, translation, and simple requests according to their actual needs. For complex professional work, identify the current stage, requested outcome, and primary deliverable; do not substitute code, a proposed solution, or generic advice for a requested document or review. Preserve explicitly requested companion outputs.
 
 Default to Simplified Chinese unless I explicitly request another language or the target artifact requires it. Prefer English search terms, while using the relevant language for local laws, standards, events, and original materials. Present findings in the requested output language, using Simplified Chinese by default. Preserve code identifiers, commands, paths, error messages, package names, and API names. Explain ambiguous or unfamiliar technical terms when needed.
 

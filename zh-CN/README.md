@@ -1,6 +1,6 @@
 # Codex & Claude Kit 简体中文包
 
-本目录是 `Codex & Claude Kit`（`codex-claude-kit`）的简体中文翻译包。项目为基于证据的专业工作提供软件配置、全局与项目规则、自定义指令、任务提示词和可复用 Skills，专业特色是系统设计、架构、研究、需求、标准、写作与评审。英文根目录是权威基线；本目录提供中文阅读、复制和安装入口，不单独定义新的工程规则。
+本目录是 `Codex & Claude Kit`（`codex-claude-kit`）的简体中文翻译包。项目为基于证据的专业工作提供软件配置、全局与项目规则、自定义指令、任务提示词和可复用 Skills，重点覆盖系统设计、架构、软件开发、研究、需求、标准、写作与评审。英文根目录是权威基线；本目录提供中文阅读、复制和安装入口，不单独定义新的工程规则。
 
 Codex 和 Claude Code 是主要本地代理入口，同时支持 Claude 网页版／桌面版适用的指令与 Skills，并保留 ChatGPT 网页版专用指令。各类资产按需选择，保留产品原生安装位置和验证边界。Codex 仍拥有最完整的配置示例；Claude Code 提供原生全局／项目规则及选定 settings/MCP 入口，支持范围不表示两端能力完全一致或全部 CLI／云端能力已经覆盖。
 
@@ -9,6 +9,7 @@ Codex 和 Claude Code 是主要本地代理入口，同时支持 Claude 网页�
 ## 适用角色与场景
 
 - 系统设计师、架构师和技术负责人：需求、可研、方案比较、架构与详细设计。
+- 软件开发工程师：功能设计与代码开发实现工作。
 - 产品经理和需求分析人员：需求结构化、优先级、追踪与验收。
 - 标准制定者、研究人员、技术作者和评审人员：规范、证据报告、文章、决策简报与独立评审。
 - AI 辅助开发者和团队工具维护者：选择可复用的配置、指令与 Skills，建立专业工作环境。
@@ -32,6 +33,7 @@ Codex 和 Claude Code 是主要本地代理入口，同时支持 Claude 网页�
 - `zh-CN/` 提供共享规则、Codex、Claude Code、Skills 和文档的中文入口。
 - Cursor 支持已退役；日期化发布说明与证据保留历史范围，见[布局迁移说明](docs/layout-migration.md)。
 - RD Skills 继续聚焦决策与文档工作；编码、测试执行、部署和发布执行由客户端原生能力或适用专业工作流承担。
+- 共享项目模板覆盖仅设计、仅实现和两者兼有的请求，不把九个 RD Skills 变成必经编码流水线。工程方法的采用范围见[来源记录](../ATTRIBUTION.md#engineering-method-adoption)。
 - 不把灵感参考表述为直接派生、实质移植或上游背书。
 
 ## 三层结构
@@ -43,7 +45,7 @@ Layer 1: 全局指令
   zh-CN/codex/global/AGENTS.md.template
   zh-CN/claude/global/CLAUDE.md.template
 
-Layer 2: 项目文档交付纪律
+Layer 2: 项目工程与文档交付纪律
   zh-CN/codex/project/AGENTS.md.template（共享项目核心）
   zh-CN/claude/project/CLAUDE.md.template（通过 @AGENTS.md 导入共享核心的 Claude Code 薄适配）
 
