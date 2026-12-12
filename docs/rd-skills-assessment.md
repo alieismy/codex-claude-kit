@@ -1,43 +1,48 @@
 # RD Skills Assessment and Evolution
 
-Status: implemented baseline; selective-adoption evidence refreshed 2026-10-05. Earlier dated compatibility observations retain their original scope.
+Updated 2026-12-12. The opening sections define current responsibilities. Names, counts and exclusions in earlier experiments describe those revisions only.
 
 The current platform/source arrangement follows the [2026-10-13 scope update](compatibility.md#2026-10-13-current-support-scope): Codex and Claude are maintained, Cursor is retired, and Skills have only two canonical language trees. Earlier experiments below retain their historical scope.
 
 ## Decision
 
-The original seven Skills were not redundant. They formed a coherent decision-and-document lifecycle: requirements, feasibility, research evidence, solution architecture, detailed design, standards work, and independent review.
-
-The first material role-level gap was source-backed professional writing, which was being forced into `rd-solution` or handled without a repeatable workflow; `rd-writing` now owns that work. A second comparative review against Matt Pocock's Skills and Trellis confirmed a different gap: no Skill owned explicit coordination of a multi-stage, multi-document, or cross-session engagement. This revision adds `rd-delivery` as an explicit orchestration Skill while keeping the other eight specialist Skills independently usable.
-
-The 2026-08-31 follow-up found one narrower elicitation gap, not a tenth Skill domain: when an identifiable external stakeholder holds a blocking fact, decision, or approval that the current user cannot provide, `rd-requirement` now routes to an on-demand questionnaire reference. `rd-delivery` records only its authoritative pointer, recipient role, blocked item, and return criterion.
+The suite contains fifteen independently usable specialists and one explicit orchestrator. The former `rd-review` becomes `rd-doc-review` with its seven existing modes and a new mode for reviewing development plans, test plans and test reports. Codebase analysis, development planning and diagnosis can each end before any code change. `rd-test` covers standalone software testing, including functional acceptance. See [engineering decisions, thirteen sources and worked example](rd-engineering.md) and [migration and rollback](installation.md#migrate-from-rd-review).
 
 ## Role Coverage
 
-| User work | Primary Skill | Supporting Skill | Boundary |
+| User work | Primary Skill | Supporting Skills or inputs | Boundary |
 |---|---|---|---|
-| Product and system requirements | `rd-requirement` | `rd-research`, `rd-review` | proposed technology is not automatically a requirement |
-| Project or technology viability | `rd-feasibility` | `rd-research`, `rd-review` | decision analysis, not design or adoption execution |
-| Open-source, AI-tool, API, and technology research | `rd-research` | `rd-feasibility`, `rd-review` | evidence first; popularity and demos are not fitness proof |
+| Product and system requirements | `rd-requirement` | `rd-research`, `rd-doc-review` | proposed technology is not automatically a requirement |
+| Project or technology viability | `rd-feasibility` | `rd-research`, `rd-doc-review` | decision analysis, not design or adoption execution |
+| Open-source, AI-tool, API, and technology research | `rd-research` | `rd-feasibility`, `rd-doc-review` | evidence first; popularity and demos are not fitness proof |
 | VPN, VPS, proxy, network, and system-configuration research | `rd-research` | `rd-solution`, `rd-design` | establish environment, topology, threat boundary, verification, and rollback |
-| System and software architecture | `rd-solution` | `rd-research`, `rd-review` | option selection and high-level architecture, not detailed contracts |
-| Implementation-ready technical design | `rd-design` | `rd-research`, `rd-review` | design configuration and rollback contracts, not operational commands |
-| Standards and normative documents | `rd-specification` | `rd-research`, `rd-review` | authority, applicability, and conformity remain explicit |
-| Technical articles, white papers, evidence reports, decision briefs | `rd-writing` | `rd-research`, `rd-review` | audience-ready narrative after evidence is stable |
-| Technical or public-affairs fact-checking and argument review | `rd-research`, `rd-review` | `rd-writing` | claim-level evidence and position-neutral review standards |
+| System and software architecture | `rd-solution` | `rd-research`, `rd-doc-review` | option selection and high-level architecture, not detailed contracts |
+| Implementation-ready technical design | `rd-design` | `rd-research`, `rd-doc-review` | design configuration and rollback contracts, not operational commands |
+| Standards and normative documents | `rd-specification` | `rd-research`, `rd-doc-review` | authority, applicability, and conformity remain explicit |
+| Technical articles, white papers, evidence reports, decision briefs | `rd-writing` | `rd-research`, `rd-doc-review` | audience-ready narrative after evidence is stable |
+| Technical or public-affairs fact-checking and argument review | `rd-research`, `rd-doc-review` | `rd-writing` | claim-level evidence and position-neutral review standards |
 | Multi-document programs, phase gates, artifact status, and cross-session handoff | `rd-delivery` | only the specialist Skills required by the engagement | explicit orchestration only; never a mandatory pipeline |
-| Core code implementation, tests, deployment, security scanning | Codex core workflows and specialized plugins | relevant `rd-*` design inputs | deliberately not duplicated as a generic document Skill |
+| Interaction and visual design | `rd-ui-ux` | `rd-requirement`, `rd-design` | walkthrough-ready screens and states with explicit prototype limits |
+| Codebase and change impact | `rd-codebase` | source revision and real call paths | separate facts, inferred intent and target behavior |
+| Development plan | `rd-dev-plan` | requirements, design and target repository | tasks, shared resources and checks without execution |
+| Failure diagnosis | `rd-diagnose` | failing build, symptoms and evidence | cause or next discriminating check, repairs scoped separately |
+| Feature implementation and fixes | `rd-implement` | `rd-design`, `rd-ui-ux` | code and developer checks, direct entry for clear small changes |
+| Independent code review | `rd-code-review` | requirements, contracts and the actual diff | read-only by default, separate findings from fixes |
+| Software testing and retest | `rd-test` | requirements and target environment | cases, automation or authorized execution with evidence limits |
+| Deployment, release, security scanning | client or project specialists | applicable design and test inputs | separate operational authority |
 
-## Why Nine, Not More
+## Ownership criteria
 
-- `rd-delivery` is a user-intent-gated orchestrator, not another authoring domain. It owns artifact maps, blocking edges, phase gates, status, and handoff, while delegating each document to the narrowest specialist Skill.
-- `rd-writing` owns narrative composition; `rd-research` owns evidence collection; `rd-review` owns an independent verdict. These trigger boundaries prevent a single Skill from researching, advocating, and approving its own output.
+- `rd-delivery` coordinates artifacts, dependencies, gates and handoffs only on explicit request. Each specialist owns its stage outputs.
+- `rd-writing` owns narrative composition, `rd-research` supplies evidence and `rd-doc-review` assesses documents. Keep reviewer recommendations separate from stakeholder approvals.
 - Open-source and AI-tool research, infrastructure/configuration research, and fact-checking share the same evidence contract. They are modes under `rd-research`, with focused references loaded on demand, rather than three competing top-level Skills.
-- Research-report and article review are modes under `rd-review` because they share findings, severity, remediation, and verdict mechanics.
+- Research-report and article review are modes under `rd-doc-review` because they share findings, severity, remediation, and verdict mechanics.
 - External-stakeholder questionnaires are a conditional `rd-requirement` elicitation mode, not an independently triggerable lifecycle or authoring domain.
-- Coding, deployment execution, browser automation, security scanning, and file-format manipulation already have stronger core or specialist workflows. Adding broad `rd-code` or `rd-operations` Skills would create trigger collisions and weaken ownership.
+- Designs, code, developer checks, independent review and software tests call for distinct evidence. Scope deliverables to the request and use existing project tools.
 
 ## External Design Evidence
+
+The following records predate the engineering expansion. For coding, testing and review scope, the current map and [engineering decision](rd-engineering.md) supersede earlier exclusions.
 
 - The 2026-09-20 [Astra guidance adoption and comparison](astra-guidance-adoption.md) records the bounded use of current OpenAI guidance and PrompTessor's task-template examples: instruction-blocker attribution and an optional task authority/completion block. The change preserves Skill bodies, descriptions, permissions, and invocation policies; its supplied-text comparisons do not establish native loading or cross-client behavior.
 - The 2026-09-20 [dual-model evaluation](dual-model-compatibility.md) checks that dated shared combination with Sol and Astra at high reasoning/high verbosity, preserves failures and native blockers, and adds a concise decision-brief fixture to `rd-writing` eval 4. At that baseline, each canonical language tree had 44 output cases; that change left the nine Skill bodies and routing unchanged.
@@ -70,7 +75,7 @@ The release audit inspected [`v1.2.0`](https://github.com/mattpocock/skills/rele
 | Parse Skill YAML and verify reference pointers in a real consumer-compatible shape | Adopt as a maintainer gate | A pinned PyYAML validator rejects malformed and duplicate-key frontmatter or `agents/openai.yaml`, missing or escaping local links, unlinked reference files, nested references, and reference-to-reference chains. PowerShell retains the repository-specific semantic checks. |
 | Primary-source research in one cited artifact | Already adopted | `rd-research` uses an explicit source hierarchy, counterevidence, version/date context, one canonical evidence package, and downstream handoff. |
 | Two-axis review | Already stronger in scope | `rd-review` applies alignment/evidence and intrinsic-quality/argument axes to requirements, feasibility, research, proposals, designs, standards, and articles rather than only code diffs. |
-| Router Skill for many manual commands | Do not adopt now | Only `rd-delivery` requires an explicit orchestration request; the eight specialist Skills are model-invoked and independently triggerable, so a second router would add cognitive and maintenance load without a distinct deliverable. |
+| Router Skill for many manual commands | Do not adopt now | Only `rd-delivery` requires an explicit orchestration request; the eight specialists at the time were model-invoked and independently triggerable, so a second router would add cognitive and maintenance load without a distinct deliverable. |
 | Mandatory background research agents | Do not adopt | Parallel research can be useful, but the Skill must remain correct when subagents are unavailable, unsuitable, or not authorized. |
 | Issue-tracker state machines, coding flows, TDD, implementation, and code review | Do not adopt | They conflict with the repository's intentional document-delivery and system-design scope. |
 | Tracker-specific maps, ticket labels, assignment claims, and automatic external writes | Do not adopt | Durable repository artifacts and explicit authority are portable; external tracker mutation remains task- and authorization-specific. |
@@ -121,15 +126,16 @@ The [bounded Codex pilot](agent-skills-pilot.md) ran six Chinese cases against e
 
 ## Implemented Quality Controls
 
+- Each language has 16 Skills with 188 trigger cases and 109 output cases. These counts describe evaluation definitions. Dated counts below retain their historical scope.
 - At least eight positive/near-miss trigger cases per Skill, with at least three cases on each side; the 2026-08-31 canonical English and Chinese roots each contain 76 cases
 - At least three output-quality evals per Skill; after integrating the released v1.7.4 design eval, the 2026-09-17 canonical English and Chinese roots each contain 42 cases: 36 from v1.7.4 plus six fixture-backed adoption cases. The earlier pilot baseline contained 41 including those six.
-- Focused `references/` for requirement elicitation, research, review, writing, and delivery modes
+- Focused `references/` for specialist modes such as discovery, design, testing and review
 - `agents/openai.yaml` UI metadata without MCP dependencies; specialist Skills retain default invocation policy
 - `rd-delivery` alone requires an explicit orchestration request in the request content; no platform-specific invocation flag restricts it to named invocation
 - Global `AGENTS.md` v7.8 keeps truthfulness, response modes, value-first execution, context health, execution efficiency and context hygiene, pre-output review, output rules, evidence-state boundaries, no-change legitimacy, bounded implementation discipline, existing-behavior and instruction-surface protection, validation-failure attribution, task routing, and a compact per-domain baseline active without duplicating full Skill workflows; unavailable or unselected Skills therefore degrade explicitly instead of removing the control plane
 - Codex and Claude control surfaces distinguish documentation, source, static/effective configuration, runtime, and production acceptance, and accept a supported no-change conclusion
 - Two canonical English and Chinese Skill trees preserve the request-based `rd-delivery` invocation contract; installation and packaging read those sources without maintained platform Skill mirrors
-- A PowerShell installer limits replacement to the declared nine Skills, verifies backups and staging trees, restores on replacement failure, and supports a read-only exact-tree check
+- A PowerShell installer limits replacement to the declared sixteen Skills, verifies backups and staging trees, restores on replacement failure, and supports a read-only exact-tree check
 - Repository validation uses real YAML, TOML, JSON, and JSON-Schema parsers, then verifies Skill structure and references, LF endings, required bilingual equality, value-first and evidence contracts, Codex example schema/runtime-baseline semantics, cross-platform reasoning governance, Context7 version consistency, platform prompt prefixes, Claude Bash/PowerShell permission and attribution settings, Unix installation prerequisites, maintainer/context/prompt contracts, current GSD attribution, and the `.tmp/local/` boundary
 - The [negative regression runner](../scripts/test-validator.ps1) exercises the maintained Skill, rule, configuration, prompt, installation, and attribution contracts, including rejection of retired Cursor source roots
 

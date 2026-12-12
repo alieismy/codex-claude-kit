@@ -48,7 +48,11 @@ The 2026-12-04 software-engineering follow-up reviewed [Addy Osmani Agent Skills
 - The [shared project template](codex/project/AGENTS.md.template) adds conditional software-implementation controls: deliverable routing, task acceptance versus standing gates, verifiable slices, interface/state obligations, and evidence appropriate to behavior or performance claims.
 - The [rd-design API reference](skills/rd-design/references/api-contracts-and-retries.md) adapts interface and retry methods, with semantic parity in the Chinese translation. Its [upstream MIT notice](skills/rd-design/references/agent-skills-LICENSE.txt) is included in each language's Skill payload. Storage-boundary validation and unknown-outcome reconciliation take precedence over broader upstream shortcuts.
 
-This change does not expand the distributed nine-Skill suite. Separately selected user-level engineering Skills are local adaptations with their own source pins and notices; the repository installer does not manage them. Upstream automatic commits, destructive resets, fixed size thresholds, mandatory constraints documents, and repeated approvals are not adopted. Static checks and bounded synthetic behavior probes do not establish production benefits or native loading in every client.
+That 2026-12-04 change retained the then-current nine-Skill suite. Separately selected user-level engineering Skills are local adaptations with their own source pins and notices; the repository installer does not manage them. Upstream automatic commits, destructive resets, fixed size thresholds, mandatory constraints documents, and repeated approvals are not adopted. Static checks and bounded synthetic behavior probes do not establish production benefits or native loading in every client.
+
+## Engineering Skills comparison
+
+The [2026-12-12 assessment](docs/rd-engineering.md) identifies source snapshots from all thirteen repositories, selected mechanisms and excluded dependencies for this expansion. The additional workflows and examples were written independently. No upstream templates, scripts, design catalogs or personal Skill payloads were imported. The existing MIT notice for API design remains applicable to its original reference.
 
 ## Validation Dependency
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "故障诊断"
+  short_description: "复现软件故障、检验竞争解释并明确根因证据和未知边界"
+  default_prompt: "使用 $rd-diagnose 定位此故障的原因，或给出足以区分剩余解释的最小检查。"

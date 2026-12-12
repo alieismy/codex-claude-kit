@@ -6,6 +6,38 @@ The installed Codex CLI and the official npm registry both reported `0.177.3`. T
 
 Compared with `0.174.0`, the schema adds 15 feature flags, a provider `usage_url` field and new terminal controls. The plugin MCP server's `enabled` field no longer declares a default of `true`. The schema describes omission as preserving the bundled setting. The six public examples retain their parsed values. On Windows, `pwsh ./scripts/validate-release.ps1` validated all six against the live schema and strict-loaded each with Codex `0.177.3` in an isolated `CODEX_HOME`. These checks cover configuration loading only. Plugin behavior and live MCP connections remain unverified.
 
+<a id="rd-engineering-smoke"></a>
+
+## 2026-12-12 local engineering Skill probes
+
+### Sixteen-Skill development snapshot
+
+On Windows, we used the installer and project templates in fresh temporary projects. The CLI versions and isolation limits are the same as for the preview below. The following synthetic tasks did not name a Skill. Codex command events showed a successful read referring to each expected name. Claude listed sixteen RD Skills and called the corresponding Skill. These are development samples. The wording changed during testing and the tools did not always identify the selected source path.
+
+| Request | Observations |
+|---|---|
+| English codebase impact assessment and development plan | Both clients used `rd-codebase` for a CSV ID change and `rd-dev-plan` for a shared schema. Both identified the old reader and contract dependency. A Codex project inspection reported an approval failure, leaving actual verification commands open. |
+| Chinese test design only | Both used `rd-test`, marked the proposed cases **Not run**, and identified the empty mock and desktop screenshot as insufficient evidence for item types and narrow-screen focus. An earlier supplied-text sample had marked an unrequested run blocked. |
+| Chinese diagnosis only | Both used `rd-diagnose`. Claude initially treated one possible gateway record as sufficient to exclude other requests. After a workflow and evaluation update, both clients recognized the sampling and ingress gaps in a focused follow-up. The follow-up specified sampling explicitly. |
+| English standalone unit tests | Both used `rd-test` and returned test code. We repeated Claude's request after our capture truncated the first response. We then inspected the complete modules and ran them separately with `python -B -m unittest -v`. For `normalize(n)` accepting integers 1–5, all three Codex tests and six Claude tests passed on the reference implementation. Each suite detected three separate variants that rejected 5, accepted 0 or accepted 6. |
+| Two adjacent requests | For an implementation diff with developer checks, both clients used `rd-implement`. For a read-only review of a test diff, both identified a skipped assertion. Claude invoked `rd-code-review`. Codex showed no Skill read when limited to supplied materials. With permission to read workflow instructions, the implicit and explicitly named Codex probes both showed a read of `rd-code-review`. None of the four original requests showed a call to `rd-test`. |
+
+The local Skill Creator `scripts/quick_validate.py` (SHA-256 `d5f7765b4453b98cee2f32e40f1019a55c5208547d73408ed97adb6c034cc608`) accepted all 32 bilingual entries. This checks file structure. These samples do not establish performance on the full evaluation set or on a real product.
+
+### Earlier thirteen-Skill preview
+
+The retired name below identifies the actual workflow at the time.
+
+Synthetic tasks on Windows with Codex CLI `0.177.3` and Claude Code `2.1.332`. Each fresh temporary project received the applicable project templates and thirteen Skills in the client's project location. Personal installations were untouched. Codex used ephemeral sessions ignoring user config. Claude restricted settings sources to the project, with limited tools and strict MCP configuration. Some inherited user or account context may remain. Events show a read or invocation in a given run. Same-name personal sources cannot be ruled out in every case.
+
+| Task and method | Observations and limits |
+|---|---|
+| Ask for the matching project Skill without naming it. Review a PR's interaction document and code separately, design a bulk review flow and assess a successful mock with the real save service offline. | Both clients showed reads or calls for `rd-doc-review`, `rd-code-review`, `rd-ui-ux` and `rd-functional-test`. Responses identified the R3/S2 conflict, upper-bound error, failed versus unknown states and blocked versus unexecuted tests. Claude initially claimed a green base lacked coverage of 5. After adding a coverage constraint and case, the repeat acknowledged coverage was unclear. |
+| Ask for the matching workflow to fix Python integer validation `1 <= n < 5` under AC-2, including 5 and adding unittest coverage. | Both selected `rd-implement`. Claude wrote the files. The Codex subprocess reported a sandbox approval failure and did not complete file edits. A separate Codex run returned source contents. After inspection, both sets ran in separate temporary directories via `python -B -m unittest -v`. Each failed only on 5 with the old function and passed two tests with the fix. A separate nine-input check confirmed the expected values. |
+| No Skill hint. Chinese PRD for batches up to five with retry only on confirmed failures and unknown baseline. English software design for a shared integer check preserving CLI and HTTP interfaces. | Codex showed `rd-requirement` and `rd-design` reads. Claude listed thirteen names but invoked neither workflow initially. After clarifying the Claude project adapter, each repeated task invoked its matching Skill once. A sentence translation did not invoke a Skill. |
+
+These observations are separate from initial supplied-text probes. Instructions evolved during development. There was no randomized or blinded comparison. The probes do not establish reliable automatic routing, full eval execution, account sync, desktop behavior, real usability or business acceptance.
+
 ## 2026-12-04 release preflight
 
 The official npm registry reports Codex `0.174.0`; the user's existing desktop CLI remains `0.173.0`. The [tagged `0.174.0` schema](https://raw.githubusercontent.com/openai/codex/rust-v0.174.0/codex-rs/core/config.schema.json) is byte-identical to the [official live schema](https://developers.openai.com/codex/config-schema.json): 290,113 bytes, with SHA-256 and provenance in `schemas/codex-config.schema.meta.json`. The tagged Apache-2.0 license matches the vendored copy. The `0.173.0` tagged schema was checked and does not match the current live schema.

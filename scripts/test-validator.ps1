@@ -654,20 +654,35 @@ try {
         Set-LfText -Path $path -Content $mutated
     }
 
+    Invoke-NegativeCase -Name "rd-engineering-routes" -ExpectedPattern @(
+        "Missing expected RD Skill 'rd-code-review'",
+        "Unexpected RD Skill 'rd-review'",
+        "Missing expected RD Skill 'rd-test'",
+        "Unexpected RD Skill 'rd-functional-test'",
+        "Global AGENTS\.md is missing minimum RD domain '软件测试'",
+        "Global AGENTS\.md is missing minimum RD domain '开发计划'"
+    ) -Mutate {
+        param($caseRoot)
+        Rename-Item -LiteralPath (Join-Path $caseRoot "skills/rd-code-review") -NewName "rd-review"
+        Rename-Item -LiteralPath (Join-Path $caseRoot "skills/rd-test") -NewName "rd-functional-test"
+        $path = Join-Path $caseRoot "zh-CN/codex/global/AGENTS.md.template"
+        Set-LfText -Path $path -Content ((Get-Content -LiteralPath $path -Raw).Replace('**软件测试：**', '**检查：**').Replace('**开发计划：**', '**计划：**'))
+    }
+
     Invoke-NegativeCase -Name "greenfield-research-gate" -ExpectedPattern @(
         "Greenfield research-gate surface is missing 'GitHub is a candidate source, not the sole authority\.'",
-        "Greenfield research-gate surface is missing 'Implementation is outside the RD Skills' delivery boundary'"
+        "Greenfield research-gate surface is missing 'This research gate does not authorize implementation'"
     ) -Mutate {
         param($caseRoot)
 
         $path = Join-Path $caseRoot "codex/examples/PROMPTS.md"
         $content = Get-Content -LiteralPath $path -Raw
         $mutated = $content.Replace("GitHub is a candidate source, not the sole authority.", "GitHub provides the source list.")
-        $mutated = $mutated.Replace("Implementation is outside the RD Skills' delivery boundary", "Implementation follows later")
+        $mutated = $mutated.Replace("This research gate does not authorize implementation", "Implementation follows later")
         if (
             $mutated -eq $content -or
             $mutated.Contains("GitHub is a candidate source, not the sole authority.") -or
-            $mutated.Contains("Implementation is outside the RD Skills' delivery boundary")
+            $mutated.Contains("This research gate does not authorize implementation")
         ) {
             throw "Fixture could not remove the complete greenfield research/approval contract."
         }
@@ -1060,16 +1075,16 @@ try {
     }
 
     Invoke-NegativeCase -Name "crlf-line-endings" -ExpectedPattern @(
-        "CRLF line ending found: .*rd-review[\\/]references[\\/]",
+        "CRLF line ending found: .*rd-doc-review[\\/]references[\\/]",
         "CRLF line ending found: .*requirements-validation\.txt"
     ) -Mutate {
         param($caseRoot)
 
         # A nested Markdown reference and a root .txt file prove the single-pass scan still reaches both.
-        $reference = Get-ChildItem -LiteralPath (Join-Path $caseRoot "skills/rd-review/references") -Filter "*.md" -File |
+        $reference = Get-ChildItem -LiteralPath (Join-Path $caseRoot "skills/rd-doc-review/references") -Filter "*.md" -File |
             Select-Object -First 1
         if (-not $reference) {
-            throw "Fixture requires an rd-review reference file."
+            throw "Fixture requires an rd-doc-review reference file."
         }
         foreach ($path in @($reference.FullName, (Join-Path $caseRoot "requirements-validation.txt"))) {
             $content = [System.IO.File]::ReadAllText($path).Replace("`r`n", "`n").Replace("`n", "`r`n")

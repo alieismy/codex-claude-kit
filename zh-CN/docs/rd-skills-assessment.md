@@ -1,43 +1,48 @@
 # RD Skills 评估与演进说明
 
-状态：已实施基线；2026-10-05 更新选择性吸收证据。此前注明日期的兼容性观察保留原有适用范围。
+2026-12-12 更新。本页前半部分是现行职责。旧试验的名称、数量和排除项仅反映当时的范围。
 
 当前平台与源布局遵循[兼容性文档](compatibility.md)中的 2026-10-13 范围更新：维护 Codex 和 Claude，Cursor 已退役，Skills 只保留两棵语言权威源。下文早期试验保留当时的适用范围。
 
 ## 结论
 
-原有 7 个 Skill 不多余。它们构成了完整的决策与文档生命周期：需求、可研、研究证据、解决方案架构、详细设计、标准规范和独立评审。
-
-第一次角色任务覆盖分析确认了一项实质缺口：有来源支撑的专业写作此前被迫放入 `rd-solution`，或缺少稳定工作流，因此由 `rd-writing` 负责。进一步对照 Matt Pocock Skills 与 Trellis 后，又确认了性质不同的第二项缺口：没有 Skill 负责明确编排多阶段、多文档或跨会话任务。本次新增 `rd-delivery` 作为显式编排 Skill，其余 8 个专业 Skill 仍可独立使用。
-
-2026-08-31 的后续审计发现了一个更窄的需求获取缺口，而不是第十个 Skill 领域：当可识别的外部责任人掌握当前用户无法提供的阻塞性事实、决策或批准时，`rd-requirement` 现在路由到按需问卷 reference。`rd-delivery` 只记录其权威指针、接收角色、阻塞项和返回判据。
+现行套件包括 15 个可独立使用的专业 Skill 和 1 个显式编排 Skill。原 `rd-review` 改名为 `rd-doc-review`，保留原有七种文档模式，并新增开发计划、测试计划和测试报告的评审模式。代码库分析、开发计划和故障诊断均可独立交付。`rd-test` 负责独立软件测试，保留功能验收。详见[工程能力评估、13 个上游来源和贯穿案例](rd-engineering.md)以及[迁移与回退](installation.md#migrate-from-rd-review)。
 
 ## 角色任务覆盖
 
-| 日常工作 | 主 Skill | 辅助 Skill | 边界 |
+| 日常工作 | 主 Skill | 辅助 Skill 或输入 | 边界 |
 |---|---|---|---|
-| 产品与系统需求 | `rd-requirement` | `rd-research`、`rd-review` | 建议技术不会自动成为需求 |
-| 项目或技术可行性 | `rd-feasibility` | `rd-research`、`rd-review` | 负责决策分析，不负责设计或采用执行 |
-| 开源、AI 工具、API 与技术研究 | `rd-research` | `rd-feasibility`、`rd-review` | 证据优先；热度和演示不是适用性证明 |
+| 产品与系统需求 | `rd-requirement` | `rd-research`、`rd-doc-review` | 建议技术不会自动成为需求 |
+| 项目或技术可行性 | `rd-feasibility` | `rd-research`、`rd-doc-review` | 负责决策分析，不负责设计或采用执行 |
+| 开源、AI 工具、API 与技术研究 | `rd-research` | `rd-feasibility`、`rd-doc-review` | 证据优先；热度和演示不是适用性证明 |
 | VPN、VPS、代理、网络与系统配置研究 | `rd-research` | `rd-solution`、`rd-design` | 先建立环境、拓扑、威胁边界、验证和回退 |
-| 系统与软件架构 | `rd-solution` | `rd-research`、`rd-review` | 负责方案选择和概要架构，不负责详细契约 |
-| 可进入实现阶段的技术设计 | `rd-design` | `rd-research`、`rd-review` | 设计配置和回退契约，不编写运行命令 |
-| 标准和规范性文档 | `rd-specification` | `rd-research`、`rd-review` | 明确效力、适用性和符合性 |
-| 技术文章、白皮书、证据报告、决策简报 | `rd-writing` | `rd-research`、`rd-review` | 证据稳定后形成面向受众的成稿 |
-| 技术或时政文章事实核查与论证审读 | `rd-research`、`rd-review` | `rd-writing` | 逐项主张核验，证据标准不随立场变化 |
+| 系统与软件架构 | `rd-solution` | `rd-research`、`rd-doc-review` | 负责方案选择和概要架构，不负责详细契约 |
+| 可进入实现阶段的技术设计 | `rd-design` | `rd-research`、`rd-doc-review` | 设计配置和回退契约，不编写运行命令 |
+| 标准和规范性文档 | `rd-specification` | `rd-research`、`rd-doc-review` | 明确效力、适用性和符合性 |
+| 技术文章、白皮书、证据报告、决策简报 | `rd-writing` | `rd-research`、`rd-doc-review` | 证据稳定后形成面向受众的成稿 |
+| 技术或时政文章事实核查与论证审读 | `rd-research`、`rd-doc-review` | `rd-writing` | 逐项主张核验，证据标准不随立场变化 |
 | 多文档任务、阶段门禁、制品状态和跨会话交接 | `rd-delivery` | 仅调用任务所需的专业 Skill | 仅显式编排，不构成强制流水线 |
-| 核心代码、测试、部署、安全扫描 | Codex 基础工作流和专业插件 | 相关 `rd-*` 设计输入 | 不重复建设通用文档 Skill |
+| 交互与视觉设计 | `rd-ui-ux` | `rd-requirement`、`rd-design` | 交付可走查的状态和界面规格，原型另标证据范围 |
+| 存量系统与变更影响 | `rd-codebase` | 当前版本及真实调用关系 | 区分当前事实、推测意图和目标需求 |
+| 开发任务规划 | `rd-dev-plan` | 已有需求、设计与目标仓库 | 交付任务、共享资源依赖和验证点，计划本身不授权实施 |
+| 故障定位 | `rd-diagnose` | 失败版本、可用症状和证据 | 给出根因或可区分假设的下一步，修复另按授权 |
+| 功能实现与修复 | `rd-implement` | `rd-design`、`rd-ui-ux` | 代码和自测，明确的小改可直接开始 |
+| 独立代码评审 | `rd-code-review` | 需求、契约和实际变更 | 默认只读，评审发现和修复分别处理 |
+| 软件测试与复验 | `rd-test` | 需求和目标环境 | 用例、自动化或授权执行，区分结果和未验范围 |
+| 部署、发布、安全扫描 | 客户端或项目专业工作流 | 适用的设计和测试输入 | 操作另行授权 |
 
-## 为什么是 9 个，而不是更多
+## 职责划分依据
 
-- `rd-delivery` 是受用户意图门控的编排器，不是新的文档编写领域。它负责制品地图、阻塞关系、阶段门禁、状态和交接，并把具体文档委派给最匹配的专业 Skill。
-- `rd-writing` 负责叙事成稿，`rd-research` 负责证据，`rd-review` 负责独立结论。该边界避免同一 Skill 同时研究、主张并批准自己的产出。
+- `rd-delivery` 仅在明确请求编排时协调制品、依赖、门禁和交接。各阶段的专业产出由对应 Skill 负责。
+- `rd-writing` 负责叙事成稿，`rd-research` 负责证据，`rd-doc-review` 负责独立文档结论。评审建议与干系人批准分开。
 - 开源与 AI 工具研究、基础设施/配置研究、事实核查共享同一证据契约，因此作为 `rd-research` 的按需模式，而不是新增 3 个互相竞争的顶层 Skill。
-- 研究报告评审和文章评审共享问题定位、分级、整改和结论机制，因此作为 `rd-review` 模式。
+- 研究报告评审和文章评审共享问题定位、分级、整改和结论机制，因此作为 `rd-doc-review` 模式。
 - 外部责任人确认问卷是 `rd-requirement` 的条件性需求获取模式，不是独立可触发的生命周期或写作领域。
-- 编码、部署执行、浏览器自动化、安全扫描和文件格式处理已有更强的基础或专业工作流。增加宽泛的 `rd-code` 或 `rd-operations` 会产生触发冲突并削弱职责归属。
+- 设计稿、代码、自测、独立评审和软件测试需要不同的证据。按请求定义交付物，使用已有项目工具，不强制安装通用技术栈。
 
 ## 外部设计依据
+
+以下为工程扩展前的历史决策，保留原文供追溯。关于编码、测试和评审范围的旧排除项以本页现行职责和[工程取舍](rd-engineering.md)为准。
 
 - 2026-09-20 的 [Astra 指南吸收与比较](astra-guidance-adoption.md)记录对当前 OpenAI 指南和 PrompTessor 任务模板示例的有边界吸收：说明导致阻塞的指令依据，以及可选的任务授权与完成条件块。改动保留 Skill 正文、description、权限和调用策略；显式提供文本的比较不证明原生加载或跨客户端行为。
 - 2026-09-20 的[双模型评估](dual-model-compatibility.md)以 high 推理/high 输出详细程度检查 Sol 与 Astra 在该日期的共享组合，保留失败与原生阻塞，并为 `rd-writing` eval 4 增加简短决策简报 fixture。该基线下每个 canonical 语言目录有 44 个输出用例；当次变更未修改九个 Skill 正文和路由。
@@ -70,7 +75,7 @@
 | 用真实消费端兼容形状解析 Skill YAML 并验证 reference 指针 | 作为维护门禁采纳 | 固定版本的 PyYAML Validator 会拒绝畸形或重复键的 Frontmatter、`agents/openai.yaml`、缺失或越界的本地链接、未被引用的 reference、嵌套 reference 和 reference 之间的链式跳转；PowerShell 继续负责仓库特有的语义检查。 |
 | 一手来源研究并形成单一带引用制品 | 已采纳 | `rd-research` 已包含来源层级、反证、日期/版本背景、单一权威证据包和下游交接。 |
 | 双轴评审 | 已覆盖更广范围 | `rd-review` 把对齐/证据轴与内在质量/论证轴用于需求、可研、研究、方案、设计、标准和文章，而非只评审代码差异。 |
-| 为大量手动命令增加 Router Skill | 暂不采纳 | 只有 `rd-delivery` 要求请求明确提出编排；8 个专业 Skill 可由模型独立触发，增加第二个路由器没有独立交付物，只会增加认知与维护成本。 |
+| 为大量手动命令增加 Router Skill | 暂不采纳 | 只有 `rd-delivery` 要求请求明确提出编排；当时的 8 个专业 Skill 可由模型独立触发，增加第二个路由器没有独立交付物，只会增加认知与维护成本。 |
 | 强制使用后台研究代理 | 不采纳 | 并行研究可能有价值，但 Skill 在子代理不可用、不适用或未获授权时仍必须正确运行。 |
 | Issue Tracker 状态机、编码流程、TDD、实现和代码评审 | 不采纳 | 与仓库明确限定的文档交付和系统设计范围冲突。 |
 | Tracker 专用关系图、标签、任务认领和自动外部写入 | 不采纳 | 持久化仓库制品和明确授权边界可移植；外部 Tracker 变更仍取决于具体任务与授权。 |
@@ -121,15 +126,16 @@
 
 ## 已实施质量控制
 
+- 当前每种语言有 16 个 Skill，共定义 188 个触发用例和 109 个输出用例。以下带日期的数量保留为历史基线。
 - 每个 Skill 至少包含 8 个正向/近邻负向触发用例，正负各不少于 3 个；2026-08-31 英文和中文 canonical 根目录各有 76 个用例
 - 每个 Skill 至少有 3 个输出质量评测；合入已发布的 v1.7.4 设计评估用例后，2026-09-17 英文和中文 canonical 根目录各有 42 个用例：v1.7.4 的 36 个加上六个配有 fixture 的吸收用例。此前试验基线包含这六个在内共 41 个。
-- `rd-requirement`、`rd-research`、`rd-review`、`rd-writing` 和 `rd-delivery` 使用聚焦的 `references/`
+- 产品发现、设计、测试、评审等专业模式按需读取 `references/`
 - `agents/openai.yaml` 提供 UI 元数据且不声明 MCP 依赖；专业 Skill 保持默认调用策略
 - 只有 `rd-delivery` 要求请求内容明确提出编排；不再使用将其限制为点名调用的平台专用开关
 - 全局 `AGENTS.md` v7.8 常驻真实性纪律、响应模式、价值优先执行、上下文健康、执行效率与上下文卫生、输出前审核、输出规则、证据状态边界、“无需修改”合法性、有边界的实现纪律、既有行为与指令面保护、验证失败归因、任务路由和按领域划分的精简基线，不复制完整 Skill 工作流；Skill 未被选择或不可用时会显式降级，而不是丢失控制面
 - Codex 和 Claude 控制面区分文档、源码、静态/生效配置、运行和生产验收，并接受有证据支撑的“无需修改”结论
 - 英文和中文两棵 Skill 权威源保留按请求内容判断的 `rd-delivery` 调用契约；安装与打包直接读取这些源，不维护平台 Skill 镜像
-- PowerShell 安装脚本把替换范围限制在声明的 9 个 Skills，校验备份和暂存树，在替换失败时恢复原安装，并支持只读的安装树精确检查
+- PowerShell 安装脚本把替换范围限制在声明的 16 个 Skills，校验备份和暂存树，在替换失败时恢复原安装，并支持只读的安装树精确检查
 - 仓库验证使用真实 YAML、TOML、JSON 和 JSON Schema Parser，再检查 Skill 结构与 reference、LF 换行、规定的双语一致性、价值优先与证据契约、Codex 示例的 Schema/运行基线语义、跨平台推理治理、Context7 版本一致性、平台提示词前缀、Claude Bash/PowerShell 权限与 attribution、Unix 安装前置条件、维护者/上下文/提示词契约、当前 GSD 归属以及 `.tmp/local/` 边界
 - 独立的[负向回归脚本](../../scripts/test-validator.ps1)验证当前 Skill、规则、配置、提示词、安装与归属契约，并检查已退役的 Cursor 源目录不得恢复
 

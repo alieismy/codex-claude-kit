@@ -41,7 +41,12 @@ If the target spans modes, choose one primary mode and load a second reference o
 - Decompose broad topics into answerable claims or research questions
 - Record scope, jurisdiction, relevant date/version, required precision, and stopping condition
 - Separate facts to retrieve from decisions that require user or stakeholder authority
-- Identify whether the evidence supports `rd-requirement`, `rd-feasibility`, `rd-solution`, `rd-design`, `rd-specification`, `rd-writing`, or `rd-review`
+- Name the downstream owner for each decision-material claim. Use
+  `rd-codebase` for a requested current-code map or impact analysis,
+  `rd-dev-plan` for a work plan, `rd-diagnose` for an unexplained failure or
+  regression, and `rd-test` for test design or execution when those are the
+  requested deliverables. Supply research evidence to the responsible
+  workflow when an external fact, standard, or comparison remains material.
 
 **Completion criterion:** every research question is answerable within a stated scope and stopping condition, and user-owned decisions are separated from retrievable facts.
 
@@ -88,7 +93,7 @@ Assess each material source for authority, currency, directness, independence, a
 - When the evidence does not justify a modification, state a bounded no-change conclusion and what new evidence would reopen it; do not manufacture an optimization
 - List evidence gaps, verification actions, and what would change the conclusion
 - For multi-stage work, maintain one canonical evidence package in the repository's established location and link supporting notes rather than scattering final claims across temporary files
-- Keep raw notes separate from publication-ready prose; use `rd-writing` for the final narrative and `rd-review` for an independent verdict
+- Keep raw notes separate from publication-ready prose; use `rd-writing` for the final narrative and `rd-doc-review` for an independent document verdict
 - Quote or preserve only the signal needed to support a claim; point to controlled raw evidence instead of copying sensitive or voluminous output into the handoff
 
 **Completion criterion:** each research question has a bounded answer, evidence link, confidence or limitation, falsifier or follow-up where material, and one identifiable downstream handoff.

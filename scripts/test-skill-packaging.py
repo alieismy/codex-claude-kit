@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import sys
 import subprocess
 import tempfile
 import unittest
@@ -13,6 +14,11 @@ import zipfile
 REPO = Path(__file__).resolve().parents[1]
 SCRIPT = REPO / "scripts/package-claude-ai-skills.ps1"
 PWSH = shutil.which("pwsh")
+# Trial mode exercises the same payload and locking checks before a local commit.
+# CI uses the default clean-tree contract.
+TRIAL = "--allow-dirty" in sys.argv
+if TRIAL:
+    sys.argv.remove("--allow-dirty")
 
 
 class PackagingTests(unittest.TestCase):
@@ -29,6 +35,8 @@ class PackagingTests(unittest.TestCase):
                 self.env.pop(key)
 
     def invoke(self, *args, script=SCRIPT):
+        if TRIAL and script == SCRIPT:
+            args = (*args, "-AllowDirty")
         return subprocess.run([PWSH, "-NoProfile", "-File", str(script),
                                "-OutputRoot", str(self.output), *args],
                               env=self.env, capture_output=True, text=True, encoding="utf-8", timeout=45)
@@ -41,6 +49,9 @@ class PackagingTests(unittest.TestCase):
             self.assert_success(self.invoke("-Language", language))
             output = self.output / language
             manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+            status = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain", "--", str(source)],
+                                    capture_output=True, check=True, env=self.env, timeout=15)
+            self.assertEqual(manifest["uncommittedChanges"], bool(status.stdout))
             expected_names = {p.name for p in source.iterdir() if p.is_dir()}
             self.assertEqual({a["skill"] for a in manifest["archives"]}, expected_names)
             for archive in manifest["archives"]:
@@ -57,8 +68,22 @@ class PackagingTests(unittest.TestCase):
         self.assert_success(self.invoke())
         sentinel = self.output / "en/keep.txt"
         sentinel.write_text("unmanaged", encoding="utf-8")
-        self.assert_success(self.invoke("-Changed", "-SyncedRoot", str(REPO / "skills")))
-        self.assertEqual(list((self.output / "en").glob("*.zip")), [])
+        retired = ("rd-review", "rd-functional-test")
+        synced = self.root / "synced"
+        shutil.copytree(REPO / "skills", synced)
+        archives = {self.output / "en" / f"{name}.zip" for name in retired}
+        for name in retired:
+            (synced / name).mkdir()
+        for archive in archives:
+            archive.write_bytes(b"personal rollback copy")
+        result = self.invoke("-Changed", "-SyncedRoot", str(synced))
+        self.assert_success(result)
+        for name in retired:
+            self.assertIn(f"Legacy {name} found", result.stdout)
+            self.assertIn(f"Legacy {name}.zip", result.stdout)
+        self.assertEqual(set((self.output / "en").glob("*.zip")), archives)
+        for archive in archives:
+            self.assertEqual(archive.read_bytes(), b"personal rollback copy")
         self.assertEqual(json.loads((self.output / "en/manifest.json").read_text())["archives"], [])
         self.assertEqual(sentinel.read_text(), "unmanaged")
 
@@ -68,14 +93,15 @@ class PackagingTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assert_success(self.invoke())
                 wrapper = self.root / "locked.ps1"
-                wrapper.write_text("""param($OutputRoot, $Script, $Source, $Name)
+                wrapper.write_text("""param($OutputRoot, $Script, $Source, $Name, [switch]$Trial)
 $held = [IO.File]::Open((Join-Path $OutputRoot "en/$Name"), 'Open', 'Read', 'None')
 try {
-    & pwsh -NoProfile -File $Script -OutputRoot $OutputRoot -Changed -SyncedRoot $Source
+    & pwsh -NoProfile -File $Script -OutputRoot $OutputRoot -Changed -SyncedRoot $Source -AllowDirty:$Trial
     exit $LASTEXITCODE
 } finally { $held.Dispose() }
 """, encoding="utf-8")
-                result = self.invoke("-Script", str(SCRIPT), "-Source", str(REPO / "skills"), "-Name", name, script=wrapper)
+                result = self.invoke("-Script", str(SCRIPT), "-Source", str(REPO / "skills"), "-Name", name,
+                                     *(["-Trial"] if TRIAL else []), script=wrapper)
                 self.assertNotEqual(result.returncode, 0, result.stdout)
                 self.assertNotIn("no archives selected", result.stdout)
                 if name.endswith(".zip"):

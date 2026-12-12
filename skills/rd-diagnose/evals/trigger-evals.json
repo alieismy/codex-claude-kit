@@ -1,0 +1,42 @@
+[
+  {
+    "query": "Find out why this import sometimes returns a success exit code without writing any rows. Diagnose only.",
+    "should_trigger": true
+  },
+  {
+    "query": "Reproduce and isolate the regression between these builds. Explain the most likely root cause.",
+    "should_trigger": true
+  },
+  {
+    "query": "Use these logs to distinguish a duplicate delivery from a repeated attempt, and identify the missing evidence.",
+    "should_trigger": true
+  },
+  {
+    "query": "Investigate why this check is flaky under concurrency and give a repeatable diagnosis.",
+    "should_trigger": true
+  },
+  {
+    "query": "Find why this browser report became intermittently slower after an upgrade. Compare equivalent runs and give QA a minimal reproducer. Diagnosis only.",
+    "should_trigger": true
+  },
+  {
+    "query": "The cause and patch are known. Apply the approved fix and run the regression check.",
+    "should_trigger": false
+  },
+  {
+    "query": "Map this service's current event flow and assess impact of changing the payload.",
+    "should_trigger": false
+  },
+  {
+    "query": "Run the approved defect retest against the fixed build and report the pass or fail.",
+    "should_trigger": false
+  },
+  {
+    "query": "Independently review this PR for introduced defects in the retry path.",
+    "should_trigger": false
+  },
+  {
+    "query": "Create a development plan for migrating the retry worker.",
+    "should_trigger": false
+  }
+]

@@ -22,6 +22,10 @@ Produce decision-ready **technical proposals, high-level designs, solution archi
 - Recommended solution with risk statement
 - Architecture decision record inputs for material choices
 
+Use [Architecture decisions and experiments](references/architecture-decisions.md)
+to judge how much decision rationale to keep or to frame a reversible
+experiment that could change the recommendation.
+
 ## Execution Steps
 
 ### 1. Objective & Constraint Confirmation
@@ -33,6 +37,8 @@ Produce decision-ready **technical proposals, high-level designs, solution archi
 - When validation or adoption is in scope, identify its decision stage: exploration, bounded pilot, wider adoption, or production commitment. Distinguish the target architecture, next recommended step, and immediate authorized scope
 - Check for existing requirements documents (`rd-requirement` output)
 - Check for feasibility inputs (`rd-feasibility` output) when the project has an approval phase
+- For an existing system, reuse scoped codebase evidence or use `rd-codebase`
+  for a separate factual map of current architecture and change impact
 - Resolve discoverable facts from project artifacts; ask the user only for material decisions that remain open
 - Use established domain terminology and surface conflicts instead of silently creating synonyms
 
@@ -119,7 +125,7 @@ Select the appropriate template based on document type:
 11. Open Issues
 ```
 
-> Boundary: this Skill may define deployment architecture as part of a construction or high-level design document, but it does not produce deployment runbooks, release commands, rollback execution steps, or operational change records.
+> A construction or high-level design may include deployment architecture and design-level milestones. Use `rd-dev-plan` for a separately requested engineering work breakdown, sequencing, and verification plan. Deployment and recovery execution use their own workflow.
 
 **Completion criterion:** the chosen structure contains every decision-relevant section, stays at proposal or high-level depth, and provides reviewable recommended boundaries, decision rationale, and explicit approval status for downstream design. Pending stakeholder approval does not block completion of the proposal unless approval is an explicit task success criterion or stage exit gate; a recommendation does not authorize downstream execution or baselining.
 
@@ -129,7 +135,7 @@ Pre-execution checks:
 - Whether the project has technical proposal templates or formatting requirements
 - Whether Architecture Decision Record (ADR) conventions exist
 - Existing tech stack constraints and selection principles
-- Existing glossary or domain model; record only decisions that are hard to reverse, surprising without context, and based on a real trade-off
+- Existing glossary or domain model
 
 ## Tool Selection
 

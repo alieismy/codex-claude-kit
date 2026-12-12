@@ -2,16 +2,17 @@
 name: rd-design
 description: >-
   Produce an implementation-ready detailed design from approved requirements
-  and architecture decisions. Use when interface contracts, schemas, critical
+  and applicable architecture decisions. Use when interface contracts, schemas, critical
   flows, state machines, configuration contracts, trust boundaries, errors,
   security, observability, concurrency, or recovery behavior must be specified
-  for software or infrastructure. Route requirements, option selection, review,
-  implementation, and operational execution to their owning workflows.
+  for software or infrastructure, including software design documents (SDDs)
+  covering module boundaries and contract changes. Route requirements,
+  option selection, review, implementation, and operations to their owners.
 ---
 
 # rd-design
 
-Produce **construction-ready detailed designs** based on approved requirements and technical proposals — interface definitions, data models, critical flows, error handling, security design, and concurrency control.
+Produce **construction-ready detailed designs** based on approved requirements and any applicable technical proposals — interface definitions, data models, critical flows, error handling, security design, and concurrency control.
 
 ## Deliverables
 
@@ -25,22 +26,35 @@ Produce **construction-ready detailed designs** based on approved requirements a
 
 Apply the steps, baseline reads, and quality gates to the authorized design scope. For an inapplicable dimension, give a brief risk-based reason rather than inventing interfaces, data models, or controls to satisfy the checklist.
 
+For a software design document that adds or changes module boundaries,
+published contracts, or persisted data, use [Software modules and contract migration](references/software-design.md).
+
 ### 1. Design Input Confirmation
 
 - Confirm the approved requirements and any material technical proposal or high-level design (`rd-solution` output)
 - Extract established: architectural decisions, tech stack selections, constraints
 - Identify design scope boundaries: which modules/services are covered in this iteration
+- Use `rd-codebase` for a separate factual map of existing behavior, callers,
+  and change impact when it is needed to establish the design baseline
 - Confirm traceability to PRD items or stakeholder-approved design decisions
-- When revising an existing design, classify each proposed prose change as a confirmed semantic clarification or an unresolved contract. Preserve the source abstraction level until approved evidence supports a more specific responsibility, sequence, success condition, or recovery behavior
+- When revising a design, distinguish clarification of existing meaning, an approved contract change, and an unresolved decision. For a change, trace the old and new behavior to its approval, effective scope, affected consumers and verification point. For unresolved details, preserve the confirmed level of specificity and identify the missing decision.
 
 **Completion criterion:** every in-scope design element traces to an approved requirement or decision, each missing upstream decision is explicit before detailed contracts are written, and revisions map each ambiguity to either approved meaning or an exact missing contract.
 
 ### 2. Interface Design
 
+- Assign responsibilities and state ownership to the affected modules. Inspect
+  current call sites, dependency direction, and boundaries before proposing a
+  new module or adapter. For each new interface, explain what responsibility,
+  policy, or external dependency it encapsulates and where behavior can be
+  exercised through a supported entry point.
 - Define inter-module interface contracts (inputs, outputs, invariants, preconditions, postconditions, error codes, ordering, and idempotency requirements)
 - Distinguish and label internal vs. external interfaces
 - Specify API versioning strategy
 - Define backward compatibility constraints for interface changes
+- For software changes that affect existing consumers, record relevant added,
+  changed, and retired interfaces, including affected callers and migration or
+  compatibility obligations.
 - For boundary validation, compatibility, or state-changing APIs with retries, use [API contracts and retry outcomes](references/api-contracts-and-retries.md) to specify the relevant obligations without inventing unapproved policy.
 
 **Completion criterion:** every interface has ownership, inputs, outputs, invariants, failure behavior, ordering or idempotency semantics where applicable, and a compatibility boundary.
@@ -109,6 +123,18 @@ General software security design considerations:
 ### 9. Design Verification Notes
 
 - Define how reviewers can verify the design: traceability matrix, checklist, walkthrough, prototype, or external standard check
+- For each material software behavior, connect the requirement or acceptance
+  criterion to its design owner, relevant entry point or state transition,
+  and observable success and failure checks. Include fixtures, dependency
+  behavior, or environment assumptions only when they affect the validity of
+  verification.
+- Preserve the force of the contract in verification. For example, a limit of five retries prohibits a sixth retry. Requiring all five retries needs a separate rule.
+- Link any `rd-ui-ux` handoff where screen states depend on a technical contract.
+  Keep implementation and software tests traceable to the design and
+  acceptance criteria. Use `rd-implement` for code changes,
+  `rd-test` for software test design or verification, `rd-dev-plan` for
+  engineering work sequencing, and `rd-doc-review` for independent review
+  of the design when requested.
 - Mark unresolved design items with decision dependency, verification action, and owner or target date when known; otherwise mark them unassigned or unconfirmed
 - Identify assumptions that must be validated before implementation starts
 

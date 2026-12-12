@@ -419,10 +419,10 @@ $rdEvidenceContractBaselines = @(
         TriggerMarkers = @("verified and approved", "apply", "research report")
     },
     @{
-        Name = "rd-review"
-        SkillPath = "skills/rd-review/SKILL.md"
-        EvalPath = "skills/rd-review/evals/evals.json"
-        TriggerPath = "skills/rd-review/evals/trigger-evals.json"
+        Name = "rd-doc-review"
+        SkillPath = "skills/rd-doc-review/SKILL.md"
+        EvalPath = "skills/rd-doc-review/evals/evals.json"
+        TriggerPath = "skills/rd-doc-review/evals/trigger-evals.json"
         SkillMarkers = @("highest evidence state", "final generated or effective configuration", "runtime", "business/production acceptance", "no-change")
         EvalMarkers = @("highest established evidence state", "runtime or production", "no-change")
         TriggerMarkers = @("approved patch", "apply", "review verdict")
@@ -437,10 +437,10 @@ $rdEvidenceContractBaselines = @(
         TriggerMarkers = @("核实并批准", "直接应用", "研究报告")
     },
     @{
-        Name = "rd-review"
-        SkillPath = "zh-CN/skills/rd-review/SKILL.md"
-        EvalPath = "zh-CN/skills/rd-review/evals/evals.json"
-        TriggerPath = "zh-CN/skills/rd-review/evals/trigger-evals.json"
+        Name = "rd-doc-review"
+        SkillPath = "zh-CN/skills/rd-doc-review/SKILL.md"
+        EvalPath = "zh-CN/skills/rd-doc-review/evals/evals.json"
+        TriggerPath = "zh-CN/skills/rd-doc-review/evals/trigger-evals.json"
         SkillMarkers = @("最高证据状态", "最终生成或实际生效配置", "运行状态", "业务/生产验收", "无需修改")
         EvalMarkers = @("最高证据状态", "运行或生产", "无需修改")
         TriggerMarkers = @("已批准补丁", "直接应用", "评审结论")
@@ -545,7 +545,14 @@ $expectedSkillNames = @(
     "rd-design",
     "rd-specification",
     "rd-writing",
-    "rd-review",
+    "rd-doc-review",
+    "rd-ui-ux",
+    "rd-codebase",
+    "rd-dev-plan",
+    "rd-diagnose",
+    "rd-implement",
+    "rd-code-review",
+    "rd-test",
     "rd-delivery"
 )
 
@@ -560,12 +567,12 @@ function Assert-ExpectedSkillSet {
     $actualNames = Get-ChildItem -LiteralPath $SkillRoot -Directory -Force | Select-Object -ExpandProperty Name
     foreach ($expectedName in $expectedSkillNames) {
         if ($actualNames -notcontains $expectedName) {
-            Add-Failure "Missing expected document skill '$expectedName' in $SkillRoot"
+            Add-Failure "Missing expected RD Skill '$expectedName' in $SkillRoot"
         }
     }
     foreach ($actualName in $actualNames) {
         if ($expectedSkillNames -notcontains $actualName) {
-            Add-Failure "Unexpected non-document skill '$actualName' in $SkillRoot"
+            Add-Failure "Unexpected RD Skill '$actualName' in $SkillRoot"
         }
     }
 }
@@ -606,7 +613,7 @@ $globalAgentBaselines = @(
     @{
         Path = Join-Path $root "codex/global/AGENTS.md.template"
         Headings = @("## Truthfulness Discipline", "## Response Modes", "## Task Identification and Skill Routing", "## Minimum RD Delivery Baseline", "## Implementation Discipline", "## Execution Efficiency and Context Hygiene", "## Context Health", "## Pre-Output Self-Review", "## Output Contract")
-        Domains = @("Requirements", "Feasibility", "Research", "Solution", "Design", "Specification", "Writing", "Review", "Delivery orchestration")
+        Domains = @("Requirements", "Feasibility", "Research", "Solution", "Design", "Specification", "Writing", "Document review", "UI/UX", "Implementation", "Code review", "Software testing", "Codebase analysis", "Development planning", "Diagnosis", "Delivery orchestration")
         Markers = @(
             "Personal Global Instructions (v7.8)",
             "Say when something is unknown or cannot be confirmed",
@@ -644,7 +651,7 @@ $globalAgentBaselines = @(
     @{
         Path = Join-Path $root "zh-CN/codex/global/AGENTS.md.template"
         Headings = @("## 真实性纪律", "## 响应模式", "## 任务识别与 Skill 路由", "## RD 交付最小基线", "## 实现纪律", "## 执行效率与上下文卫生", "## 上下文健康", "## 输出前自我审核", "## 输出格式")
-        Domains = @("需求", "可研", "研究", "方案", "设计", "标准", "写作", "评审", "交付编排")
+        Domains = @("需求", "可研", "研究", "方案", "设计", "标准", "写作", "文档评审", "UI/UX", "实现", "代码评审", "软件测试", "代码库分析", "开发计划", "故障诊断", "交付编排")
         Markers = @(
             "个人全局指令（v7.8）",
             "不知道就明确说不知道；不能确认就明确说不能确认",
@@ -874,7 +881,7 @@ $greenfieldPromptBaselines = @(
             "Do not use it for small fixes or implementation under an already approved architecture.",
             "GitHub is a candidate source, not the sole authority.",
             "Stop at the approval gate",
-            "Implementation is outside the RD Skills' delivery boundary",
+            "This research gate does not authorize implementation",
             ".tmp/local/"
         )
     },
@@ -888,7 +895,7 @@ $greenfieldPromptBaselines = @(
             "不得用于小修复或已批准架构下的实现",
             "GitHub 是候选来源，不是唯一权威",
             "在批准门禁处停止",
-            "实现不属于 RD Skills 的交付边界",
+            "本研究门禁不授权实现",
             ".tmp/local/"
         )
     }

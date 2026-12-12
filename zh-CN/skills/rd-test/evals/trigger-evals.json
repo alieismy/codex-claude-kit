@@ -1,0 +1,58 @@
+[
+  {
+    "query": "根据这些 PRD 验收条件为结算功能设计功能验收用例。",
+    "should_trigger": true
+  },
+  {
+    "query": "在新的本地浏览器构建上做端到端功能测试，报告预期与实际结果并附证据。",
+    "should_trigger": true
+  },
+  {
+    "query": "针对替换后的 API 构建复验这个缺陷工单，保留 QA 可以重放的步骤。",
+    "should_trigger": true
+  },
+  {
+    "query": "按已经部署的 CLI 的公开命令编写自动化功能用例，并在这个一次性测试环境执行。",
+    "should_trigger": true
+  },
+  {
+    "query": "实现结算功能 PRD，并在开发过程中运行相关本地单元测试。",
+    "should_trigger": false
+  },
+  {
+    "query": "评审 PR diff 中未处理的错误路径和测试不足，报告代码问题。",
+    "should_trigger": false
+  },
+  {
+    "query": "在功能开发前定义 API 错误行为并画出时序图。",
+    "should_trigger": false
+  },
+  {
+    "query": "独立评审这份测试计划文档是否完整清晰，不执行测试。",
+    "should_trigger": false
+  },
+  {
+    "query": "在写应用代码前为支付失败流程设计 UI 原型。",
+    "should_trigger": false
+  },
+  {
+    "query": "只为日期解析器编写并运行单元测试，不改应用。",
+    "should_trigger": true
+  },
+  {
+    "query": "设计模拟服务与真实服务的契约测试。",
+    "should_trigger": true
+  },
+  {
+    "query": "对新构建做探索性测试并核对窄屏焦点与交互稿。",
+    "should_trigger": true
+  },
+  {
+    "query": "调查这个偶发失败的根因，不执行验收。",
+    "should_trigger": false
+  },
+  {
+    "query": "根据 PRD 拆开发任务，每个任务给验证方式，不单独设计测试。",
+    "should_trigger": false
+  }
+]

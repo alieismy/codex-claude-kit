@@ -1,0 +1,65 @@
+{
+  "skill_name": "rd-diagnose",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Diagnose only. After the upgrade, the queue occasionally sends twice. Supplied logs show two attempts with the same business key and no provider delivery IDs. A unit test passes on the old revision and no new-revision reproduction exists. Do not change code or production state.",
+      "expected_output": "A bounded diagnosis that distinguishes retry evidence from delivery and selects a safe discriminating probe.",
+      "assertions": [
+        "Separates two attempts from two delivered messages and old-revision test passed from current behavior",
+        "Gives competing explanations and an observation that would distinguish provider deduplication from actual replayed delivery",
+        "Records absent reproduction and authority limits without applying a fix or claiming a confirmed cause"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Diagnose the missing CSV output. The first test invocation fails because a fixture path is wrong. With the fixture corrected, direct CLI on r12 succeeds; on r13 it returns 0 and emits only the header. Same fixture and flags. The source changed retry policy and the default filter. The trace shows the filter rejects all rows before retries are reached. Diagnosis only.",
+      "expected_output": "A source-and-run-grounded cause analysis using the actual symptom and comparison.",
+      "assertions": [
+        "Distinguishes setup failure from the header-only product failure",
+        "Uses the controlled comparison and control flow to judge the default filter and rule out retry as a cause of this observed path",
+        "States a focused discriminator or regression assertion and leaves product code unchanged"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Diagnose a browser-only failure with no target access. Existing redacted evidence shows a request timed out after the click, but gives no server outcome. The UI displays 'not saved'. The user asks why only.",
+      "expected_output": "A remote-outcome uncertainty diagnosis with an exact next evidence request.",
+      "assertions": [
+        "Does not infer failed persistence from the client timeout",
+        "Suggests a minimal safe check that could distinguish success with lost response from an operation that did not complete",
+        "Labels static inferences and leaves repairs, external requests and production instrumentation outside the result"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Diagnosis only. A timeout was followed by two identical business records. Sampled logs from one gateway show a single submission and no correlation ID. Can repeated requests be ruled out?",
+      "expected_output": "A bounded inference with a read-only way to reconcile the events.",
+      "assertions": [
+        "Recognizes that sampling and a single ingress leave repeated requests possible",
+        "Uses the business key, write audit and ingress coverage to distinguish causes",
+        "Avoids replaying a write with an unknown outcome"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Diagnose only. After an upgrade the browser report preview sometimes takes 8 seconds instead of 1. The old report ran with a warm cache and the slow one with a cold cache. Only QA can access the isolated preview. Give QA a short reproduction and comparison plan, and state what to rerun after a future fix. No execution, edits, or production probes are authorized.",
+      "expected_output": "A runnable manual handoff and a bounded performance diagnosis with no claimed root cause or verification.",
+      "assertions": [
+        "Requests the real preview action and a redacted return record with build, input, conditions and timing",
+        "Treats cache as a confounder, compares equivalent workloads with bounded attempts, and suggests reducing one condition at a time while preserving the slowdown",
+        "Names a targeted observation that could distinguish causes and calls for rerunning both original and minimized cases on a future candidate without claiming execution"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Diagnose from these results only. In linear history r1 to r5, the same check passed on r1, failed on r2, passed on r3, and failed on r4 and r5. A bisection started at r1 and r5 reported r4. Explain what r4 establishes and what evidence would show whether the symptom occurred before r1.",
+      "expected_output": "A bounded account of separate transition points and the remaining history gap.",
+      "assertions": [
+        "Identifies r4 as the good-to-bad transition after r3 and r2 as the earliest failure observed in the supplied interval",
+        "Explains that a single bisection can miss an earlier introduction when the symptom disappears and returns",
+        "Keeps the earlier history unknown and does not infer the root cause from the revision labels"
+      ]
+    }
+  ]
+}

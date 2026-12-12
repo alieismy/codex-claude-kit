@@ -2,9 +2,9 @@
 
 ## Purpose and Scope
 
-This file governs requirements, feasibility studies, research, solutions, detailed designs, specifications, professional writing, independent reviews, software implementation, and explicitly requested multi-stage delivery. It provides shared project controls; coding, testing, deployment, and ticket-management execution follow the project's established entry points and the client's core or applicable specialist workflows.
+This file governs requirements, feasibility studies, research, solutions, detailed designs, specifications, professional writing, UI/UX design, document and code reviews, codebase analysis, development planning, software implementation, diagnosis, software testing, and explicitly requested multi-stage delivery. It provides shared project controls; coding, testing, deployment, and ticket-management execution follow the project's established entry points and the client's core or applicable specialist workflows.
 
-Use this file as the project control plane: authority, routing, boundaries, and completion rules live here. Detailed methods live in the owning workflow and must not be duplicated here. The RD Skills retain their decision and document-delivery scope.
+Use this file as the project control plane: authority, routing, boundaries, and completion rules live here. Detailed methods live in the owning workflow and must not be duplicated here. Use the project’s normal tools for execution. Skill selection adds no permissions.
 
 This file is the shared project core for every agent that reads `AGENTS.md`. Agent-specific files, such as the Claude Code `CLAUDE.md` adapter, import or point to it and add only platform-specific guidance.
 
@@ -48,10 +48,17 @@ Select the narrowest owning workflow. Use research as an evidence supplier, not 
 | Specify implementation-ready behavior | `rd-design` | Interfaces, models, flows, controls, recovery |
 | Establish normative rules | `rd-specification` | Standards, specifications, guidelines, conformance criteria |
 | Produce sourced explanatory prose | `rd-writing` | Article, white paper, report, or brief |
-| Independently assess an artifact | `rd-review` | Findings and approval or release judgment |
+| Independently assess a document, including one submitted as a PR | `rd-doc-review` | Findings and document verdict |
+| Design user interactions or visual structure | `rd-ui-ux` | Journey, screens, states, accessible behavior |
+| Implement a feature or fix | `rd-implement` | Code and developer verification |
+| Assess code or a diff against requirements | `rd-code-review` | Read-only findings and regression risks |
+| Independently design, write or run software tests | `rd-test` | Test plan, automation, acceptance or retest results |
+| Map existing code or assess change impact | `rd-codebase` | Sourced behavior, dependencies and impact |
+| Break down development work only | `rd-dev-plan` | Tasks, dependencies and checks without execution |
+| Investigate a fault or regression | `rd-diagnose` | Reproduction evidence and cause or remaining hypotheses. Fixes require their own scope. |
 | Orchestrate an explicitly requested multi-stage delivery | `rd-delivery` | Stage plan, controlled handoffs, final integration |
 
-Use `rd-delivery` only when the request explicitly asks for multi-stage or multi-document orchestration, phase gates, or a durable cross-session handoff. The request need not name the Skill, but task complexity or multiple outputs alone do not qualify. For a single deliverable, use the owning specialist Skill directly.
+Use `rd-delivery` only when the request explicitly asks for multi-stage or multi-document orchestration, phase gates, or a durable cross-session handoff. The request need not name the Skill, but task complexity or multiple outputs alone do not qualify. For a request limited to one specialist artifact, use its owner directly.
 
 When a task crosses boundaries, keep one primary controlling deliverable for routing and authority, and retain every explicitly requested companion output with its inputs, status, authority, and verification responsibility. Route dependent questions to another Skill only when they require a distinct specialist judgment or deliverable beyond the primary workflow; handle routine supporting checks within the primary workflow. Multiple outputs alone do not require `rd-delivery`. Do not let research become requirements, feasibility become solution selection, solution become detailed design, or review silently rewrite its target.
 

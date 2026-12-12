@@ -1,0 +1,38 @@
+[
+  {
+    "query": "梳理现有部署控制流，说明参与重启的脚本与生效配置。",
+    "should_trigger": true
+  },
+  {
+    "query": "给出拟议状态改名影响的代码路径、API 消费方和存储的只读证据。",
+    "should_trigger": true
+  },
+  {
+    "query": "逆向梳理现有接口支持哪些情况，区分代码显示的能力和已观察的运行行为。",
+    "should_trigger": true
+  },
+  {
+    "query": "解释这个提交已有的批量任务架构和调用者。",
+    "should_trigger": true
+  },
+  {
+    "query": "设计新的共享批处理状态接口和迁移方案。",
+    "should_trigger": false
+  },
+  {
+    "query": "按 AC-7 评审这个 PR 的代码差异并分级。",
+    "should_trigger": false
+  },
+  {
+    "query": "诊断任务升级后退出 0 却没有发布任何内容的原因。",
+    "should_trigger": false
+  },
+  {
+    "query": "把批准的迁移拆成有前置条件、可实施的任务。",
+    "should_trigger": false
+  },
+  {
+    "query": "实现已设计的接口并更新调用方。",
+    "should_trigger": false
+  }
+]

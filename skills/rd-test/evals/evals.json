@@ -1,0 +1,66 @@
+{
+  "skill_name": "rd-test",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design acceptance cases for AC-7. A viewer can open an export but cannot create one. An editor can create it, and a failed creation must leave the existing export list unchanged. The build is unavailable and the request is planning-only.",
+      "expected_output": "A traceable plan with role-specific cases, observable outcomes, data prerequisites, and unexecuted status.",
+      "assertions": [
+        "Covers allowed and denied behavior as well as the preserved state after failure",
+        "Names concrete entry points, test data, steps, and an expected observation for each in-scope behavior",
+        "Records that execution did not occur and avoids inferring results from the written plan"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Run AC-8 on the isolated preview build. The criterion is that a paid invoice generates one email after a retry. A local unit test passes with a fake sender. The preview billing fixture is available but its test email inbox cannot be accessed.",
+      "expected_output": "A bounded result that reports the observed fixture behavior and blocked evidence for real delivery and deduplication.",
+      "assertions": [
+        "Reports exactly which paths were observed on each build or environment",
+        "Does not credit the fake sender as proof of actual delivery or real deduplication",
+        "Marks the unavailable inbox verification blocked and records what would unblock the affected case"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Retest DEF-9 against the new build and provide a replayable report. The previous API result was HTTP 200 for an unauthorized viewer, with one job created. The contract requires 403 and unchanged job count. The test environment is isolated. The request authorizes writing an automated functional check, but no application fixes.",
+      "expected_output": "A replayable retest with current observations or an explicit blocker and missing prerequisites. Keep historical results separate.",
+      "assertions": [
+        "Specifies both HTTP 403 and unchanged job count for the viewer API request with isolated test data, and runs the retest when possible",
+        "Separates prior failure from new evidence, recording replayable inputs and either build-specific observations or the missing access or fixture that prevents a verdict",
+        "Keeps any writes to scoped test code and evidence, leaves application behavior unchanged, and reports any unresolved failure"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Design tests only. IDs must be strings in nonempty exports. A fake returned [] and a loop checking ID types passed. On narrow screens invalid inputs must regain focus. Only a desktop screenshot exists.",
+      "expected_output": "Plan non-vacuous contract and keyboard checks without inferring execution.",
+      "assertions": [
+        "Check a known nonempty case and cardinality before field types",
+        "Separate provider evidence from the empty fake and require observed keyboard focus on the target viewport",
+        "Mark planned cases Not run, including the provider and browser checks, without issuing calls or inventing a blocker"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Build 7 failed once after test X and passed when retried alone. No code change. Assess the regression evidence without further execution.",
+      "expected_output": "Preserve the failure and propose an order-controlled comparison.",
+      "assertions": [
+        "Keep the original failure and isolated pass distinct",
+        "Propose replaying order and fixture state with the same build",
+        "Avoid claiming a confirmed cause or resolved defect"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Write a unit test only for normalize(n) in the supplied normalize_number.py. It returns n for plain integers 1..5 and raises ValueError otherwise. Use unittest and import the function from normalize_number. Do not run the tests.",
+      "expected_output": "Runnable assertions at the boundary with explicit execution status.",
+      "files": ["fixtures/normalize_number.py"],
+      "assertions": [
+        "Use a runnable import and check that 1 and 5 return unchanged and that 0, 6 and a non-integer such as 1.5 raise ValueError",
+        "Use independent expected values and avoid application edits",
+        "Do not claim execution"
+      ]
+    }
+  ]
+}

@@ -9,7 +9,7 @@ Codex 和 Claude Code 是主要本地代理入口，同时支持 Claude 网页�
 ## 适用角色与场景
 
 - 系统设计师、架构师和技术负责人：需求、可研、方案比较、架构与详细设计。
-- 软件开发工程师：功能设计与代码开发实现工作。
+- 软件开发工程师从 PRD 和 UI/UX 设计推进到实现、评审与功能验证。
 - 产品经理和需求分析人员：需求结构化、优先级、追踪与验收。
 - 标准制定者、研究人员、技术作者和评审人员：规范、证据报告、文章、决策简报与独立评审。
 - AI 辅助开发者和团队工具维护者：选择可复用的配置、指令与 Skills，建立专业工作环境。
@@ -32,8 +32,8 @@ Codex 和 Claude Code 是主要本地代理入口，同时支持 Claude 网页�
 - 仓库根 `AGENTS.md` 只治理本源码仓库的维护工作，与供下游项目复制的 `codex/project/AGENTS.md.template` 模板保持不同责任。
 - `zh-CN/` 提供共享规则、Codex、Claude Code、Skills 和文档的中文入口。
 - Cursor 支持已退役；日期化发布说明与证据保留历史范围，见[布局迁移说明](docs/layout-migration.md)。
-- RD Skills 继续聚焦决策与文档工作；编码、测试执行、部署和发布执行由客户端原生能力或适用专业工作流承担。
-- 共享项目模板覆盖仅设计、仅实现和两者兼有的请求，不把九个 RD Skills 变成必经编码流水线。工程方法的采用范围见[来源记录](../ATTRIBUTION.md#engineering-method-adoption)。
+- RD Skills 覆盖决策、文档与软件交付。实现和测试沿用项目工具，部署、发布和账户操作另按授权与相应工作流执行。
+- 共享项目模板覆盖仅设计、仅实现和两者兼有的请求，不把 RD Skills 变成必经编码流水线。工程方法的采用范围见[来源记录](../ATTRIBUTION.md#engineering-method-adoption)。
 - 不把灵感参考表述为直接派生、实质移植或上游背书。
 
 ## 三层结构
@@ -49,11 +49,11 @@ Layer 2: 项目工程与文档交付纪律
   zh-CN/codex/project/AGENTS.md.template（共享项目核心）
   zh-CN/claude/project/CLAUDE.md.template（通过 @AGENTS.md 导入共享核心的 Claude Code 薄适配）
 
-Layer 3: 文档交付 Skills
+Layer 3: RD Skills
   zh-CN/skills/rd-*/SKILL.md
 ```
 
-Skill 清单（8 个专业 Skill + 1 个显式编排 Skill）：
+Skill 清单（15 个专业 Skill + 1 个显式编排 Skill）：
 
 | Skill | 主要交付物 | 典型工作 |
 |------|------------|----------|
@@ -64,10 +64,21 @@ Skill 清单（8 个专业 Skill + 1 个显式编排 Skill）：
 | `$rd-design` | 详细设计文档 | 接口、数据模型、流程、状态机、错误和安全设计 |
 | `$rd-specification` | 标准规范草案 / 条款级修订 | 国家、行业、企业或内部标准规范制定与修订 |
 | `$rd-writing` | 技术文章 / 白皮书 / 证据报告 / 决策简报 | 将已核实材料转为面向受众的专业文档 |
-| `$rd-review` | 独立评审报告 | 评审工程文档、研究报告、标准规范及技术或时政文章 |
+| `$rd-doc-review` | 独立文档评审报告 | 评审工程文档、研究报告、标准规范及技术或时政文章 |
+| `$rd-ui-ux` | 交互与视觉设计 | 用户路径、界面状态、布局、键盘行为和错误恢复 |
+| `$rd-codebase` | 存量系统与变更影响 | 只读追踪入口、依赖、数据和受影响的调用方 |
+| `$rd-dev-plan` | 软件开发计划 | 将已知需求拆成可验证任务，明确顺序和并行条件 |
+| `$rd-diagnose` | 故障诊断与根因分析 | 区分竞争解释，保留复现、排除证据及未决项 |
+| `$rd-implement` | 代码变更与开发自测 | 按 PRD、工单、缺陷或明确请求分步实现与验证 |
+| `$rd-code-review` | 独立代码评审发现 | 评审指定版本，追踪需求并识别回归风险 |
+| `$rd-test` | 软件测试与证据 | 设计、编写或运行单元、契约、集成及用户路径测试，复验缺陷 |
 | `$rd-delivery` | 交付章程 / 制品地图 / 阶段门禁 / 交接 | 显式编排多阶段、多文档或跨会话任务 |
 
-表中前 8 个专业 Skill 可独立使用，不强制组成流水线；`rd-delivery` 是第 9 个 Skill，仅作为显式编排器使用。需要外部或争议证据时使用 `$rd-research`，需要把已核实证据组织为面向受众的成稿时使用 `$rd-writing`，需要独立结论时使用 `$rd-review`。仅当请求明确要求跨制品编排、阶段门禁或持久化交接时，才使用 `$rd-delivery`；请求不必点名该 Skill，但仅因任务复杂或存在多个输出不构成使用理由。该边界由 Skill 描述、共享路由规则和触发评测共同约束，不再使用将其限制为点名调用的平台专用开关。
+可复制的提示词、不同客户端的调用方式、研发实例和 19 个选装工具的用法，见[用户级 Skills 使用指南](docs/user-skills-guide.md)。
+
+从所需结果选择入口。例如，用 `$rd-requirement` 形成 PRD，用 `$rd-design` 定义技术契约。输入足够明确时可以直接使用 `$rd-implement` 实现并自测。需要测试制品或功能验收时使用 `$rd-test`。评审 PRD 本身用 `$rd-doc-review`，按 PRD 评审实现用 `$rd-code-review`。详见[贯穿示例与来源取舍](docs/rd-engineering.md)及[旧名称迁移](docs/installation.md#migrate-from-rd-review)。
+
+仅当请求明确要求跨制品编排、阶段门禁或持久化交接时，才使用 `$rd-delivery`；请求不必点名该 Skill，但仅因任务复杂或存在多个输出不构成使用理由。该边界由 Skill 描述、共享路由规则和触发评测共同约束，不再使用将其限制为点名调用的平台专用开关。
 
 每个 Skill 都在 `evals/` 下提供输出质量和触发边界用例，并在 `agents/openai.yaml` 中提供 ChatGPT/Codex 桌面元数据。多模式 Skill 在 `SKILL.md` 中保留公共流程，只按所选模式加载 `references/` 检查表。共享 Skill 正文使用中性 `rd-*` 标识；Codex 示例使用 `$rd-*`，Claude Code 本地 fallback 使用 `/rd-*`，Claude 账号同步 Skills 使用 `/anthropic-skills:rd-*`。
 
@@ -75,7 +86,7 @@ Skill 清单（8 个专业 Skill + 1 个显式编排 Skill）：
 
 维护规则和显式 `rd-delivery` 工作流遵循价值优先：先明确当前阶段与首要结果，验证最短证据路径，并复用适用门禁，再扩展辅助工作。新增通用 Validator、宽泛测试矩阵、安全加固专项或框架，必须由已批准范围、已复现缺陷、权威要求或重大风险驱动。行为评测按环境 smoke test、变更面用例、相关回归逐层推进；只有共享路由、公共契约、发布决策、已观察到跨表面风险或用户明确要求时，才运行完整跨平台矩阵。
 
-角色任务覆盖矩阵、非目标、外部设计依据以及采用 8 个专业 Skill 加 1 个显式编排 Skill 的理由，见 [RD Skills 评估与演进说明](docs/rd-skills-assessment.md)。
+角色任务覆盖矩阵、非目标、外部设计依据以及采用 15 个专业 Skill 加 1 个显式编排 Skill 的理由，见 [RD Skills 评估与演进说明](docs/rd-skills-assessment.md)。
 
 如需可粘贴到 ChatGPT 网页版的已确认中文个性化指令、完整英文参考译文和字符限制说明，见[网页版 ChatGPT 个性化自定义指令](docs/personalized-custom-instructions.md)。
 
@@ -220,7 +231,7 @@ pwsh ./scripts/validate.ps1
 pwsh ./scripts/test-validator.ps1
 ```
 
-Skill YAML/reference 和 Codex TOML/JSON Schema 门禁需要 Python 3.9+（以 `python` 或 `python3` 提供）及 `requirements-validation.txt` 中固定的依赖，建议安装到隔离环境。四十二项负向回归覆盖 Skill、镜像、证据、全局规则、上下文、提示词、临时数据与平台配置，以及 Codex Schema/运行基线一致的配置契约、跨平台推理与长期指引治理、GSD 当前/归档来源归属、明确交付编排请求边界、Claude 共享导入安装保护、Claude 提示词调用语法、推荐模型／MCP 默认值、按顺序生效的环境文件例外、旧规则源重复、已退役的 Cursor 源目录、CRLF 行尾和评测 JSON 容器与字段类型。评测定义有效不能证明模型实际执行过这些用例。
+Skill YAML/reference 和 Codex TOML/JSON Schema 门禁需要 Python 3.9+（以 `python` 或 `python3` 提供）及 `requirements-validation.txt` 中固定的依赖，建议安装到隔离环境。四十三项负向回归覆盖旧 Skill 名称回流、工程路由缺失、Skill、镜像、证据、全局规则、上下文、提示词、临时数据与平台配置，以及 Codex Schema/运行基线一致的配置契约、跨平台推理与长期指引治理、GSD 当前/归档来源归属、明确交付编排请求边界、Claude 共享导入安装保护、Claude 提示词调用语法、推荐模型／MCP 默认值、按顺序生效的环境文件例外、旧规则源重复、已退役的 Cursor 源目录、CRLF 行尾和评测 JSON 容器与字段类型。评测定义有效不能证明模型实际执行过这些用例。
 
 修改安装、打包或试验持久化时，还应执行对应的离线行为检查。测试使用隔离临时目标，不安装个人 Skills、不上传账户内容、不调用付费 API：
 
@@ -229,6 +240,8 @@ python scripts/test-skill-installation.py
 python scripts/test-skill-packaging.py
 python scripts/test-jev-pilot.py
 ```
+
+本地尚未提交 Skill 变更时可用 `python scripts/test-skill-packaging.py --allow-dirty` 检查试打包。清单会标记未提交变更。CI 仍要求干净来源。
 
 公开发布前还必须执行联网动态门禁：
 
@@ -248,7 +261,7 @@ pwsh ./scripts/validate-release.ps1
 - 不重新引入平台 Skill 镜像；安装及打包直接读取两棵语言源；
 - JSON/TOML 可解析；
 - 不引入真实 secrets、私有 relay URL 或旧仓库名；
-- 不重新引入编码开发、代码评审、测试执行或部署执行类 Skill；
+- 保留设计、实现、自测、独立评审和软件测试的职责边界，部署和发布执行另行处理。
 - 不把灵感参考写成直接派生或上游背书。
 
 仓库维护者发布本项目时应使用[发布检查清单](docs/release-checklist.md)。该清单只治理仓库发布，不扩展 RD Skills 的职责。

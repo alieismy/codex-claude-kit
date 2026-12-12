@@ -1,0 +1,38 @@
+[
+  {
+    "query": "Map the existing deployment control flow and show which scripts and effective settings determine restart behavior.",
+    "should_trigger": true
+  },
+  {
+    "query": "Identify the code paths, API consumers, and storage affected by a proposed status rename. Give read-only impact evidence.",
+    "should_trigger": true
+  },
+  {
+    "query": "Reverse engineer which cases the existing endpoint supports. Distinguish code from observed runtime.",
+    "should_trigger": true
+  },
+  {
+    "query": "Explain the current batch worker architecture and its callers at this commit.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design the future interface and migration for shared batch state.",
+    "should_trigger": false
+  },
+  {
+    "query": "Inspect this PR diff against AC-7 and grade findings.",
+    "should_trigger": false
+  },
+  {
+    "query": "Diagnose why the job exits 0 but publishes nothing after the upgrade.",
+    "should_trigger": false
+  },
+  {
+    "query": "Break the approved migration into implementable tasks with dependencies.",
+    "should_trigger": false
+  },
+  {
+    "query": "Implement the approved endpoint and update all callers.",
+    "should_trigger": false
+  }
+]

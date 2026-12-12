@@ -1,0 +1,58 @@
+[
+  {
+    "query": "Design functional acceptance test cases for the checkout feature from these PRD criteria.",
+    "should_trigger": true
+  },
+  {
+    "query": "Run end-to-end checks against the new local browser build and report expected and actual outcomes with evidence.",
+    "should_trigger": true
+  },
+  {
+    "query": "Retest the ticket against the replacement API build and preserve steps that QA can replay.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write automated functional cases for the deployed CLI's documented public commands and run them against this disposable fixture.",
+    "should_trigger": true
+  },
+  {
+    "query": "Implement the checkout PRD and run the local unit tests as part of your coding work.",
+    "should_trigger": false
+  },
+  {
+    "query": "Review the PR diff for unhandled error paths and inadequate tests, and report code findings.",
+    "should_trigger": false
+  },
+  {
+    "query": "Draft the API error behavior and sequence diagrams before the feature is implemented.",
+    "should_trigger": false
+  },
+  {
+    "query": "Independently approve this test plan document for completeness and clarity. Do not execute it.",
+    "should_trigger": false
+  },
+  {
+    "query": "Design a UI prototype for the failed payments workflow before any app code is written.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write and run standalone unit tests for the date parser. Leave the product unchanged.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design contract tests for the fake and real service.",
+    "should_trigger": true
+  },
+  {
+    "query": "Explore the new build and verify narrow-screen keyboard focus against the interaction spec.",
+    "should_trigger": true
+  },
+  {
+    "query": "Diagnose the root cause of this intermittent failure without acceptance testing.",
+    "should_trigger": false
+  },
+  {
+    "query": "Break this PRD into development tasks with verification steps. No test suite design.",
+    "should_trigger": false
+  }
+]

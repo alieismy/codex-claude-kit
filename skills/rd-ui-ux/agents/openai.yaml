@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI and UX Design"
+  short_description: "Design accessible, testable user experiences"
+  default_prompt: "Use $rd-ui-ux to design this user journey, including screen layout, interaction states, accessibility behavior, and developer handoff."

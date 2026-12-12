@@ -6,8 +6,14 @@ This project uses GitHub releases for versioning. Directory names should not con
 
 ## Unreleased
 
+## 5.0.0 - 2026-12-12
+
+- **Breaking change.** Replace `rd-review` with `rd-doc-review`. Update explicit calls and archive old copies separately. The installer warns about retired names and leaves them in place. See [migration and rollback](docs/installation.md#migrate-from-rd-review).
+- Expand the bilingual suite from nine to sixteen Skills. Add `rd-codebase`, `rd-dev-plan`, `rd-ui-ux`, `rd-implement`, `rd-code-review`, `rd-diagnose` and `rd-test`. The latter replaces the preview name `rd-functional-test` and covers functional acceptance as well as unit, contract, integration and exploratory testing.
+- Support test-driven development and behavior-preserving simplification. Strengthen feasibility, evidence tracking, contract changes and review of test documents. Add synthetic evaluation inputs and boundary cases.
+- Align Codex and Claude instructions, prompts, installation and Claude packaging. Add [usage examples](docs/user-skills-guide.md) and [engineering decisions](docs/rd-engineering.md).
 - Refresh the Codex configuration schema to `0.177.3`. The six public examples retain their configuration values and pass live schema validation and isolated strict loading.
-- Add a minimal Windows PR validation workflow that invokes the existing repository, validator-regression, installation, packaging, and offline pilot checks. Check whitespace against the PR diff, preserve native failure exit codes, and cancel superseded runs. Personal installations, rule bodies, release procedures, and branch-protection settings are unchanged.
+- Run repository checks, validator regressions, installation and packaging tests, offline pilot tests and whitespace checks on Windows for pull requests to `main`.
 
 ## 4.1.0 - 2026-12-04
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Software Implementation"
+  short_description: "Implement features, use TDD or simplify existing code"
+  default_prompt: "Use $rd-implement to implement the ticket in the existing codebase and verify its acceptance criteria through the normal entry points."

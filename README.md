@@ -8,9 +8,9 @@ The rules and Skills retain a three-layer operating model within the broader too
 
 1. **Global directives**: personal behavioral rules for accuracy, evidence discipline, and response style.
 2. **Project engineering and document-delivery discipline**: project-level `AGENTS.md` rules for scope control, software implementation, quality gates, security, MCP routing, and verification.
-3. **Research and document-delivery skills**: eight independent specialist `rd-*` skills plus one explicit delivery orchestrator for requirements, feasibility studies, evidence research, technical proposals, detailed designs, standards work, professional writing, independent review, and cross-session handoff.
+3. **RD Skills** for decisions, documents and software delivery. Fifteen specialists cover requirements through implementation, independent review and software testing. One orchestrator coordinates stages only on explicit request.
 
-Codex retains the most extensive configuration examples. Claude Code has native global/project rules and selected settings/MCP entry points; support does not imply identical capabilities or full CLI/cloud coverage. The RD Skills remain focused on decision and document work; coding, test execution, deployment, and release execution use the client's core or specialist workflows.
+Codex retains the most extensive configuration examples. Claude Code has native global/project rules and selected settings/MCP entry points; support does not imply identical capabilities or full CLI/cloud coverage. Implementation and software tests use the project’s existing tools. Deployment, release and account operations require their own authorization and workflows.
 
 > This project is independent and is not affiliated with OpenAI, Anthropic, or any referenced framework. See `ATTRIBUTION.md` for inspiration references.
 
@@ -23,7 +23,7 @@ Use this repository to configure a professional AI work environment and produce 
 It is designed for:
 
 - system designers, solution architects, and technical leads writing PRDs, feasibility reports, proposals, and designs;
-- software engineers working on feature design and code implementation;
+- software engineers taking features from PRD and UI/UX design through code, review and functional verification;
 - product managers who need requirements to remain structured, prioritized, and traceable;
 - standards contributors and reviewers working on national, industry, enterprise, or internal specifications;
 - researchers and technical writers producing evidence reports, articles, and decision briefs;
@@ -60,7 +60,7 @@ Layer 2: Project rules
   - security and MCP routing
   - task routing
 
-Layer 3: Document Delivery Skills
+Layer 3: RD Skills
   ~/.agents/skills/rd-*/SKILL.md or {project}/.agents/skills/rd-*/SKILL.md
   Claude: deliberate local .claude/skills root or account upload
   - rd-requirement
@@ -70,7 +70,14 @@ Layer 3: Document Delivery Skills
   - rd-design
   - rd-specification
   - rd-writing
-  - rd-review
+  - rd-doc-review
+  - rd-ui-ux
+  - rd-codebase
+  - rd-dev-plan
+  - rd-diagnose
+  - rd-implement
+  - rd-code-review
+  - rd-test
   - rd-delivery (explicit orchestration only)
 
 Source mappings (templates are inactive until installed):
@@ -81,7 +88,7 @@ Source mappings (templates are inactive until installed):
   Simplified Chinese adapters: zh-CN/{codex,claude}/
 ```
 
-The source repository's root `AGENTS.md` is a maintainer-specific Layer 2 instruction file. It governs changes to this repository and is intentionally distinct from the distributable `codex/project/AGENTS.md.template` template copied into downstream engineering and document-delivery projects. The shared template supports design-only, implementation-only, and combined requests without making the nine RD Skills a mandatory coding pipeline. See the [engineering-method adoption record](ATTRIBUTION.md#engineering-method-adoption).
+The source repository's root `AGENTS.md` is a maintainer-specific Layer 2 instruction file. It governs changes to this repository and is intentionally distinct from the distributable `codex/project/AGENTS.md.template` template copied into downstream engineering and document-delivery projects. The shared template supports design-only, implementation-only, and combined requests without making the RD Skills a mandatory coding pipeline. See the [engineering-method adoption record](ATTRIBUTION.md#engineering-method-adoption).
 
 ## Quick Start
 
@@ -105,7 +112,7 @@ If a destination has a non-empty `AGENTS.override.md`, that file is the effectiv
 
 ### 2. Choose a Skill source
 
-Rules, configuration, and Skills are selected separately. If the nine RD Skills are already installed in a deliberate user-level source, reuse that source; the project-rule recipes do not install another Skill tree. Codex supports `~/.agents/skills/`; choose a documented local or account source for Claude. Confirm actual discovery in a fresh client session.
+Rules, configuration, and Skills are selected separately. If the RD Skills are already installed in a deliberate user-level source, reuse that source; the project-rule recipes do not install another Skill tree. Codex supports `~/.agents/skills/`; choose a documented local or account source for Claude. Confirm actual discovery in a fresh client session.
 
 For a new local installation, use the canonical source and the verified PowerShell installer:
 
@@ -156,7 +163,7 @@ zh-CN/
 
 For Claude Code rules, configuration, prompts, and account Skill packaging, start from the [English Claude guide](claude/README.md) or [Simplified Chinese Claude guide](zh-CN/claude/README.md).
 
-## Skill Reference: Eight Specialists and One Explicit Orchestrator
+## Skill Reference: Fifteen Specialists and One Explicit Orchestrator
 
 | Skill | Primary deliverable | Typical use |
 |---|---|---|
@@ -167,10 +174,21 @@ For Claude Code rules, configuration, prompts, and account Skill packaging, star
 | `$rd-design` | Detailed design | define interfaces, data models, flows, errors, security, and concurrency |
 | `$rd-specification` | Standards/specification draft or clause revision | draft or revise standards and normative clauses |
 | `$rd-writing` | Technical article / white paper / evidence report / decision brief | turn verified material into audience-ready professional documents |
-| `$rd-review` | Independent review findings | review engineering documents, research reports, standards, and technical or public-affairs articles |
+| `$rd-doc-review` | Independent document findings | review engineering documents, research reports, standards, and technical or public-affairs articles |
+| `$rd-ui-ux` | Interaction and visual design | specify journeys, screen states, layout, keyboard behavior and recovery |
+| `$rd-codebase` | Existing behavior and change impact | trace entry points, dependencies, data and consumers without editing |
+| `$rd-dev-plan` | Software development plan | break requirements into verifiable tasks with ordering and parallelism constraints |
+| `$rd-diagnose` | Failure diagnosis | distinguish causes using a reproducer, counterevidence and explicit unknowns |
+| `$rd-implement` | Working changes and developer checks | implement a PRD, ticket, fix or bounded request in verifiable increments |
+| `$rd-code-review` | Independent code findings | inspect the specified revision, trace requirements and assess regressions |
+| `$rd-test` | Software tests and evidence | design, automate and run unit, contract, integration and user-facing tests or retest defects |
 | `$rd-delivery` | Delivery charter / artifact map / phase gates / handoff | explicitly coordinate multi-stage, multi-document, or cross-session engagements |
 
-The first eight specialist Skills in the table are independently usable and do not form a forced pipeline. `rd-delivery` is the ninth Skill and serves only as an explicit orchestrator. Use `$rd-research` when external or contested evidence is needed, `$rd-writing` when verified evidence must become an audience-ready narrative, and `$rd-review` when an independent verdict is required. Use `$rd-delivery` only when the request explicitly asks for cross-artifact orchestration, phase gates, or a durable handoff; the request need not name the Skill, but complexity or multiple outputs alone do not qualify. This boundary lives in the Skill description, the shared routing rules, and the trigger evals; no platform-specific invocation flag restricts it to named invocation.
+For copyable prompts, client-specific invocation, worked cases and 19 optional personal tools, see the [user-level Skills guide](docs/user-skills-guide.md).
+
+Start with the result you need. For example, use `$rd-requirement` to define a PRD and `$rd-design` to specify technical contracts. With enough direction, `$rd-implement` can start directly. It includes developer checks. Use `$rd-test` for a test deliverable or acceptance run, `$rd-doc-review` to judge a PRD and `$rd-code-review` to judge the implementation against it. See [worked example and source decisions](docs/rd-engineering.md) and [migration from earlier Skill names](docs/installation.md#migrate-from-rd-review).
+
+Use `$rd-delivery` only when the request explicitly asks for cross-artifact orchestration, phase gates, or a durable handoff; the request need not name the Skill, but complexity or multiple outputs alone do not qualify. This boundary lives in the Skill description, the shared routing rules, and the trigger evals; no platform-specific invocation flag restricts it to named invocation.
 
 Each skill includes output and trigger-boundary cases under `evals/` plus ChatGPT/Codex desktop metadata under `agents/openai.yaml`. Multi-mode Skills keep their common workflow in `SKILL.md` and load only the selected checklist from `references/`. Shared bodies use neutral `rd-*` identifiers; Codex examples use `$rd-*`, local Claude Code fallback uses `/rd-*`, while Claude account-synced Skills use `/anthropic-skills:rd-*`.
 
@@ -178,7 +196,7 @@ For an optional external-model experiment over retained synthetic evaluation res
 
 The maintained rules and explicit `rd-delivery` workflow are value-first: identify the current stage and primary outcome, validate the shortest evidence path, and reuse applicable gates before expanding support work. New generalized validators, broad test matrices, security-hardening tracks, or frameworks require approved scope, an observed reproducible failure, an authoritative requirement, or a material risk. Behavior evaluation proceeds from an environment smoke test to changed-surface cases and related regression; a full cross-platform matrix is reserved for shared routing, public contracts, release decisions, observed cross-surface risk, or an explicit user request.
 
-See [RD Skills Assessment and Evolution](docs/rd-skills-assessment.md) for the role-coverage matrix, non-goals, external design evidence, and the reason the taxonomy contains eight specialist Skills plus one explicit orchestrator.
+See [RD Skills Assessment and Evolution](docs/rd-skills-assessment.md) for the role-coverage matrix, non-goals, external design evidence, and the reason the taxonomy contains fifteen specialist Skills plus one explicit orchestrator.
 
 For an approved Simplified Chinese profile to paste into ChatGPT on the web, with a complete English reference translation and character-limit guidance, see [ChatGPT Web Custom Instructions](docs/personalized-custom-instructions.md).
 
@@ -298,7 +316,7 @@ The validator checks common release blockers:
 - obvious secret leaks;
 - stale private/internal strings.
 
-The negative-test runner copies the current repository into verified system-temporary directories and proves that the real validator rejects forty-two regression cases. In addition to Skill, mirror, evidence, global-rule, context, prompt, temporary-data, and platform-configuration cases, it covers the Codex schema/runtime-aligned configuration contract, cross-platform reasoning and durable-guidance governance, current-versus-archived GSD attribution, the explicit delivery-request boundary, Claude shared-import installation guards, Claude prompt invocation syntax, recommended model/MCP defaults, ordered environment-file exceptions, duplicate former rule sources, retired Cursor source roots, CRLF line endings, and evaluation JSON containers and field types. Valid evaluation definitions are not evidence that a model executed them.
+The negative-test runner copies the current repository into verified system-temporary directories and proves that the real validator rejects forty-three regression cases, including retired Skill names and missing engineering routes. In addition to Skill, mirror, evidence, global-rule, context, prompt, temporary-data, and platform-configuration cases, it covers the Codex schema/runtime-aligned configuration contract, cross-platform reasoning and durable-guidance governance, current-versus-archived GSD attribution, the explicit delivery-request boundary, Claude shared-import installation guards, Claude prompt invocation syntax, recommended model/MCP defaults, ordered environment-file exceptions, duplicate former rule sources, retired Cursor source roots, CRLF line endings, and evaluation JSON containers and field types. Valid evaluation definitions are not evidence that a model executed them.
 
 When changing installation, packaging, or pilot persistence, also run the relevant offline behavior checks. They use isolated temporary destinations and do not install personal Skills, upload account content, or call the paid API:
 
@@ -307,6 +325,8 @@ python scripts/test-skill-installation.py
 python scripts/test-skill-packaging.py
 python scripts/test-jev-pilot.py
 ```
+
+For local trials with uncommitted Skill changes, run `python scripts/test-skill-packaging.py --allow-dirty`. The manifest records the dirty state. CI still requires clean sources.
 
 Before publishing a release, also run the networked dynamic gate:
 

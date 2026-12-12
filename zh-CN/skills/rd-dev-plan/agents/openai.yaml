@@ -1,0 +1,4 @@
+interface:
+  display_name: "开发计划"
+  short_description: "将需求和设计拆成可验证任务并明确依赖、顺序和迁移边界"
+  default_prompt: "使用 $rd-dev-plan 将已确认的设计拆解为可验证的开发任务，并指出共享资源与迁移依赖。"

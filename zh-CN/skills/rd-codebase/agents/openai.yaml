@@ -1,0 +1,4 @@
+interface:
+  display_name: "代码库现状分析"
+  short_description: "从源码和运行证据梳理既有能力、架构路径与变更影响范围"
+  default_prompt: "使用 $rd-codebase 追踪当前导出流程，明确某项拟议契约变更影响的消费方与证据。"

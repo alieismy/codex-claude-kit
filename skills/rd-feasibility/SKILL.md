@@ -17,7 +17,7 @@ Produce **decision-ready feasibility studies** that distinguish confirmed facts,
 
 - Feasibility study / feasibility analysis report
 - Feasibility comparison matrix
-- Recommended conclusion: feasible / conditionally feasible / not feasible
+- Feasibility verdict for the requested decision stage, with its evidence and limits
 - Risk register with mitigation and verification actions
 
 ## Execution Steps
@@ -47,7 +47,7 @@ Evaluate the option or project across these dimensions:
 | Sustainability | upstream maintenance, release cadence, licensing, vendor or community dependency, future evolution, learning value, and exit path |
 | Risk feasibility | high-risk assumptions, external dependencies, failure modes, fallback options |
 
-**Completion criterion:** every material dimension is assessed against evidence or explicitly excluded with a reason; no missing dimension is silently treated as favorable.
+**Completion criterion:** each material dimension is assessed, marked unknown with a verification action, or excluded with a reason. Missing evidence cannot count in favor of an option.
 
 ### 3. Candidate Options
 
@@ -63,8 +63,7 @@ Evaluate the option or project across these dimensions:
 
 - Cite source material for factual claims, version-sensitive facts, standards, and market or cost data
 - Separate retrievable facts from owner-made decisions and record the authority for each accepted condition or risk
-- Mark estimates as estimates and state the estimation basis
-- If exact data is unavailable, use ranges and sensitivity analysis instead of false precision
+- Label estimates and their basis. Use ranges, scenarios or sensitivity analysis only where the inputs support them. If even the bounds lack a basis, leave the quantity unknown and name the smallest observation that would support an estimate.
 - Clearly label unsupported assumptions and list how to verify them
 - For open-source or AI-tool choices, distinguish repository activity from maintainability, demos from reproducible capability, and model capability from product or system capability
 
@@ -72,10 +71,16 @@ Evaluate the option or project across these dimensions:
 
 ### 5. Conclusion and Decision Advice
 
-- Provide a clear verdict: feasible / conditionally feasible / not feasible
-- State confidence level: high / medium / low
+- Choose a verdict for the requested stage. Use **feasible** when the evidence supports proceeding, **conditionally feasible** when a credible path depends on explicit, verifiable conditions, and **not feasible** when evidence shows a necessary constraint cannot be met. Use **insufficient evidence to decide** when critical facts are missing and none of those judgments is supported. Identify the next check that could change the verdict.
+- State confidence in the verdict (high, medium or low). Confidence that evidence is missing says nothing about the probability of success.
 - Explain the minimum conditions required to proceed
 - Recommend a bounded experiment or staged adoption when the evidence supports that step, with scope, resource limits, success and stop criteria, recovery, and evidence needed before expansion. Missing production evidence alone does not rule out a supported pilot; an unmet pilot-critical condition remains a condition or blocker
+- Select the assumption whose result could change the verdict. For a pilot,
+  define the comparator and observation method, positive, contrary and
+  inconclusive results, exposure limits, and who decides whether to expand,
+  revise, stop, or retain the baseline. Preserve pilot conditions when
+  recording outcome evidence. Send architecture selection to `rd-solution`
+  and a separately requested engineering execution plan to `rd-dev-plan`.
 - List blocking issues, open questions, and recommended next actions
 
 **Completion criterion:** the verdict is tied to the stated decision stage; confidence, proceed conditions, blockers, residual risks, and the next verification or adoption action follow from the comparison rather than from preference. A recommendation does not claim approval or execution.

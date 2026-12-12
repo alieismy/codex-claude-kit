@@ -17,7 +17,7 @@ Do not use this mode when the fact can be retrieved from supplied material, the 
 
 ### Define the Handoff
 
-Confirm only what the current user can reliably provide:
+Use the information already supplied. Ask the current user only for missing handoff details that block a usable draft and that they can reliably provide:
 
 - the recipient's role, relevant expertise, and relationship to the work;
 - the facts, decisions, or approval that must come back;

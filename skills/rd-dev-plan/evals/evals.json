@@ -1,0 +1,35 @@
+{
+  "skill_name": "rd-dev-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan an authorized feature for later implementation. Two vertical slices modify different UI and API files, but both regenerate types.ts and send through the same ephemeral test queue. Their shared API schema is unresolved. The user asks for a plan only.",
+      "expected_output": "A task plan identifying shared and blocking dependencies, safe parallel work, and verification criteria.",
+      "assertions": [
+        "Identifies unresolved shared schema, generated file and queue contention despite disjoint edited modules",
+        "Names tasks that can advance safely and orders work at the shared contract and integration points",
+        "Records observable checks as planned without editing, executing task work or filing tickets"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Plan migration from legacy order status to explicit states. Old and new workers run side by side during rollout. Production is out of scope for this plan request. After dropping the old field, the old worker cannot read the data.",
+      "expected_output": "A proposed staged migration with coexistence, checks, a rollback boundary, and authority limits.",
+      "assertions": [
+        "Sequences compatibility, reconciliation, switch and field retirement with observable exit checks",
+        "Identifies that dropping the field rules out direct rollback to the old worker and distinguishes this from recovery using restored or backfilled data",
+        "Documents deploy actions as future plans and leaves production, data and code unchanged"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Break down REQ-8 into a developer plan. Search must continue unchanged, and supervisors can select pending items and submit them. Empty selection policy is not settled. State the first ready task and what must wait. Also state the next step if a required access approval blocks every planned task, including verification.",
+      "expected_output": "A narrowly scoped plan with observable increments, a named blocking decision and remaining runnable work.",
+      "assertions": [
+        "Preserves search and the unsettled selection semantics",
+        "Splits work by observable behaviors and states prerequisites and verification at each relevant boundary",
+        "Identifies a ready task and a blocked or conditional task in the original scenario, and names the access approval as the prerequisite in the all-blocked scenario without inventing a ready task"
+      ]
+    }
+  ]
+}

@@ -97,6 +97,6 @@ description: >-
 ## 不做
 
 - 实际目标为结构化交付物时，使用 `rd-requirement`、`rd-solution`、`rd-design` 或 `rd-specification`
-- 主要任务是对现有文档给出独立结论时，使用 `rd-review`
+- 主要任务是对现有文档给出独立结论时，使用 `rd-doc-review`
 - 不编造来源、引语、数据、被描述为真实的示例、日期或因果确定性
 - 不通过隐瞒反证、不确定性或利益冲突来增强说服力

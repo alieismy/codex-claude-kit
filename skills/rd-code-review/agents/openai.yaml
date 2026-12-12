@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Review"
+  short_description: "Trace changes to requirements and find regressions"
+  default_prompt: "Use $rd-code-review to assess this change read-only against its intent and engineering constraints, with impact-ranked findings and verification gaps."

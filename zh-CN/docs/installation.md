@@ -51,7 +51,7 @@ Codex 加载全局和适用的项目 `AGENTS.md` 规则链，这一过程不依�
 
 Codex 在每次运行开始时发现一次指令链。同一层级存在非空 `AGENTS.override.md` 时，它优先于 `AGENTS.md`；全局规则先加载，项目规则再从仓库根目录向当前工作目录依次加载，因此更靠近当前目录的规则优先级更高。合并内容达到 `project_doc_max_bytes` 后停止加载；修改指令文件后，需要新建运行或会话才会生效。详见 OpenAI 官方文档 [Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)。
 
-共享项目模板覆盖工程与文档交付：区分设计和实现、任务验收与长期质量门禁，并采用可验证的实现切片和与主张相称的证据。九个 RD Skills 仍负责决策与文档工作。安装这些规则不会同时安装其他工程 Skills，也不替代项目已有的可执行检查。
+共享项目模板覆盖工程与文档交付，区分设计与实现、任务验收与长期质量门禁。RD 套件为文档与软件变更提供专业流程。Skills 单独安装，项目已有的可执行检查继续适用。
 
 ### 验证指令加载
 
@@ -73,21 +73,21 @@ codex --cd path/to/nested-directory --sandbox read-only --ask-for-approval never
 
 ### 按交付物逐步采用
 
-新项目从当前交付物的责任 Skill 开始：需求、证据、可研、方案、设计、规范、写作或评审。安装整套 Skills 不代表每个任务必须经过九个 Skill；只有明确要求多阶段或多文档编排时才使用 `rd-delivery`。
+从当前交付物的责任 Skill 开始。套件包括 15 个专业 Skill 和 1 个编排 Skill `rd-delivery`，后者仅用于明确要求多阶段或多文档协调的任务。单一交付物可直接使用对应的专业 Skill。PRD 用 `rd-requirement`，软件契约用 `rd-design`，界面与交互设计用 `rd-ui-ux`，代码实现与开发验证用 `rd-implement`，软件测试设计与验收证据用 `rd-test`。文档独立评审用 `rd-doc-review`，代码差异独立评审用 `rd-code-review`。
 
 既有项目应保留控制性文档、术语、批准记录和工作惯例。先在一个范围明确的真实任务上使用合适的专业 Skill，检查输出与证据边界，再按实际收益扩大采用。研究和评审在任务确实需要时是合适入口，不是所有文档的强制前置阶段。
 
-采用范围与安装范围不同：下方 PowerShell 安装器管理全部九个声明的 `rd-*` 目录，不提供单 Skill 选择功能；可以先使用已安装套件中的少数能力。组合多个客户端前，先明确来源与作用域，并按下方平台说明检查实际发现结果；多装一份不代表多获得一项有效能力。
+下方 PowerShell 安装器按整套管理声明的 16 个 `rd-*` 目录。可先采用其中少数能力。组合多个客户端前，为每个客户端选择来源与作用域，并按下方平台说明检查实际发现结果。
 
-已有明确用户级安装时优先复用，不默认追加项目 Skill。首次本地安装可用下方配方；项目/团队和 Claude Code 本地 fallback 属于单独选择。Claude 桌面/聊天和 Claude Code 账户共享见 [claude.ai 上传](../claude/README.md#claudeai-skill-upload)。
+已有明确的用户级安装时优先复用。项目/团队安装和 Claude Code 本地 fallback 属于单独选择。旧套件升级见[旧名称迁移](#migrate-from-rd-review)。Claude 桌面/聊天和 Claude Code 的账户共享见 [claude.ai 上传](../claude/README.md#claudeai-skill-upload)。
 
 ### Skill 来源与作用域
 
 英文 `skills/` 是仓库的 canonical Skill 源；`zh-CN/skills/` 是对应的简体中文翻译包。`~/.agents/skills/`（或 `$HOME/.agents/skills/`）下的用户级副本是已安装的个人副本，不是第二个仓库源。应为每个项目在明确的作用域选择一个明确来源安装。若多个用户级或项目级发现目录中存在同名 Skill，Codex 不会合并这些目录；选择和优先级可能产生歧义，因此应先检查发现到的副本，只有在获得明确授权后才移除或迁移无意中的重复副本。
 
-安装前记录目标语言/来源、目标作用域（用户级或项目级）和 Skill 集合。目标已存在时，应先作合并或替换决策，不得盲目覆盖。下面的 PowerShell 脚本会在替换声明的 9 个 `rd-*` 目录前创建并校验备份；它不授权替换无关 Skill，也不会改变 Codex 的运行时选择策略。
+安装前记录语言、源修订、目标作用域和当前 Skill 集合。先检查已有目标，再决定是否替换。安装器备份其管理的目录。套件之外的个人 Skills 继续使用各自的来源和更新流程。
 
-全局安装：
+使用 Bash 首次安装到用户级目录。
 
 ```bash
 (
@@ -111,7 +111,7 @@ pwsh -File ./scripts/install-rd-skills.ps1 -Language zh-CN
 pwsh -File ./scripts/install-rd-skills.ps1 -Language zh-CN -CheckOnly
 ```
 
-该脚本只管理声明的 9 个 `rd-*` 目录：先在 `$HOME/.agents/backups` 下建立并校验 SHA-256 备份，再暂存、校验待安装文件，最后逐文件比对安装树与暂存的源快照。安装时，目标、实际生成的备份目录和两棵权威语言源必须相互分离；只要生成的备份目录相互分离，`-BackupRoot` 可以是它们的共同父目录。链接路径和含链接的文件树会被拒绝。同一目标通过文件锁阻止安装器并发操作。`-CheckOnly` 只执行最终比对，不写入文件，允许与权威源进行只读比较；存在未解决的操作时会停止。
+该脚本只管理声明的 16 个 `rd-*` 目录。它先在 `$HOME/.agents/backups` 下建立并校验 SHA-256 备份，再暂存、校验待安装文件，最后逐文件比对安装树与暂存的源快照。安装时，目标、实际生成的备份目录和两棵权威语言源须相互分离。只要生成的备份目录相互分离，`-BackupRoot` 可以是它们的共同父目录。脚本拒绝链接路径和含链接的文件树，并通过文件锁阻止同一目标并发操作。`-CheckOnly` 只执行最终比对，不写入文件，允许与权威源只读比较，存在未解决的操作时会停止。安装和 `-CheckOnly` 遇到目标内的旧 `rd-review` 或 `rd-functional-test` 目录会提示警告，并保留原目录。
 
 替换前，安装器持久化原文件哈希、原先不存在的目录、替换文件哈希及备份／暂存位置。它先把完整目标目录移入同卷暂存区，再移入替换目录，递归清理放在完成后。普通异常会尝试恢复并校验原状态；进程被终止后，目标中的操作记录会保留，后续安装会停止，不会把半完成目录作为新基线。使用显式恢复入口：
 
@@ -119,9 +119,9 @@ pwsh -File ./scripts/install-rd-skills.ps1 -Language zh-CN -CheckOnly
 pwsh -File ./scripts/install-rd-skills.ps1 -DestinationRoot 'path/to/your-project/.agents/skills' -Recover
 ```
 
-传入中断安装使用的同一目标；恢复从持久化记录读取备份位置，不依赖原来的 `-Language` 或 `-BackupRoot`。它先验证备份，再恢复记录中的安装前状态；若目标后来被编辑、与两份记录均不一致，会拒绝覆盖。若安装已经校验并标记完成，恢复仅完成该操作的收尾。恢复完成后重复执行不会再修改 Skill。恢复成功前保留操作记录、备份和暂存树；恢复未完成会报错，不会宣称已还原。退出后可能保留小型锁文件，文件存在不等于锁仍被占用。替换前关闭可能读取或编辑这些 Skills 的客户端：九个目录的切换对无关读取者并非原子操作。Windows 进程中断测试不证明断电持久性或网络文件系统保证。
+传入中断安装使用的同一目标。恢复从持久化记录读取备份位置，无需原来的 `-Language` 和 `-BackupRoot`。兼容九项旧版和十三项预览版安装器留下的待恢复记录。改动目标前先校验备份，若目标后来被编辑且与两份记录均不一致，则拒绝覆盖。若安装已经校验并标记完成，恢复只完成该操作的收尾。恢复完成后重复执行无副作用。恢复成功前保留操作记录、备份和暂存树。退出后可能保留小型锁文件，仅凭文件存在无法判断锁仍被占用。替换前关闭可能读取或编辑这些 Skills 的客户端，因为整套目录切换对其他读取者不是原子操作。Windows 进程中断测试不证明断电持久性或网络文件系统保证。
 
-项目级安装：
+使用 Bash 首次安装到项目级目录。
 
 ```bash
 (
@@ -150,6 +150,20 @@ pwsh -File ./scripts/install-rd-skills.ps1 -Language zh-CN -DestinationRoot 'pat
 ```
 
 源始终是对应语言的共享 Skills 树。选择项目/团队安装时明确谁负责更新与验收；Claude Code 官方支持 `.claude/skills`，不能把 `.agents/skills` 宣称为 Codex 与 Claude Code 通用发现根。用户级 fallback 可将目标设为 `$HOME/.claude/skills`。先盘点同名来源，已有用户/account 副本时不默认追加；仅在授权范围内替换。
+
+<a id="migrate-from-rd-review"></a>
+
+### 迁移旧版评审与测试名称
+
+从九项套件升级时，文档评审从 `rd-review` 迁至 `rd-doc-review`，代码评审使用 `rd-code-review`。从十三项预览版升级时，将 `rd-functional-test` 替换为 `rd-test`，原功能验收仍在范围内。新套件还提供 `rd-codebase`、`rd-dev-plan`、`rd-diagnose`。以下操作仅针对实际存在的旧名称和本地安装。
+
+1. 记录原来源修订、语言及发现根目录。关闭可能读写 Skills 的客户端。如有未完成安装，先以其原目标运行 `-Recover`，之后再移动或替换该操作记录涉及的文件。
+2. 备份实际存在的各旧版 Skill 和引用它的个人或项目规则、提示词。将备份放到各 Skill 发现根之外，并验证备份与当前安装一致。如有旧来源修订，再比对旧 Skill 与该修订，识别本地改动并判断哪些内容应保留到替代流程。新安装器的托管备份不包含两个旧名称。
+3. 按所选语言和目标执行安装，再用相同参数加 `-CheckOnly`。保留安装器报告的备份位置用于回退。确认新安装树后，将每个旧名称的目录移到所有 Skill 发现根之外归档。只在同一发现根内改名仍可能被发现。更新生效中的规则、提示词和个人 Skill 引用，按用途指向 `rd-doc-review`、`rd-code-review` 或测试用的 `rd-test`。历史引用保留为证据。
+4. 在目标项目启动新会话，使用 `/skills` 或 Skill 选择器确认使用预定的新副本，旧本地名称不再出现。用一个小文档试运行 Codex 的 `$rd-doc-review` 或本地 Claude Code 的 `/rd-doc-review`，然后以对应语法在一个小 diff 上试运行 `rd-code-review`。迁移测试时，单独请求测试方案，确认没有声称已执行。`-CheckOnly` 确认安装文件，新会话确认发现结果，试用提示词检查选定行为。
+5. 已完成安装如需回退，先关闭客户端并检查安装后新增的编辑。备份中的 `operation.json` 以 `originals` 列出安装前存在的目录，先将 `replacements` 列出的当前目录连同本地编辑移到所有发现根之外归档，再从已校验的备份完整恢复 `originals` 各目录，避免合并复制残留新版文件。如回退到旧套件，再恢复归档的旧目录及原有规则、提示词。与记录中的安装前文件比对，并在新会话复核。仅在有待恢复操作时使用 `-Recover`。
+
+Claude 账户同步副本按[上传与迁移步骤](../claude/README.md#claudeai-skill-upload)在账户的 Skill 设置中处理。
 
 <a id="mixed-client-teams"></a>
 

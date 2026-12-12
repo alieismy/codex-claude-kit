@@ -1,0 +1,4 @@
+interface:
+  display_name: "Independent Document Review"
+  short_description: "Find evidence-backed defects and verdicts"
+  default_prompt: "Use $rd-doc-review to independently review the document, lead with severity-graded findings, and derive a defensible verdict."

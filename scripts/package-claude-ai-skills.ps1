@@ -56,7 +56,14 @@ $skillNames = @(
     "rd-design",
     "rd-specification",
     "rd-writing",
-    "rd-review",
+    "rd-doc-review",
+    "rd-ui-ux",
+    "rd-codebase",
+    "rd-dev-plan",
+    "rd-diagnose",
+    "rd-implement",
+    "rd-code-review",
+    "rd-test",
     "rd-delivery"
 )
 
@@ -193,10 +200,16 @@ if ($dirty.Count -gt 0 -and -not $AllowDirty) {
 }
 
 $selected = [System.Collections.Generic.List[object]]::new()
+$retiredSkills = [ordered]@{ 'rd-review' = 'rd-doc-review'; 'rd-functional-test' = 'rd-test' }
 $syncedPath = $null
 if ($Changed) {
     $syncedPath = if ($SyncedRoot) { (Resolve-Path -LiteralPath $SyncedRoot).Path } else { Resolve-SyncedRoot }
     Assert-OutputSeparateFrom $syncedPath
+    foreach ($old in $retiredSkills.Keys) {
+        if (Test-Path -LiteralPath (Join-Path $syncedPath $old)) {
+            Write-Warning "Legacy $old found in the local sync. Verify $($retiredSkills[$old]) and retire the old Skill in the account separately. Never edit synced copies."
+        }
+    }
 }
 foreach ($name in $skillNames) {
     $payload = Get-PayloadManifest -Root (Join-Path $sourceRoot $name)
@@ -220,7 +233,12 @@ foreach ($name in $skillNames) {
 }
 
 [System.IO.Directory]::CreateDirectory($outputDir) | Out-Null
-# Clear only this script's own outputs so a stale archive is never mistaken for a pending upload.
+foreach ($old in $retiredSkills.Keys) {
+    if (Test-Path -LiteralPath (Join-Path $outputDir "$old.zip")) {
+        Write-Warning "Legacy $old.zip left untouched. Use only the archives listed in the new manifest.json."
+    }
+}
+# Only current archive names are managed. A legacy copy may be needed for rollback.
 # Invalidate the old manifest first; a partial cleanup must never look like a complete package.
 foreach ($fileName in @('manifest.json') + @($skillNames | ForEach-Object { "$_.zip" })) {
     $outputPath = Join-Path $outputDir $fileName
@@ -297,10 +315,10 @@ $manifest = [ordered]@{
 )
 
 if ($selected.Count -eq 0) {
-    Write-Host "Local synced copies match all nine $Language RD Skills from $sourceRelative; no archives selected. Current claude.ai state depends on the last successful sync." -ForegroundColor Green
+    Write-Host "Local synced copies match all $($skillNames.Count) $Language RD Skills from $sourceRelative; no archives selected. Current claude.ai state depends on the last successful sync." -ForegroundColor Green
     exit 0
 }
 
 Write-Host "Packaged $($selected.Count) $Language RD Skill archive(s) in $outputDir" -ForegroundColor Green
-Write-Host "Upload each archive at claude.ai Customize > Skills, replacing any older copy of the same Skill."
+Write-Host 'For an authorized upload, use the archives listed in manifest.json. Renamed Skills require separate migration.'
 Write-Host "After Claude Code syncs, rerun with -Changed to compare the source with the local last-synced copies."
