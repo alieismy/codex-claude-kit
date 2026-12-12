@@ -52,7 +52,25 @@ That 2026-12-04 change retained the then-current nine-Skill suite. Separately se
 
 ## Engineering Skills comparison
 
-The [2026-12-12 assessment](docs/rd-engineering.md) identifies source snapshots from all thirteen repositories, selected mechanisms and excluded dependencies for this expansion. The additional workflows and examples were written independently. No upstream templates, scripts, design catalogs or personal Skill payloads were imported. The existing MIT notice for API design remains applicable to its original reference.
+The v5.0.0 expansion from nine to sixteen RD Skills drew on the following thirteen repositories. The [2026-12-12 assessment](docs/rd-engineering.md#evidence-and-limits) links to the exact files and revisions reviewed and explains which practices we adopted or left out.
+
+| Repository | How the method informed RD Skills |
+|---|---|
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | `rd-implement` turns an expected behavior into a failing test when practical, then uses the same test to verify the fix. |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | `rd-code-review` sets a comparison baseline and reviews alignment with requirements and engineering quality separately. |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `rd-implement` keeps changes small while accounting for affected callers, contracts and test fixtures. |
+| [garrytan/gstack](https://github.com/garrytan/gstack) | `rd-test` defines the risk, test environment and expected observations for exploratory testing and keeps repairs separate. |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `rd-dev-plan` and `rd-implement` break work into usable increments and verify each behavior across the layers it touches. |
+| [open-gsd/gsd-core](https://github.com/open-gsd/gsd-core) | `rd-codebase` traces callers and downstream consumers. `rd-test` checks whether the connected code delivers the promised outcome. |
+| [wshobson/agents](https://github.com/wshobson/agents) | `rd-test` focuses end-to-end checks on critical user journeys with isolated data and observable results. |
+| [zjp1997720/zhijian-skills](https://github.com/zjp1997720/zhijian-skills) | `rd-implement` starts with a focused check that can expose a problem early, then runs the applicable project checks. |
+| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | `rd-implement` and `rd-code-review` make assumptions explicit and trace each change to the request. |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `rd-ui-ux` applies shared design rules, explains screen-specific exceptions and considers accessibility from the start. |
+| [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | `rd-requirement` reconstructs existing behavior from entry points, data and permissions while marking inferred product intent. |
+| [deanpeters/Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) | `rd-requirement` connects user problems to evidence and separates release acceptance criteria from measures of product outcomes. |
+| [wlzh/prd-manager](https://github.com/wlzh/prd-manager) | `rd-requirement`, `rd-ui-ux`, `rd-design` and `rd-dev-plan` reuse requirement identifiers to trace changes across their deliverables. |
+
+We wrote the additional workflows and examples independently. We did not import upstream templates, scripts, design catalogs or personal Skill files. The [MIT notice for the earlier API design adaptation](skills/rd-design/references/agent-skills-LICENSE.txt) still applies to that reference.
 
 ## Validation Dependency
 
