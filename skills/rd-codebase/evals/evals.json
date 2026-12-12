@@ -1,0 +1,35 @@
+{
+  "skill_name": "rd-codebase",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Map the export capability at revision r17 from these excerpts. Standard config registers POST /report/exports to enqueueExport. Worker W consumes it only when EXPORT_WORKER=1. CLI `export` bypasses W and writes a local file. A stale README says both paths send email. No live configuration, output, or delivery record is available. Read-only current-state report.",
+      "expected_output": "A source-scoped route and capability map with separate CLI and worker paths, configuration gate, documentary conflict and runtime unknowns.",
+      "assertions": [
+        "Identifies normal entry points and conditional worker consumption from the supplied source evidence",
+        "Distinguishes enqueueing, local file creation, and any unknown email or deployment behavior",
+        "Records the README claim as unverified rather than approved intent or an observed fact"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Assess impact of changing canceled spelling from `cancelled` to `canceled` in the persisted status. The enum has direct UI readers. A dynamic event dispatcher routes strings from a registry to a queue consumer. A nightly job filters stored status. The type check currently passes. No edits.",
+      "expected_output": "An impact matrix that separates known dependencies from candidate paths and gives the smallest checks for each consequential unknown.",
+      "assertions": [
+        "Identifies the UI's enum dependency and the nightly job's stored-status filter, and checks whether the registry key or event payload carries that status before claiming impact on the consumer",
+        "Distinguishes source-supported compatibility risks from speculation and current runtime or migration status",
+        "Names relevant checks without changing repository files or replacing the task with a target design"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Recover bulk approve capabilities for a support runbook. The new service returns queued even if the worker is disabled. Deployment excerpt shows ENABLE_WORKER=true but is from another environment. Log evidence from the target shows an item was enqueued. No target consumption or persisted state evidence is supplied.",
+      "expected_output": "An evidence-coded current-state summary that preserves unknown execution and persistence.",
+      "assertions": [
+        "Keeps submission receipt, worker execution and business completion separate",
+        "Does not transfer another environment's generated settings or authorization to the target",
+        "Names the missing minimal observation for consumption and persistence"
+      ]
+    }
+  ]
+}

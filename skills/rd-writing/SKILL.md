@@ -100,6 +100,6 @@ Read only the reference needed for the target:
 ## Out of Scope
 
 - Use `rd-requirement`, `rd-solution`, `rd-design`, or `rd-specification` when that structured deliverable is the actual target
-- Use `rd-review` when the primary task is an independent verdict on an existing document
+- Use `rd-doc-review` when the primary task is an independent verdict on an existing document
 - Do not invent sources, quotations, data, examples presented as real, dates, or causal certainty
 - Do not optimize persuasion by hiding counterevidence, uncertainty, or conflicts of interest

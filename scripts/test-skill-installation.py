@@ -74,6 +74,42 @@ function Move-Item {
             self.assert_success(self.invoke("-Language", language, "-CheckOnly"))
         self.assertEqual(sentinel.read_text(), "keep")
 
+    def test_legacy_review_is_preserved_and_recoverable(self):
+        self.check_retired_skill("rd-review", "rd-doc-review")
+
+    def test_legacy_functional_test_is_preserved_and_recoverable(self):
+        self.check_retired_skill("rd-functional-test", "rd-test")
+
+    def check_retired_skill(self, retired, replacement):
+        legacy = self.destination / retired / "SKILL.md"
+        legacy.parent.mkdir(parents=True)
+        legacy.write_text("personal edits", encoding="utf-8")
+        for args in ((), ("-CheckOnly",)):
+            result = self.invoke(*args)
+            self.assert_success(result)
+            self.assertIn(f"Legacy {retired}", result.stdout)
+            self.assertEqual(legacy.read_text(), "personal edits")
+        self.assertTrue((self.destination / replacement / "SKILL.md").is_file())
+
+        # Reproduce a v1 record interrupted after replacing the retired directory.
+        old = self.root / "scripts/old.ps1"
+        source = self.script.read_text(encoding="utf-8")
+        start = source.index("$skillNames = @(")
+        end = source.index("\n)", start)
+        old.write_text(source[:start] + f'$skillNames = @(\n    "{retired}"' + source[end:], encoding="utf-8")
+        upstream = self.root / "zh-CN/skills" / retired / "SKILL.md"
+        upstream.parent.mkdir()
+        upstream.write_text("previous distribution", encoding="utf-8")
+        wrapper = self.interrupt_wrapper()
+        wrapper.write_text(wrapper.read_text(encoding="utf-8").replace(
+            "install-rd-skills.ps1", "old.ps1").replace("rd-requirement", retired), encoding="utf-8")
+        self.assertNotEqual(self.invoke(script=wrapper).returncode, 0)
+        record = json.loads((self.destination / ".rd-skills-operation.json").read_text(encoding="utf-8"))
+        self.assertEqual((record["status"], record["touched"]), ("replacing", [retired]))
+        self.assertEqual(legacy.read_text(), "previous distribution")
+        self.assert_success(self.invoke("-Recover"))
+        self.assertEqual(legacy.read_text(), "personal edits")
+
     def test_canonical_source_cannot_be_destination(self):
         self.destination = self.root / "skills"
         before = self.snapshot()
@@ -242,18 +278,32 @@ try {
         self.assertIn("destination lock", result.stderr)
         self.assertEqual(before, self.snapshot())
 
-    def test_linked_destination_is_rejected(self):
-        real = self.root / "actual"
+    def make_link(self, link, real):
         real.mkdir()
         if os.name == "nt":
             # Windows junctions do not require symbolic-link privilege.
             wrapper = self.root / "link.ps1"
             wrapper.write_text("param($Link, $Target)\nNew-Item -ItemType Junction -Path $Link -Target $Target\n", encoding="utf-8")
-            result = subprocess.run([PWSH, "-NoProfile", "-File", str(wrapper), str(self.destination), str(real)],
+            result = subprocess.run([PWSH, "-NoProfile", "-File", str(wrapper), str(link), str(real)],
                                     capture_output=True, text=True, timeout=15)
             self.assertEqual(result.returncode, 0, result.stderr)
         else:
-            self.destination.symlink_to(real, target_is_directory=True)
+            link.symlink_to(real, target_is_directory=True)
+
+    def test_recovery_ignores_unmanaged_legacy_link(self):
+        self.destination.mkdir()
+        real = self.root / "personal"
+        self.make_link(self.destination / "rd-review", real)
+        self.assertNotEqual(self.invoke(script=self.interrupt_wrapper()).returncode, 0)
+        self.assertTrue((self.destination / ".rd-skills-operation.json").is_file())
+        self.assert_success(self.invoke("-Recover"))
+        self.assertEqual(self.snapshot(), {})
+        self.assertTrue((self.destination / "rd-review").samefile(real))
+        self.assertEqual(list(real.iterdir()), [])
+
+    def test_linked_destination_is_rejected(self):
+        real = self.root / "actual"
+        self.make_link(self.destination, real)
         result = self.invoke()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("linked installation path", result.stderr)

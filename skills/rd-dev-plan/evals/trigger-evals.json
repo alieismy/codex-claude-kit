@@ -1,0 +1,38 @@
+[
+  {
+    "query": "Break this approved spec into ordered tasks with acceptance checks and a shared schema dependency.",
+    "should_trigger": true
+  },
+  {
+    "query": "Plan the sequence for switching old and new workers safely, including rollback readiness. Planning only.",
+    "should_trigger": true
+  },
+  {
+    "query": "Tell me which code tasks can run in parallel and where shared fixtures or generated sources must be coordinated.",
+    "should_trigger": true
+  },
+  {
+    "query": "Create a development plan for this feature with the first runnable vertical slice and a scoped check per task.",
+    "should_trigger": true
+  },
+  {
+    "query": "Use the approved plan to implement the feature and run developer checks.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write the PRD and decide product success criteria.",
+    "should_trigger": false
+  },
+  {
+    "query": "Design the API interface, persistence semantics and error handling.",
+    "should_trigger": false
+  },
+  {
+    "query": "Coordinate approved PRD, UX, implementation and acceptance across sessions with explicit gates.",
+    "should_trigger": false
+  },
+  {
+    "query": "Map existing dependencies and callers, without planning implementation.",
+    "should_trigger": false
+  }
+]

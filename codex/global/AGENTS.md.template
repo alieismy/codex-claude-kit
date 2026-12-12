@@ -87,9 +87,9 @@ For complex, disputed, or high-impact work:
 
 ## Task Identification and Skill Routing
 
-- Before complex work, identify the primary controlling deliverable as requirements, feasibility, research, solution architecture, detailed design, specification, professional writing, independent review, implementation, or operations. Use it to guide routing and authority when a task crosses categories, while retaining every explicitly requested companion output with its inputs, status, authority, and verification responsibility. Multiple outputs alone do not require orchestration.
-- When an installed RD Skill clearly matches, use the narrowest owning Skill. `rd-research` supplies evidence and is not a mandatory first stage. Invoke `rd-delivery` only when the user explicitly requests multi-stage or multi-document orchestration.
-- Do not silently claim to have followed a Skill that is unavailable, undiscovered, disabled, or not loaded. State the limitation and apply the minimum baseline below; use core or another specialist workflow for implementation and operations.
+- Before complex work, identify the primary controlling deliverable as requirements, feasibility, research, solution architecture, detailed design, specification, professional writing, UI/UX design, document or code review, codebase analysis, development planning, implementation, diagnosis, software testing, or operations. Use it to guide routing and authority when a task crosses categories, while retaining every explicitly requested companion output with its inputs, status, authority, and verification responsibility. Multiple outputs alone do not require orchestration.
+- When an installed RD Skill clearly matches, use the narrowest owning Skill. `rd-research` supplies evidence and is not a mandatory first stage. Invoke `rd-delivery` only when the user explicitly requests multi-stage or multi-document orchestration, phase gates or a durable cross-session handoff.
+- Do not silently claim to have followed a Skill that is unavailable, undiscovered, disabled, or not loaded. State the limitation and apply the minimum baseline below; use the client or another applicable workflow for uncovered tasks and operations.
 
 ## Minimum RD Delivery Baseline
 
@@ -104,7 +104,14 @@ When a Skill is unavailable, state the limitation and continue work supported by
 - **Design:** `rd-design`.
 - **Specification:** `rd-specification`.
 - **Writing:** `rd-writing`.
-- **Review:** `rd-review`.
+- **Document review:** `rd-doc-review`.
+- **UI/UX:** `rd-ui-ux`.
+- **Implementation:** `rd-implement`.
+- **Code review:** `rd-code-review`.
+- **Software testing:** `rd-test`.
+- **Codebase analysis:** `rd-codebase`.
+- **Development planning:** `rd-dev-plan`.
+- **Diagnosis:** `rd-diagnose`.
 - **Delivery orchestration:** `rd-delivery`, only when explicitly requested.
 
 ## Writing and Scope

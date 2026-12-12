@@ -4,15 +4,20 @@
 
 The framework routes work toward concrete deliverables:
 
-- requirements documents;
+- product requirements documents and software requirements;
 - feasibility studies;
 - evidence packages and source notes;
 - technical proposals;
 - high-level designs and construction plans;
-- detailed designs;
+- detailed software designs and interface contracts;
+- user-interface and interaction designs;
+- implementation with developer verification;
+- software test cases, automation, and observed results;
 - standards and specification drafts;
-- review findings;
+- independent document and code review findings;
 - clause-level revision recommendations.
+
+The fifteen specialists own distinct deliverables. A PRD establishes expected behavior, a software design specifies contracts, and an interaction design defines what the user can do and observe. Existing behavior, a task plan and failure diagnosis are independent outputs and can each stop before implementation. Implementation traces the delivered change to those inputs. Software tests trace observed behavior to acceptance criteria, and independent review evaluates the document or diff. Select the workflow that fits the current request. Use `rd-delivery` only when the user explicitly requests multi-stage or multi-document coordination.
 
 ## Minimal Necessary Change
 
@@ -61,4 +66,4 @@ Rules that encode project-inherent document-delivery discipline should remain st
 
 ## Excluded Work
 
-The RD Skills intentionally exclude coding, code review, test authoring/execution, deployment execution, and release execution. Deployment architecture may appear inside a construction plan, but deployment runbooks and operational commands are out of scope. Repository maintainers use the separate [release checklist](release-checklist.md) to publish this framework; that governance process is not an RD Skill deliverable and does not expand Skill responsibility.
+Deployment or release execution, deployment runbooks, and operational commands are outside the RD suite. A construction plan can describe deployment architecture. Repository maintainers use the separate [release checklist](release-checklist.md) to publish this framework. Implementation, test execution, and review remain subject to the authorization and evidence requirements of their own tasks.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Development Planning"
+  short_description: "Order verifiable tasks and dependencies"
+  default_prompt: "Use $rd-dev-plan to break this approved design into verifiable development tasks and call out shared resources and migration dependencies."

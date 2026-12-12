@@ -1,0 +1,38 @@
+[
+  {
+    "query": "把已确认的规格拆成有先后顺序的任务，列出验收检查和共享模式依赖。",
+    "should_trigger": true
+  },
+  {
+    "query": "规划新旧 Worker 安全切换顺序和回退条件，只出计划。",
+    "should_trigger": true
+  },
+  {
+    "query": "说明哪些开发任务可以并行，哪些要协调共享测试数据或生成源码。",
+    "should_trigger": true
+  },
+  {
+    "query": "给这个功能制定开发计划，明确第一个能运行的纵向切片和每项任务的检查。",
+    "should_trigger": true
+  },
+  {
+    "query": "按已确认的计划实现该功能并运行开发验证。",
+    "should_trigger": false
+  },
+  {
+    "query": "起草 PRD 并决定产品成功标准。",
+    "should_trigger": false
+  },
+  {
+    "query": "设计 API 接口、持久化语义和异常处理。",
+    "should_trigger": false
+  },
+  {
+    "query": "跨会话协调已确认的 PRD、UX、实现和验收，并明确各阶段门禁。",
+    "should_trigger": false
+  },
+  {
+    "query": "只梳理已有依赖和调用方，不做开发计划。",
+    "should_trigger": false
+  }
+]

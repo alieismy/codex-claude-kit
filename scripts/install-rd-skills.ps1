@@ -32,7 +32,14 @@ $skillNames = @(
     "rd-design",
     "rd-specification",
     "rd-writing",
-    "rd-review",
+    "rd-doc-review",
+    "rd-ui-ux",
+    "rd-codebase",
+    "rd-dev-plan",
+    "rd-diagnose",
+    "rd-implement",
+    "rd-code-review",
+    "rd-test",
     "rd-delivery"
 )
 
@@ -195,6 +202,10 @@ function Restore-Operation {
     foreach ($name in @($Record.originals.Keys) + @($Record.replacements.Keys) + @($Record.touched)) {
         if ($name -notin $skillNames) { throw "Unmanaged recovery Skill: $name" }
     }
+    # Unrelated Skill directories may have appeared since the interrupted install.
+    foreach ($name in $Record.touched) {
+        Assert-NoLinks (Get-SafeSkillPath $destination $name) -Recurse
+    }
     foreach ($name in $Record.originals.Keys) {
         $backup = Get-SafeSkillPath $Record.backupSet $name
         if (-not (Test-Manifest $Record.originals[$name] $backup)) {
@@ -250,7 +261,19 @@ $operationPath = Join-Path $destination '.rd-skills-operation.json'
 $lockPath = Join-Path $destination '.rd-skills-install.lock'
 Assert-NoLinks $operationPath
 Assert-NoLinks $lockPath
-foreach ($name in $skillNames) { Assert-NoLinks (Get-SafeSkillPath $destination $name) -Recurse }
+$retiredSkills = [ordered]@{ 'rd-review' = 'rd-doc-review'; 'rd-functional-test' = 'rd-test' }
+# Retired names are valid only for recovery of a previous operation.
+if ($Recover) {
+    $skillNames += @($retiredSkills.Keys)
+}
+else {
+    foreach ($old in $retiredSkills.Keys) {
+        if (Test-Path -LiteralPath (Join-Path $destination $old)) {
+            Write-Warning "Legacy $old is outside the managed set. Back it up, migrate calls to $($retiredSkills[$old]) and archive the old directory outside Skill discovery."
+        }
+    }
+    foreach ($name in $skillNames) { Assert-NoLinks (Get-SafeSkillPath $destination $name) -Recurse }
+}
 
 if ($CheckOnly) {
     if (Test-Path -LiteralPath $operationPath) { throw 'Pending installation operation; run with -Recover before checking or installing.' }
@@ -265,7 +288,7 @@ if ($CheckOnly) {
             }
         }
         if ($failures) { throw "RD Skill installation differs from the $Language source: $($failures -join '; ')" }
-        Write-Host "RD Skill installation matches all nine $Language source trees." -ForegroundColor Green
+        Write-Host "RD Skill installation matches all $($skillNames.Count) $Language source trees." -ForegroundColor Green
     }
     finally { if ($readLock) { $readLock.Dispose() } }
     exit 0
@@ -369,7 +392,7 @@ try {
         catch { throw "Installation failed: $installError. Recovery incomplete: $($_.Exception.Message). Retain backups and run -Recover after resolving the conflict." }
         throw "Installation failed; the recorded previous state was restored and verified: $installError"
     }
-    Write-Host "Installed and verified all nine $Language RD Skills in $destination" -ForegroundColor Green
+    Write-Host "Installed and verified all $($skillNames.Count) $Language RD Skills in $destination" -ForegroundColor Green
     Write-Host "Verified backup: $backupSet" -ForegroundColor Green
     Write-Host 'Restart the client and verify Skill discovery separately.'
 }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codebase Analysis"
+  short_description: "Map current behavior and change impact"
+  default_prompt: "Use $rd-codebase to trace the current export flow and identify the consumers and evidence affected by a proposed contract change."

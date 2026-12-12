@@ -1,0 +1,4 @@
+interface:
+  display_name: "代码评审"
+  short_description: "核对需求与代码行为，定位回归风险并给出可验证的评审结论"
+  default_prompt: "使用 $rd-code-review 只读评审指定变更，分别检查需求和工程质量，按影响报告问题与验证缺口。"

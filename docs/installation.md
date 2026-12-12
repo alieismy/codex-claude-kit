@@ -49,7 +49,7 @@ Codex loads the global and applicable project `AGENTS.md` chain independently of
 
 Codex discovers the instruction chain once at the start of each run. At a given level, a non-empty `AGENTS.override.md` takes precedence over `AGENTS.md`; global guidance is loaded before project files from the repository root toward the working directory, so closer project guidance has higher precedence. Loading stops at `project_doc_max_bytes`, and changed instructions require a new run or session to take effect. See the official OpenAI documentation for [custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
 
-The shared project template covers engineering and document delivery: distinguish design from implementation, separate task acceptance from standing quality gates, and use verifiable implementation slices with claim-appropriate evidence. The nine RD Skills remain decision/document workflows. Installing these rules does not install additional engineering Skills or replace a project's executable checks.
+The shared project template covers engineering and document delivery. It distinguishes design from implementation and task acceptance from standing quality gates. The RD suite adds specialist workflows for both documents and software changes. Install Skills separately and continue to use the project's executable checks.
 
 ### Verify instruction loading
 
@@ -71,21 +71,21 @@ codex --cd path/to/nested-directory --sandbox read-only --ask-for-approval never
 
 ### Adopt by deliverable
 
-For a new project, start with the specialist that owns the current deliverable: requirements, evidence, feasibility, solution, design, specification, writing, or review. Installing the suite does not make all nine Skills a required workflow. Use `rd-delivery` only when explicitly requesting multi-stage or multi-document coordination.
+Start with the specialist responsible for the current deliverable. The suite contains fifteen specialists and `rd-delivery` for explicitly requested multi-stage or multi-document coordination. A single deliverable can go directly to its specialist. Use `rd-requirement` for a PRD, `rd-design` for software contracts, `rd-ui-ux` for interface and interaction design, `rd-implement` for code changes and developer checks, and `rd-test` for standalone test design, automation or acceptance evidence. Use `rd-doc-review` for independent document review and `rd-code-review` for independent diff review.
 
 For an established project, preserve its governing documents, terminology, approvals, and working conventions. Try the appropriate specialist on one bounded real task, inspect its output and evidence limits, and expand use only where it helps. Research and review are useful entry points when those are the actual tasks, not mandatory prerequisites for every document.
 
-Adoption scope and installation scope are different: the PowerShell installer below manages all nine declared `rd-*` directories; it is not a single-Skill selector. Begin by using a small part of the installed suite. Before combining clients, resolve source/scope choices and inspect actual discovery using the platform guidance below; a second installed copy is not proof of a second effective capability.
+The PowerShell installer manages all sixteen declared `rd-*` directories as a set. Begin by using a small part of the installed suite. Before combining clients, choose a source and scope for each and inspect actual discovery using the platform guidance below.
 
-Reuse a deliberate existing user-level installation; project rules do not add project Skills by default. The recipes below are optional first-time/local installations. Project/team and Claude Code local fallback are separate choices. For desktop/chat and Claude Code account sharing, see [claude.ai upload](../claude/README.md#claudeai-skill-upload).
+Reuse a deliberate user-level installation. Project/team installation and Claude Code local fallback are separate choices. For either retired Skill name, see [local migration](#migrate-from-rd-review). For Claude desktop/chat and Claude Code account sharing, see [claude.ai upload](../claude/README.md#claudeai-skill-upload).
 
 ### Skill sources and scope
 
 The English `skills/` tree is the repository's canonical Skill source. `zh-CN/skills/` is its Simplified Chinese translation pack; a user-level copy under `~/.agents/skills/` (or `$HOME/.agents/skills/`) is an installed personal copy, not a second repository source. Install one deliberate source at one deliberate scope for each project. If the same Skill name exists in more than one discovered user or project directory, Codex does not merge the directories; selection and precedence can be ambiguous, so inspect the discovered copies and remove or relocate an unintended duplicate only with explicit authorization.
 
-Before installing, record the intended language/source, destination scope (user or project), and Skill set. Treat an existing destination as a merge or replacement decision: do not overwrite it blindly. The PowerShell installer below creates a verified backup before replacing the nine declared `rd-*` directories; it does not authorize replacing unrelated Skills or change Codex's runtime selection policy.
+Before installing, record the language, source revision, destination scope, and current Skill set. Review existing destinations before replacing them. The installer backs up the managed directories. Personal Skills outside the declared suite keep their own sources and update procedures.
 
-Global install:
+First-time global install with Bash.
 
 ```bash
 (
@@ -109,7 +109,7 @@ pwsh -File ./scripts/install-rd-skills.ps1 -Language en
 pwsh -File ./scripts/install-rd-skills.ps1 -Language en -CheckOnly
 ```
 
-The installer manages only the nine declared `rd-*` directories, verifies a SHA-256 backup under `$HOME/.agents/backups`, stages and verifies the replacement, and compares every installed file with the staged source snapshot. For installation, the destination, generated backup directory, and both canonical language trees must be separate; `-BackupRoot` may be their common parent if the generated backup directory is separate. Linked paths and linked payloads are refused. A per-destination file lock prevents overlapping installer operations. `-CheckOnly` performs the final comparison without writing, permits comparison with a canonical source, and refuses an unresolved operation.
+The installer manages only the sixteen declared `rd-*` directories, verifies a SHA-256 backup under `$HOME/.agents/backups`, stages and verifies the replacement, and compares every installed file with the staged source snapshot. For installation, the destination, generated backup directory, and both canonical language trees must be separate. `-BackupRoot` may be their common parent if the generated backup directory is separate. Linked paths and linked payloads are refused. A per-destination file lock prevents overlapping installer operations. `-CheckOnly` performs the final comparison without writing, permits comparison with a canonical source, and refuses an unresolved operation. Installation and `-CheckOnly` warn if they find an old `rd-review` or `rd-functional-test` directory in the destination and leave it in place.
 
 Before replacement, the installer persists the original file hashes, originally absent directories, replacement hashes, and backup/staging locations. It moves complete target directories into the same-volume staging area before moving replacements into place; recursive cleanup happens after completion. Ordinary failures attempt a verified restoration. A killed process leaves the operation record in the destination, and a later install stops rather than treating the partial tree as a new baseline. Recover that recorded operation explicitly:
 
@@ -117,9 +117,9 @@ Before replacement, the installer persists the original file hashes, originally 
 pwsh -File ./scripts/install-rd-skills.ps1 -DestinationRoot 'path/to/your-project/.agents/skills' -Recover
 ```
 
-Use the same destination as the interrupted install; recovery reads its persisted backup location and does not require the original `-Language` or `-BackupRoot`. It verifies backups before changing targets, restores the recorded pre-install state, and refuses to overwrite later edits that match neither recorded tree. If installation had already been verified and marked complete, recovery only finalizes that completed operation. Repeating recovery after completion is a no-op. Keep the operation record, backup, and staging tree until recovery succeeds; an incomplete recovery is an error, not a restored-state claim. The small lock file may remain after exit; its presence alone is not an active lock. Close clients that might read or edit these Skills while replacing them: the nine-directory switch is not atomic for unrelated readers. Process-interruption checks on Windows do not establish power-loss durability or network-filesystem guarantees.
+Use the same destination as the interrupted install. Recovery reads its persisted backup location and needs neither the original `-Language` nor `-BackupRoot`. It supports pending records created by the former nine-Skill installer and the thirteen-Skill preview, verifies backups before changing targets, and refuses to overwrite later edits that match neither recorded tree. If an install was already verified and marked complete, recovery finalizes that operation. Repeating recovery after completion is a no-op. Keep the operation record, backup, and staging tree until recovery succeeds. The small lock file may remain after exit. Its presence alone is not an active lock. Close clients that might read or edit these Skills during replacement because switching the directory set is not atomic for unrelated readers. Process-interruption checks on Windows do not establish power-loss durability or network-filesystem guarantees.
 
-Project-level install:
+First-time project install with Bash.
 
 ```bash
 (
@@ -146,6 +146,20 @@ pwsh -File ./scripts/install-rd-skills.ps1 -Language en -DestinationRoot 'path/t
 ```
 
 The selected language's shared Skill tree remains the source. Choose an owner for project/team updates and acceptance. Claude Code documents `.claude/skills`; do not claim `.agents/skills` is a common discovery root for Codex and Claude Code. A personal fallback can target `$HOME/.claude/skills`. Inventory same-name user/account/project sources before adding a copy; replace only within authorization.
+
+<a id="migrate-from-rd-review"></a>
+
+### Migrate retired review and test names
+
+From the nine-Skill release, move document review from `rd-review` to `rd-doc-review` and use `rd-code-review` for code. From the thirteen-Skill preview, replace `rd-functional-test` with `rd-test`, which retains functional acceptance. The suite also adds `rd-codebase`, `rd-dev-plan` and `rd-diagnose`. Apply the following only to legacy names present at your chosen local destinations.
+
+1. Record the prior source revision, language, and discovery roots. Close clients that may read or edit the Skills. If a previous operation is pending, run `-Recover` with its original destination before moving or replacing anything it recorded.
+2. Back up each installed legacy Skill and the personal or project instructions and prompts that reference it. Put the backup outside all Skill discovery roots. Verify the backup matches the installed files and compare the old Skill with the prior source revision where available to identify local changes. Review which changes belong in the replacement workflow. The new installer's managed backup excludes both retired names.
+3. Run the installer for the chosen language and destination, then repeat with `-CheckOnly`. Keep its backup location for rollback. After confirming the new tree, move each retired directory out of all Skill discovery roots into your archive. A rename within a discovered root can still leave a Skill discoverable. Update active rules, prompts, and personal Skill references to `rd-doc-review` for documents or `rd-code-review` for code, and to `rd-test` for testing. Keep historical references as evidence.
+4. Start a new session in the target project. Use `/skills` or the Skill selector to check that the intended new copies appear and the legacy local copy no longer appears. Try `$rd-doc-review` in Codex or `/rd-doc-review` in local Claude Code on a small document, then try `rd-code-review` with the respective invocation syntax on a small diff. For test migration, request a test plan only and check that no execution is claimed. A successful `-CheckOnly` confirms installed files. The new session checks discovery and the chosen prompts exercise behavior.
+5. For rollback after a completed installation, close the clients and check for edits made since installation. In the retained backup's `operation.json`, `originals` lists the directories that existed before installation. Archive each current directory listed in `replacements` outside all discovery roots, preserving any local edits. Restore each directory listed in `originals` in full from the verified backup. Merging trees could leave new files behind. If reverting to the old suite, restore the archived legacy directories and the prior rules and prompts. Compare with the recorded pre-install files, then verify again in a new session. Use `-Recover` only for a pending operation.
+
+Claude account-synced Skills have their own [upload and migration steps](../claude/README.md#claudeai-skill-upload). Use the account's Skill controls for that copy.
 
 ### Mixed-client teams
 

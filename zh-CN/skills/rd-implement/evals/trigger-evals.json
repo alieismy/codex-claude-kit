@@ -1,0 +1,62 @@
+[
+  {
+    "query": "在当前仓库实现已确认 PRD 中的导出筛选验收条件，并运行相关开发测试。",
+    "should_trigger": true
+  },
+  {
+    "query": "修复输入文件缺失时的 CLI 崩溃并补一个有针对性的回归测试。",
+    "should_trigger": true
+  },
+  {
+    "query": "重构导入模块，保留其公开行为。更新调用点并验证改动。",
+    "should_trigger": true
+  },
+  {
+    "query": "配置加载器已有替换设计，请在应用中实现并验证旧配置可用。",
+    "should_trigger": true
+  },
+  {
+    "query": "为已批准的导入功能定义 API 契约、状态模型和迁移方案，下周再实现。",
+    "should_trigger": false
+  },
+  {
+    "query": "根据这些客户访谈编写导出筛选功能 PRD。",
+    "should_trigger": false
+  },
+  {
+    "query": "对照验收条件独立评审实现 diff，列出发现，只报告问题。",
+    "should_trigger": false
+  },
+  {
+    "query": "导出功能已经实现，在本地构建上执行功能验收用例并报告缺口。",
+    "should_trigger": false
+  },
+  {
+    "query": "形成导出列选择流程、异常状态和 UI 设计交接稿，暂不改应用代码。",
+    "should_trigger": false
+  },
+  {
+    "query": "将已确认的设计拆成带依赖的开发计划，不实施。",
+    "should_trigger": false
+  },
+  {
+    "query": "定位这个偶发故障的初始原因并报告证据，不做修复。",
+    "should_trigger": false
+  },
+  {
+    "query": "只追踪当前导出模式的读取方并分析拟议改名的影响。",
+    "should_trigger": false
+  },
+  {
+    "query": "按 TDD 先写一个会失败的公开接口用例，再实现这个需求。",
+    "should_trigger": true
+  },
+  {
+    "query": "请简化缓存代码，保留错误、对象隔离和资源释放顺序。",
+    "should_trigger": true
+  },
+  {
+    "query": "只新增回归测试，保持产品代码不变。",
+    "should_trigger": false
+  }
+]

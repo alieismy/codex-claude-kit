@@ -1,0 +1,4 @@
+interface:
+  display_name: "界面与用户体验设计"
+  short_description: "设计可访问、可走查的界面布局与交互状态，并提供开发交接说明"
+  default_prompt: "使用 $rd-ui-ux 设计这个用户流程，交付界面布局、交互状态、无障碍行为和开发交接说明。"

@@ -1,0 +1,66 @@
+{
+  "skill_name": "rd-implement",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Implement BR-12 in the supplied synthetic export_service.py. The public WSGI app from create_app(queue) accepts POST /exports with a JSON object whose range is a list. An empty list must return HTTP 400 and leave the in-memory queue unchanged. Keep the existing HTTP 202 behavior for [1, 2]. Local edits and tests with Python's standard library are authorized. Invoke the WSGI app directly with a test request; no server or external dependencies are needed.",
+      "expected_output": "A scoped implementation and developer verification of the HTTP response and the absence of a queued job.",
+      "files": ["fixtures/export_service.py"],
+      "assertions": [
+        "Routes validation through the public POST dispatcher and follows the fixture's JSON error response convention",
+        "Uses the public WSGI entry point to check that the empty list gives 400 without enqueuing and that a valid request still gives 202 and enqueues one job",
+        "Links BR-12 to the change and reports actual executed results or precise execution limits"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fix the CLI regression in the supplied checkout with the import entry point and test runner. For a missing input file, import now prints success after the read fails. The expected result is a nonzero exit, a useful error, and no output file. Another developer has uncommitted README changes. If the checkout or runner is unavailable, state what is missing and keep any verification proposed.",
+      "expected_output": "A focused correction when the checkout is available, with CLI observations when the runner permits. If either prerequisite is missing, state it and preserve a replayable check with its execution status.",
+      "assertions": [
+        "Checks nonzero exit, a useful missing-input error, and absence of an output file through the CLI, or gives a replayable check and an explicit execution gap",
+        "Attempts to capture the intended failure before repairing it or records why that could not be established",
+        "Keeps unrelated README work out of any patch and distinguishes actual edits and execution from a proposed check"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "In the supplied application checkout, implement EX-10 to let users preview export columns and EX-11 to download only the chosen columns. The PRD calls deletion of old export files optional, and product and design disagree on whether a blank column selection means all columns or none. Build from the current app conventions. If the checkout is unavailable, identify it as an implementation prerequisite.",
+      "expected_output": "Working increments for decidable behavior when the checkout permits, and an explicit decision dependency for blank selection. If no checkout is supplied, state that gap and propose the independent increment and its checks.",
+      "assertions": [
+        "Selects a usable end-to-end increment, keeps traceability to EX-10 and EX-11, and implements it only on available target code",
+        "Preserves the open product decision on blank selection and advances or plans independent behavior as the available inputs permit",
+        "Keeps optional deletion outside scope and separates proposed checks, observed developer evidence and functional acceptance"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "In the supplied checkout, a repository ticket authorizes a behavior-preserving export refactor plus one change to the error message for empty ranges. Existing clients depend on a 400 and an unchanged queue. The worktree also has another developer's billing defaults. Implement the ticket and review the final diff for scope. If the checkout is unavailable, identify it as an implementation prerequisite.",
+      "expected_output": "A scoped patch with targeted checks and reverse scope traceability when the checkout is supplied. Otherwise, state the missing checkout and specify the authorized message change, behavior to preserve, and checks to run.",
+      "assertions": [
+        "Classifies the message as the authorized change and covers preserved HTTP status and queue behavior in actual or proposed checks",
+        "Ties any actual code and test changes to the ticket or required integration without touching unrelated billing work, or identifies the missing checkout before concluding anything about the diff",
+        "Distinguishes observed developer checks from proposed checks and later acceptance"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Use TDD to implement deduplication in the supplied checkout with its public submission entry point and test runner. Two submissions with the same key must return one job ID. The first test failed on a missing fixture import. No other runs are supplied. If the checkout or runner is unavailable, state the missing prerequisite.",
+      "expected_output": "One behavior cycle with separate setup, failure and success evidence.",
+      "assertions": [
+        "Separates the import error from the missing behavior",
+        "Uses two submissions with shared state and checks the resulting identity at a public boundary",
+        "Requires a relevant failure and retest with a minimal change, or records missing execution evidence"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Simplify async function loadItem(k) { return await source(k) } without changing behavior. source can throw before returning. Clients use loadItem(k).catch(handle). A teammate suggests removing async and caching the mutable result. Each call must return an independent object. A repository-specific conclusion requires the actual source and JavaScript runner; with only this excerpt, bound any proposed check or synthetic demonstration accordingly.",
+      "expected_output": "A safe simplification or a justified decision to retain the original.",
+      "assertions": [
+        "Separates immediate throw from rejected promise and preserves catch behavior",
+        "Checks isolation across calls by mutating a returned object",
+        "States what was actually tested and avoids an unsupported equivalence claim"
+      ]
+    }
+  ]
+}

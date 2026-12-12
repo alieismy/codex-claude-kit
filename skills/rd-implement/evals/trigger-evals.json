@@ -1,0 +1,62 @@
+[
+  {
+    "query": "Implement the approved PRD acceptance criteria for filtered exports in this repository and run the relevant developer tests.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fix the CLI crash when the input file is absent and add a focused regression test.",
+    "should_trigger": true
+  },
+  {
+    "query": "Refactor the import module without changing its public behavior. Update callers and verify the change.",
+    "should_trigger": true
+  },
+  {
+    "query": "The replacement config loader is already designed. Implement it in the app and check that old configs still work.",
+    "should_trigger": true
+  },
+  {
+    "query": "Define the API contracts, state model, and migration plan for the approved import feature. Leave implementation for next week.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a PRD for export filters from these customer interviews.",
+    "should_trigger": false
+  },
+  {
+    "query": "Independently review the implementation diff against acceptance criteria and list findings. Report only.",
+    "should_trigger": false
+  },
+  {
+    "query": "The export feature is implemented. Run its functional acceptance cases against the local build and report any gaps.",
+    "should_trigger": false
+  },
+  {
+    "query": "Draft the export selection flow, error states, and UI handoff. Do not change app code.",
+    "should_trigger": false
+  },
+  {
+    "query": "Turn this approved design into a development plan with dependencies. Do not implement.",
+    "should_trigger": false
+  },
+  {
+    "query": "Isolate the first cause of this intermittent failure and report evidence. Do not fix.",
+    "should_trigger": false
+  },
+  {
+    "query": "Trace current readers of the export schema and report the impact of a possible rename only.",
+    "should_trigger": false
+  },
+  {
+    "query": "Use TDD. Start with one failing public API example and implement the feature.",
+    "should_trigger": true
+  },
+  {
+    "query": "Simplify this cache while preserving errors, object isolation and release order.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add only a regression test. Leave the product code unchanged.",
+    "should_trigger": false
+  }
+]

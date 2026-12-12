@@ -5,7 +5,7 @@ description: >-
   standards, specifications, guidelines, and normative clauses. Use when
   authority, scope, terminology, references, conformity criteria, or normative
   wording must be established or changed. Route an independent verdict to
-  `rd-review`, and route implementation or execution to their owning workflows.
+  `rd-doc-review`, and route implementation or execution to their owning workflows.
 ---
 
 # rd-specification
@@ -54,7 +54,7 @@ For each issue or proposal:
 - State the issue type: correctness, consistency, enforceability, ambiguity, scope, terminology, reference, or format
 - Explain the evidence and reasoning
 - Provide a replacement wording proposal when possible
-- Distinguish mandatory requirements from recommendations and informative notes
+- Distinguish obligations, prohibitions, permissions, recommendations, and informative notes according to the governing drafting rules. Preserve applicable conditions and exceptions
 
 **Completion criterion:** every reported issue identifies an exact location, issue type, evidence, impact, and bounded replacement or verification action.
 
@@ -65,7 +65,7 @@ For each issue or proposal:
 - Keep terms consistent with the glossary and referenced standards
 - Avoid adding implementation-specific details unless the standard intentionally constrains implementation
 
-**Completion criterion:** every normative statement has unambiguous force, scope, actor, condition, and verifiable outcome without relying on undefined or promotional language.
+**Completion criterion:** every normative statement makes its force, scope, actor, conditions, exceptions, and verifiable outcome or allowed behavior clear where applicable, without relying on undefined or promotional language.
 
 ### 5. Consistency and Traceability Checks
 
@@ -102,7 +102,7 @@ Pre-delivery checklist:
 - [ ] Normative wording is clear, testable, and scope-bounded
 - [ ] Terminology and references are consistent
 - [ ] Replacement wording is provided for major issues when possible
-- [ ] Mandatory, recommended, and informative content are not mixed
+- [ ] Obligations, prohibitions, permissions, recommendations, and informative material are distinct where applicable, and conditions and exceptions retain their intended force
 - [ ] Jurisdiction, edition, applicability, and conformity method are explicit where material
 - [ ] Target text is not treated as self-authorizing, and conflicts with governing authority are resolved or exposed
 - [ ] No invented standard clauses, document statuses, or source claims

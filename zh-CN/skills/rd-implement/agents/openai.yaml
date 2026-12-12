@@ -1,0 +1,4 @@
+interface:
+  display_name: "软件实现"
+  short_description: "实现软件变更、按需先写测试，或在保持行为的前提下简化代码"
+  default_prompt: "使用 $rd-implement 在现有代码库中实现该工单，并从正常入口验证其验收条件。"

@@ -1,0 +1,42 @@
+[
+  {
+    "query": "找出为什么这个导入偶尔退出成功却没有写入任何数据，只做诊断。",
+    "should_trigger": true
+  },
+  {
+    "query": "复现并定位两个构建间的回归，说明最可能的根因。",
+    "should_trigger": true
+  },
+  {
+    "query": "用这些日志区分真实重复投递与重试，并说明缺失的证据。",
+    "should_trigger": true
+  },
+  {
+    "query": "调查这个并发检查为何不稳定，给可重复的诊断步骤。",
+    "should_trigger": true
+  },
+  {
+    "query": "查明为什么升级后这个浏览器报表偶尔变慢。做等效条件对照，并给 QA 最小复现步骤。只做诊断。",
+    "should_trigger": true
+  },
+  {
+    "query": "根因和补丁已明确，请应用已批准修复并跑回归测试。",
+    "should_trigger": false
+  },
+  {
+    "query": "梳理服务当前的事件流和修改载荷的影响。",
+    "should_trigger": false
+  },
+  {
+    "query": "对已修复构建执行已批准的缺陷复验并报告通过或失败。",
+    "should_trigger": false
+  },
+  {
+    "query": "独立评审这个 PR 的重试路径是否引入缺陷。",
+    "should_trigger": false
+  },
+  {
+    "query": "制定迁移重试 Worker 的开发计划。",
+    "should_trigger": false
+  }
+]

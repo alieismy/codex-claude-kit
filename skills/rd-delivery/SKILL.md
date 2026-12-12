@@ -1,15 +1,15 @@
 ---
 name: rd-delivery
 description: >-
-  Coordinate decision or design document delivery. Use when the user explicitly requests
+  Coordinate document or software delivery. Use when the user explicitly requests
   multi-stage or multi-document orchestration, phase gates, or a durable cross-session
   handoff. A document package, summary, or traceability table alone does not qualify.
-  Route single-deliverable work and coding or deployment execution to their owning workflows.
+  Route work limited to a specialist artifact, coding or deployment to its owner.
 ---
 
 # rd-delivery
 
-Coordinate a bounded document-delivery engagement without replacing the specialist `rd-*` Skills that produce or review each artifact.
+Coordinate a bounded document or engineering engagement without replacing the specialist `rd-*` Skills that produce or review each artifact.
 
 ## Deliverables
 
@@ -23,7 +23,7 @@ For a durable engagement record, read [delivery-record.md](references/delivery-r
 
 ## Operating Rules
 
-- Use this Skill only when the request explicitly asks for multi-stage or multi-document orchestration, phase gates, or a durable cross-session handoff. The request need not name the Skill, but task complexity or multiple outputs alone do not qualify; route a single deliverable directly to its specialist Skill
+- Use this Skill only when the request explicitly asks for multi-stage or multi-document orchestration, phase gates, or a durable cross-session handoff. The request need not name the Skill, but task complexity or multiple outputs alone do not qualify. Route requests limited to a specialist artifact directly to its owner
 - Select only the stages required by the decision and deliverables; never force all `rd-*` Skills into a pipeline
 - Treat identified, current authoritative project artifacts as sources of truth and chat as transient working context
 - Keep authority explicit: an agent may draft, verify, or recommend, but only an authorized stakeholder can approve or baseline an artifact
@@ -80,7 +80,16 @@ Route work to the narrowest matching Skill:
 | Implementation-ready contracts and detailed design | `rd-design` |
 | Normative clauses or standards work | `rd-specification` |
 | Audience-ready professional narrative | `rd-writing` |
-| Independent findings and verdict | `rd-review` |
+| Independent document findings and verdict | `rd-doc-review` |
+| Interaction and visual design | `rd-ui-ux` |
+| Authorized software changes and developer checks | `rd-implement` |
+| Independent code findings | `rd-code-review` |
+| Software test plans, automation, authorized runs or retests | `rd-test` |
+| Existing behavior and change impact | `rd-codebase` |
+| Development tasks and dependencies | `rd-dev-plan` |
+| Failure reproduction and diagnosis | `rd-diagnose` |
+
+For software handoffs, link the acceptance criterion to applicable design states and contracts, code revision, test case and observed result. Preserve the build and environment for each outcome. Link to existing development tasks rather than copying the plan. Check shared mutable resources and prerequisites before parallel work. When an upstream contract changes, identify affected tasks and stale test conclusions. Hand off unresolved failures with the failing build, excluded causes and next discriminating check. A plan may name implementation and test stages without authorizing them.
 
 After each stage, record outputs, changed decisions, unresolved items, verification performed, and the next eligible work packages.
 
@@ -92,7 +101,7 @@ After each stage, record outputs, changed decisions, unresolved items, verificat
 - If the primary evidence path is blocked, record the blocker and resumable state; do not compensate by expanding unrelated documentation, hardening, or tests
 - Check requirements and decision traceability, terminology, versions, evidence boundaries, and artifact consistency
 - Classify each gate as either a machine check or a human decision. Machine checks require reproducible evidence; human decisions require an explicit actor, decision, date, and conditions
-- Use `rd-review` when an independent verdict is required; author self-checks do not substitute for independent review
+- Use the matching document or code reviewer when an independent verdict is required. Author self-checks do not substitute for independent review
 - Re-open upstream decisions when downstream evidence contradicts them instead of silently patching the later document; a material upstream change invalidates affected downstream approvals or reviews until they are repeated
 - Allow a gate to be waived only by an authorized decision owner, with rationale, bounded scope, residual risk, and a re-review trigger
 - When a gate fails, return to the nearest affected work package or decision rather than restarting unrelated stages; repeated unresolved failure becomes an explicit blocker
@@ -112,7 +121,7 @@ After each stage, record outputs, changed decisions, unresolved items, verificat
 
 ## Quality Gates
 
-- [ ] Orchestration was explicitly requested and is not replacing a single specialist Skill
+- [ ] The user explicitly requested orchestration, phase gates or a durable cross-session handoff. Specialists retain ownership of their work
 - [ ] Goal, scope, authority, success criteria, and date/version boundary are explicit
 - [ ] Artifact statuses, source-of-truth paths, dependencies, and blocking edges are current
 - [ ] Ready-to-define, not-yet-specified, and out-of-scope work remain distinct
@@ -134,4 +143,4 @@ After each stage, record outputs, changed decisions, unresolved items, verificat
 - Do not create a parallel repository framework when existing project conventions are sufficient
 - Do not force a PRD-to-design pipeline for small or single-document work
 - Do not claim stakeholder approval, publication, deployment, or runtime success without evidence and authority
-- Do not implement code, run deployment operations, or manage production changes
+- Route authorized implementation and testing to their owners. Do not deploy or manage production changes

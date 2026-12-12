@@ -1,6 +1,6 @@
 # Maintainer Release Checklist
 
-This checklist governs publication of this repository itself. It is not an RD Skill workflow and does not expand the Skills into coding, test execution, deployment, or release-operation deliverables for users.
+This checklist governs publication of this repository itself. The RD suite covers document and software engineering deliverables, including implementation, review, and software testing. Publishing the repository follows this maintainer checklist and requires its own authorization.
 
 Commit, push, pull-request mutation, merge, tag creation, and GitHub Release publication are external writes. Perform them only with explicit authority for the specific release.
 
@@ -51,6 +51,7 @@ git status --short --ignored -- .tmp/local/
 - [ ] Check links, version references, document status, authority pointers, and release asset names.
 - [ ] Verify the shared project core, `.template` sources, and all Chinese platform directories; native installation names must not retain template suffixes or activate source directories.
 - [ ] Confirm Skills are maintained only under `skills/` and `zh-CN/skills/`; optional installation and claude.ai packaging read those sources. Account caches are read-only comparison targets, never editable packaging sources.
+- [ ] When the Skill set changes, verify the fifteen specialists and one explicit orchestrator against the local installer, account packager, and [installation guidance](installation.md#migrate-from-rd-review). Check that legacy names appear only where needed for migration or historical evidence.
 - [ ] Check former paths against [layout migration](layout-migration.md), preserving historical evidence paths. Keep rules, settings/MCP, and Skills independent; public installation must not depend on a maintainer's global state.
 
 - [ ] Review the final diff for unrelated formatting, broken references, duplicate authority records, stale mirrors, and local-only assumptions.
@@ -74,7 +75,7 @@ pwsh ./scripts/validate-release.ps1
 
 - [ ] Record each command, exit code, material output, and environment.
 - [ ] If a diagnostic command itself fails, repair and rerun it; a parser, quoting, network, or tool failure is not a passed check.
-- [ ] When Skills change and the official Skill validator is available, run it against all nine English and nine Chinese canonical Skills with UTF-8 enabled and record the exact validator source/version.
+- [ ] When Skills change and the official Skill validator is available, run it against all sixteen English and sixteen Chinese canonical Skills with UTF-8 enabled and record the exact validator source/version.
 - [ ] Use Python 3.9+ with the pinned validation dependency; parse changed JSON, YAML, and TOML with an appropriate real parser, and do not equate visual inspection with parser acceptance.
 - [ ] Confirm that the release gate matched the current official Codex schema to the tracked snapshot, validated every maintained public user/project example against the live schema, matched the installed Codex CLI to the schema version, and completed the maintained inventory of isolated strict-load checks.
 - [ ] Explain every skipped, unavailable, flaky, or environment-limited check and constrain release claims accordingly.

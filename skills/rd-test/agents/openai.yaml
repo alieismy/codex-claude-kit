@@ -1,0 +1,4 @@
+interface:
+  display_name: "Software Testing"
+  short_description: "Design, automate and run software tests with replayable evidence"
+  default_prompt: "Use $rd-test to verify these software requirements and report the checks, observed results and coverage gaps."

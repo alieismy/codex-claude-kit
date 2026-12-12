@@ -3,10 +3,10 @@ name: rd-requirement
 description: >-
   Turn raw needs, meeting notes, stakeholder feedback, or business scenarios
   into a PRD, SRS, structured requirements, or traceability material. Use when
-  scope, actors, rules, constraints, priorities, and acceptance must be made
-  explicit and verifiable, including product, system, infrastructure, or AI-tool
-  requirements. Route feasibility judgments, design, review, and implementation
-  to their owning workflows.
+  scoping a product idea, reconstructing requirements from existing behavior,
+  or defining verifiable actors, rules, constraints, priorities, and acceptance
+  for product, system, infrastructure, or AI-tool requirements. Route
+  feasibility judgments, design, review, and implementation to their owners.
 ---
 
 # rd-requirement
@@ -21,6 +21,37 @@ Transform raw user needs into **structured, traceable, and verifiable requiremen
 - Requirements traceability matrix (optional)
 - External-stakeholder confirmation questionnaire (only when an identifiable knowledge or decision owner holds a blocking answer)
 
+## Product PRD Mode
+
+When the deliverable is a PRD or feature brief, organize the requirements
+around the user problem and the observable outcome. Scale the depth to the
+feature and reuse the project's existing PRD format when it supports this
+handoff.
+
+For unvalidated product ideas, outcome-based release scope, or a PRD derived
+from an existing system, use [Product discovery and existing behavior](references/product-requirements.md).
+Use `rd-codebase` when the requested deliverable is a map of the codebase or
+change impact. Reuse those findings as evidence when writing requirements.
+
+- Identify the target users, their current workflow and problem, the evidence
+  for it, and the change in behavior or outcome the feature should enable.
+  When starting from an existing product, label observed behavior, inferred
+  intent, and proposed changes separately.
+- Define in-scope journeys, business rules, priorities, exclusions, and
+  dependencies. For each material requirement, record a stable identifier or
+  reference, actor and trigger, expected outcome, and acceptance observations.
+  Keep key permissions, data restrictions, and recovery expectations visible.
+- When product success will be measured after delivery, record the measure,
+  baseline, target, observation window and any indicator that should remain
+  stable. Label an unknown baseline or target and explain how to establish it.
+  Keep release acceptance checks separate from post-release evaluation.
+- State the PRD's decision status and unresolved decisions. For handoff, identify
+  the journey or screen scope for `rd-ui-ux`, the affected contracts for
+  `rd-design`, and the requirement references and observable outcomes that
+  `rd-implement` and `rd-test` can follow. Use `rd-dev-plan` when a separate
+  engineering work plan is requested. Link to each owning
+  artifact as it becomes available.
+
 ## Execution Steps
 
 ### 1. Requirements Elicitation & Clarification
@@ -29,7 +60,7 @@ Transform raw user needs into **structured, traceable, and verifiable requiremen
 - Identify implicit assumptions and list them explicitly
 - Resolve discoverable facts from supplied materials and the project before asking the user
 - Ask only for decisions or decision-critical ambiguity; handle one high-impact decision branch at a time, and if risk is low, state assumptions and proceed
-- When a decision-critical fact, decision, or approval is held by an identifiable external stakeholder and the current user lacks the knowledge or authority to answer, read [external-stakeholder-questionnaire.md](references/external-stakeholder-questionnaire.md); ask the current user only for the recipient and required return, not to answer on the recipient's behalf
+- When a decision-critical fact, decision, or approval is held by an identifiable external stakeholder and the current user lacks the knowledge or authority to answer, read [external-stakeholder-questionnaire.md](references/external-stakeholder-questionnaire.md). Reuse the established recipient and required return, and ask only for missing handoff details that prevent drafting
 - Identify overloaded or conflicting domain terms and propose a canonical term without inventing business meaning
 - Use the 5W1H framework (Who / What / Why / When / Where / How) to ensure full dimensional coverage
 

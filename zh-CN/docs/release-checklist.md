@@ -1,6 +1,6 @@
 # 仓库维护者发布检查清单
 
-本清单只治理本仓库自身的发布，不属于 RD Skill 工作流，也不会把编码、测试执行、部署或发布操作扩展为 Skills 面向用户的交付职责。
+本清单治理本仓库自身的发布。RD 套件负责文档和软件工程交付，包括实现、评审和软件测试。发布本仓库须遵循此维护者清单并取得单独授权。
 
 Commit、push、Pull Request 变更、merge、创建 tag 和发布 GitHub Release 都是外部写入。只有获得本次具体发布的明确授权后才能执行。
 
@@ -51,6 +51,7 @@ git status --short --ignored -- .tmp/local/
 - [ ] 检查链接、版本引用、文档状态、权威指针和发布资产名称。
 - [ ] 核对共享项目核、`.template` 源文件及所有中文平台目录；安装目标必须使用原生文件名，不将模板目录作为活动项目配置。
 - [ ] 确认 Skills 只维护 `skills/` 与 `zh-CN/skills/`，可选安装和 claude.ai 打包从这两源取文件；账号缓存仅用于只读比较，不编辑或重新作为源打包。
+- [ ] Skill 集合变动时，核对 15 个专业 Skill 和 1 个显式编排 Skill 在本地安装器、账户打包器与[安装指引](installation.md#migrate-from-rd-review)中一致。旧名称仅保留在迁移说明或历史证据需要的位置。
 - [ ] 按[布局迁移说明](layout-migration.md)核对旧路径引用。保留历史证据路径；规则、settings/MCP、Skills 选择相互独立，公共使用不得依赖个人全局安装。
 
 - [ ] 检查最终 diff 是否存在无关格式、断裂引用、重复权威记录、过期镜像和本机假设。
@@ -74,7 +75,7 @@ pwsh ./scripts/validate-release.ps1
 
 - [ ] 记录每条命令、退出码、重要输出和环境。
 - [ ] 诊断命令自身失败时先修复再重跑；解析、引用、网络或工具失败不等于检查通过。
-- [ ] 修改 Skills 且官方 Skill Validator 可用时，在 UTF-8 环境下检查 9 个英文和 9 个中文主 Skills，并记录 Validator 的准确来源/版本。
+- [ ] 修改 Skills 且官方 Skill Validator 可用时，在 UTF-8 环境下检查 16 个英文和 16 个中文主 Skills，并记录 Validator 的准确来源/版本。
 - [ ] 使用 Python 3.9+ 和固定的验证依赖；用适当的真实解析器解析发生变化的 JSON、YAML 和 TOML，不能把目视检查当作解析通过。
 - [ ] 确认发布门禁已将当前官方 Codex Schema 与仓库快照匹配、使用实时 Schema 验证所有维护的用户/项目示例、使已安装 Codex CLI 版本与 Schema 版本一致，并完成所维护示例清单的隔离 strict-load 检查。
 - [ ] 对每项跳过、不可用、不稳定或受环境限制的检查说明原因，并相应收窄发布结论。

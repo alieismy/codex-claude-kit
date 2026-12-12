@@ -1,0 +1,4 @@
+interface:
+  display_name: "Failure Diagnosis"
+  short_description: "Reproduce failures and test possible causes"
+  default_prompt: "Use $rd-diagnose to identify the cause of this failure or the smallest check that can distinguish the remaining explanations."
