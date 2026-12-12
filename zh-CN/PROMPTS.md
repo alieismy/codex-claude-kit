@@ -1,6 +1,8 @@
 # 任务提示词入口
 
-按实际使用的客户端选择提示词：
+研究、设计、写作、开发和交付等任务，可直接选用[日常工作通用提示词](docs/everyday-prompts.md)，无需安装 Skill。
+
+需要显式调用 Skill 时，按客户端选择对应的指南。
 
 - [Codex 任务提示词](codex/examples/PROMPTS.md)，使用 `$rd-*` 调用。
 - [Claude Code 任务提示词](claude/examples/PROMPTS.md)，使用本地 `/rd-*` 或账户同步 `/anthropic-skills:rd-*` 调用。
