@@ -6,6 +6,8 @@ This project uses GitHub releases for versioning. Directory names should not con
 
 ## Unreleased
 
+- Add [everyday prompt templates](docs/everyday-prompts.md) in English and Simplified Chinese and expand the [Skills guide](docs/user-skills-guide.md) with role-based examples.
+
 ## 5.0.0 - 2026-12-12
 
 - **Breaking change.** Replace `rd-review` with `rd-doc-review`. Update explicit calls and archive old copies separately. The installer warns about retired names and leaves them in place. See [migration and rollback](docs/installation.md#migrate-from-rd-review).

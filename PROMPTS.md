@@ -1,6 +1,8 @@
 # Task Prompt Index
 
-Select the prompt carrier for the client you use:
+Start with the [everyday prompt templates](docs/everyday-prompts.md) for research, design, writing, implementation and delivery. You can use them without installing Skills.
+
+For client-specific Skill calls, choose the matching guide.
 
 - [Codex task prompts](codex/examples/PROMPTS.md), using `$rd-*` Skill calls.
 - [Claude Code task prompts](claude/examples/PROMPTS.md), using local `/rd-*` or account-synced `/anthropic-skills:rd-*` calls.
