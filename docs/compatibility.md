@@ -1,5 +1,11 @@
 # Compatibility
 
+## 2026-12-12 release preflight
+
+The installed Codex CLI and the official npm registry both reported `0.177.3`. The [tagged schema](https://raw.githubusercontent.com/openai/codex/rust-v0.177.3/codex-rs/core/config.schema.json) matched the [live schema](https://developers.openai.com/codex/config-schema.json) byte for byte (295,816 bytes). The tag's Apache-2.0 license matched the vendored copy. See the [snapshot metadata](../schemas/codex-config.schema.meta.json) for the digest and provenance.
+
+Compared with `0.174.0`, the schema adds 15 feature flags, a provider `usage_url` field and new terminal controls. The plugin MCP server's `enabled` field no longer declares a default of `true`. The schema describes omission as preserving the bundled setting. The six public examples retain their parsed values. On Windows, `pwsh ./scripts/validate-release.ps1` validated all six against the live schema and strict-loaded each with Codex `0.177.3` in an isolated `CODEX_HOME`. These checks cover configuration loading only. Plugin behavior and live MCP connections remain unverified.
+
 ## 2026-12-04 release preflight
 
 The official npm registry reports Codex `0.174.0`; the user's existing desktop CLI remains `0.173.0`. The [tagged `0.174.0` schema](https://raw.githubusercontent.com/openai/codex/rust-v0.174.0/codex-rs/core/config.schema.json) is byte-identical to the [official live schema](https://developers.openai.com/codex/config-schema.json): 290,113 bytes, with SHA-256 and provenance in `schemas/codex-config.schema.meta.json`. The tagged Apache-2.0 license matches the vendored copy. The `0.173.0` tagged schema was checked and does not match the current live schema.
@@ -115,9 +121,9 @@ The 2026-10-05 [configuration and Skill follow-up](config-skill-tuning.md) used 
 
 | Component | Tested version | Registry latest checked | Notes |
 |---|---:|---:|---|
-| `@openai/codex` npm package | `0.147.0` | `0.174.0` | Registry latest and release schema are `0.174.0` as checked on 2026-12-04; the release gate used an isolated official `0.174.0` executable while the desktop CLI remained `0.173.0`. The broader tested baseline remains `0.147.0`; see the dated evidence above. |
+| `@openai/codex` npm package | `0.147.0` | `0.177.3` | On 2026-12-12 the registry, installed CLI and release schema matched. The broader tested baseline remains `0.147.0`. |
 
-The repository vendors the Codex `0.174.0` configuration schema as an offline snapshot with provenance and SHA-256 metadata under `schemas/`. `scripts/validate.ps1` uses the snapshot deterministically; the release-only `scripts/validate-release.ps1` compares it with the current official schema, checks the installed CLI version, validates all six maintained user/project examples against the live copy, and strict-loads each example from an isolated temporary `CODEX_HOME`.
+The repository vendors the Codex `0.177.3` configuration schema as an offline snapshot with provenance and SHA-256 metadata under `schemas/`. `scripts/validate.ps1` uses the snapshot deterministically; the release-only `scripts/validate-release.ps1` compares it with the current official schema, checks the installed CLI version, validates all six maintained user/project examples against the live copy, and strict-loads each example from an isolated temporary `CODEX_HOME`.
 
 The separate 2026-09-20 [dual-model evaluation](dual-model-compatibility.md) used CLI `0.155.1` and requested `gpt-5.6-sol` and `gpt-6-astra`, both with high reasoning and high verbosity. Supplied-text assertions scored 42/48 and 46/48 respectively; four native attempts were blocked. The report preserves failures and limits, does not verify backend identity or implicit routing, and does not replace the release schema or broader baseline above.
 

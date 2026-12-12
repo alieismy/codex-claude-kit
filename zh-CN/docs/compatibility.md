@@ -1,5 +1,11 @@
 # 兼容性
 
+## 2026-12-12 发布预检
+
+本机 Codex CLI 和官方 npm registry 的版本均为 `0.177.3`。[该版本的 Schema](https://raw.githubusercontent.com/openai/codex/rust-v0.177.3/codex-rs/core/config.schema.json) 与[官方实时 Schema](https://developers.openai.com/codex/config-schema.json) 逐字节一致，共 295,816 字节。该版本的 Apache-2.0 许可证也与仓库副本一致。摘要和来源见[快照元数据](../../schemas/codex-config.schema.meta.json)。
+
+与 `0.174.0` 相比，新 Schema 增加了 15 个功能开关、提供方的 `usage_url` 字段及终端控制项。插件 MCP 服务的 `enabled` 字段取消了默认值 `true`，字段说明明确省略时保留插件自带的设置。六份公开示例解析后的配置值均未改变。在 Windows 上运行 `pwsh ./scripts/validate-release.ps1`，六份示例均通过实时 Schema 校验，并由 Codex `0.177.3` 在各自隔离的 `CODEX_HOME` 严格加载。该检查覆盖配置加载，插件行为与实际 MCP 连接仍未验证。
+
 ## 2026-12-04 发布预检
 
 官方 npm registry 中 Codex 最新版本为 `0.174.0`；用户现有桌面 CLI 仍为 `0.173.0`。[tag 固定的 `0.174.0` Schema](https://raw.githubusercontent.com/openai/codex/rust-v0.174.0/codex-rs/core/config.schema.json) 与[官方实时 Schema](https://developers.openai.com/codex/config-schema.json) 逐字节一致：290,113 字节，SHA-256 及来源记录于 `schemas/codex-config.schema.meta.json`。tag 中的 Apache-2.0 许可证与仓库副本一致。已核对 `0.173.0` 的 tag 固定 Schema，它与当前实时 Schema 不同。
@@ -115,9 +121,9 @@
 
 | 组件 | 已测试版本 | registry 最新核查版本 | 备注 |
 |---|---:|---:|---|
-| `@openai/codex` npm 包 | `0.147.0` | `0.174.0` | 2026-12-04 核查的 registry 最新版本和发布 Schema 为 `0.174.0`；发布门禁使用隔离的官方 `0.174.0` 可执行文件，桌面 CLI 保持 `0.173.0`。更广测试基线仍为 `0.147.0`，详见上方日期化证据。 |
+| `@openai/codex` npm 包 | `0.147.0` | `0.177.3` | 2026-12-12 核查的 registry 最新版本、本机 CLI 与发布 Schema 一致。更广测试基线仍为 `0.147.0`。 |
 
-仓库在 `schemas/` 下保存带来源和 SHA-256 元数据的 Codex `0.174.0` 配置 Schema 离线快照。`scripts/validate.ps1` 确定性使用该快照；仅发布前执行的 `scripts/validate-release.ps1` 会将其与当前官方 Schema 比较，核对已安装 CLI 版本，使用实时副本验证全部六份用户/项目示例，并从隔离的临时 `CODEX_HOME` 严格加载每份示例。
+仓库在 `schemas/` 下保存带来源和 SHA-256 元数据的 Codex `0.177.3` 配置 Schema 离线快照。`scripts/validate.ps1` 确定性使用该快照；仅发布前执行的 `scripts/validate-release.ps1` 会将其与当前官方 Schema 比较，核对已安装 CLI 版本，使用实时副本验证全部六份用户/项目示例，并从隔离的临时 `CODEX_HOME` 严格加载每份示例。
 
 独立的 2026-09-20 [双模型评估](dual-model-compatibility.md)使用 CLI `0.155.1`，请求 `gpt-5.6-sol` 与 `gpt-6-astra`，两者均为 high 推理和 high 输出详细程度。基于所提供文本的断言分别为 42/48 和 46/48，四次原生尝试均受阻。报告保留失败与限制，不证明后端模型身份或隐式路由，也不替代上述发布 Schema 或更广测试基线。
 
