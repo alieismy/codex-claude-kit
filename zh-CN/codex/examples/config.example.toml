@@ -20,9 +20,10 @@ hide_agent_reasoning = true
 model_reasoning_effort = "xhigh"
 plan_mode_reasoning_effort = "high"
 model_reasoning_summary = "none"
-model_verbosity = "high"
-# 省略 service_tier 时仍使用标准处理。
-# 仅当当前模型明确支持对应层级时，才通过 Fast 界面/命令或显式服务层级设置启用。
+model_verbosity = "medium"
+
+# 本示例不指定 service_tier。如果模型和账户支持 Fast，可在客户端选择，
+# 或将 service_tier 设为 "fast"。Codex 发送请求时使用 "priority"。
 
 # 需要最新外部证据时适合使用实时检索；如果不要求时效性，或需要更严格地
 # 限制外部检索，可改用 cached 或 indexed。
