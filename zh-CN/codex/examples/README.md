@@ -13,7 +13,7 @@
 
 ## 模型与权限
 
-用户示例为主代理选择 `gpt-6-astra` 与 `xhigh` 推理强度，Plan 模式使用 `high`，子代理使用 `gpt-6.1-sol` 与 `high`。最多同时运行两个子代理，不含主代理。这是经审查的研究／设计起点，不是经过测量的最优组合；使用前确认账号和客户端可用这两个模型。显式创建子代理时指定的模型可以覆盖默认值。参见[模型](https://learn.chatgpt.com/docs/models)与[子代理](https://learn.chatgpt.com/docs/agent-configuration/subagents)。
+用户示例为主代理选择 `gpt-6.3-astra` 与 `xhigh` 推理强度，Plan 模式使用 `high`，子代理使用 `gpt-6.2-sol` 与 `high`。最多同时运行两个子代理，不含主代理。这是经审查的研究／设计起点，不是经过测量的最优组合；使用前确认账号和客户端可用这两个模型。显式创建子代理时指定的模型可以覆盖默认值。参见[模型](https://learn.chatgpt.com/docs/models)与[子代理](https://learn.chatgpt.com/docs/agent-configuration/subagents)。
 
 普通配置保留 `on-request`、`workspace-write` 和关闭沙箱 shell 网络访问。内置实时检索与 MCP 是独立能力。角色描述是任务指导，子代理继承父任务当前轮次的权限；仅选择默认子代理模型无需新增角色文件。
 

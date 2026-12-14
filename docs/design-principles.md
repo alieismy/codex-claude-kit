@@ -64,6 +64,14 @@ Rules that compensate for model limitations should be reviewed after major model
 
 Rules that encode project-inherent document-delivery discipline should remain stable unless the project operating model changes.
 
+## Deliberate Repetition Across Rule Layers
+
+The Codex and Claude global templates and the shared project template repeat three rules word for word: validate the shortest path first, reuse existing gates before adding broad verification work, and handle a blocked primary path without peripheral compensation. This is a deliberate exception to keeping one authoritative source per rule.
+
+Each layer must stand alone. Global rules apply in projects that never install the shared project core, and a team can adopt the project core without any member's personal global rules. When both layers are installed, the repetition adds about 1 KB of identical guidance to the context of each session and cannot conflict.
+
+Keep the copies identical within each language and change them together. The exception covers only these three rules; facts, decisions, and detailed workflows keep a single source. Revisit it if the copies need to diverge or if measured instruction size becomes a problem.
+
 ## Excluded Work
 
 Deployment or release execution, deployment runbooks, and operational commands are outside the RD suite. A construction plan can describe deployment architecture. Repository maintainers use the separate [release checklist](release-checklist.md) to publish this framework. Implementation, test execution, and review remain subject to the authorization and evidence requirements of their own tasks.

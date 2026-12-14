@@ -191,12 +191,12 @@ def main() -> int:
             )
 
     expected_contract = (
-        (("model",), "gpt-6-astra"),
+        (("model",), "gpt-6.3-astra"),
         (("model_reasoning_effort",), "xhigh"),
         (("plan_mode_reasoning_effort",), "high"),
         (("agents", "enabled"), True),
         (("agents", "max_concurrent_threads_per_session"), 2),
-        (("agents", "default_subagent_model"), "gpt-6.1-sol"),
+        (("agents", "default_subagent_model"), "gpt-6.2-sol"),
         (("agents", "default_subagent_reasoning_effort"), "high"),
         (("web_search",), "live"),
         (("shell_environment_policy", "inherit"), "all"),

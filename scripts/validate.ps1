@@ -1115,9 +1115,9 @@ foreach ($prefix in @("", "zh-CN/")) {
             Add-Failure "Claude global settings must preserve attribution and explicit project-MCP opt-in: $globalSettingsPath"
         }
         if ($globalSettings.model -cne "opus" -or
-            $globalSettings.modelSettings.'claude-opus-5-5'.effortLevel -cne "xhigh" -or
+            $globalSettings.modelSettings.'claude-opus-5-5'.effortLevel -cne "high" -or
             $globalSettings.PSObject.Properties.Name -contains "effortLevel") {
-            Add-Failure "Claude global settings must use opus with model-specific Opus 5.5 xhigh effort: $globalSettingsPath"
+            Add-Failure "Claude global settings must use opus with model-specific Opus 5.5 high effort: $globalSettingsPath"
         }
         foreach ($permission in @(
             "Read(~/.ssh/**)", "Read(~/.git-credentials)", "Read(~/.codex/auth.json)",

@@ -13,7 +13,7 @@ Back up and merge existing destinations; copying an example must not replace a w
 
 ## Models and permissions
 
-The user example selects `gpt-6-astra` with `xhigh` reasoning for the main agent, `high` in Plan mode, and `gpt-6.1-sol` with `high` reasoning for subagents. Two subagents may run concurrently, excluding the primary agent. This is a reviewed research/design starting point, not a measured optimum; confirm both models are available to the account and client. An explicit spawn model can override the subagent default. See [models](https://learn.chatgpt.com/docs/models) and [subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents).
+The user example selects `gpt-6.3-astra` with `xhigh` reasoning for the main agent, `high` in Plan mode, and `gpt-6.2-sol` with `high` reasoning for subagents. Two subagents may run concurrently, excluding the primary agent. This is a reviewed research/design starting point, not a measured optimum; confirm both models are available to the account and client. An explicit spawn model can override the subagent default. See [models](https://learn.chatgpt.com/docs/models) and [subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents).
 
 The standard configuration retains `on-request`, `workspace-write`, and disabled sandbox shell networking. Built-in live web search and MCP are separate capabilities. Role descriptions are task guidance; subagents inherit the parent turn's permissions. No separate role files are required to select the default subagent model.
 

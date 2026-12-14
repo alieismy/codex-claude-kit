@@ -4,7 +4,7 @@
 
 ## 主模型、子代理与配置入口
 
-基础示例显式采用 `gpt-6-astra` 主模型和 `xhigh` 推理、`high` 计划推理；子代理默认采用 `gpt-6.1-sol` 和 `high` 推理，最多并发两个子代理。并发数量不包含主代理。它们是针对研究、设计和专业文档的推荐起点，不是经过任务质量比较后得出的普遍最优值。使用前确认[模型权限](https://learn.chatgpt.com/docs/models)，并在新会话核对实际选择。
+基础示例显式采用 `gpt-6.3-astra` 主模型和 `xhigh` 推理、`high` 计划推理；子代理默认采用 `gpt-6.2-sol` 和 `high` 推理，最多并发两个子代理。并发数量不包含主代理。它们是针对研究、设计和专业文档的推荐起点，不是经过任务质量比较后得出的普遍最优值。使用前确认[模型权限](https://learn.chatgpt.com/docs/models)，并在新会话核对实际选择。
 
 默认子代理模型由 `[agents].default_subagent_model` 设置，现有角色定义可以覆盖默认选择；仅设置默认模型无需创建角色文件。子代理继承父会话的权限，不应把角色文件当成独立权限隔离。见[官方子代理说明](https://learn.chatgpt.com/docs/agent-configuration/subagents)。
 
@@ -22,17 +22,17 @@ Codex [本地记忆](https://learn.chatgpt.com/docs/customization/memories)分�
 
 提取阶段需要保留最终决定、纠正、范围和证据状态；整合阶段需要协调不同聊天中的有用信息。从工程角度判断，两个阶段都不一定简单，不能假定更强的整合模型能够修复提取阶段的遗漏或误判。使用不同模型是一种选择，不是必需结构。
 
-对有权使用 GPT-6.1 Sol 的账号，以下是合理的**可选候选方案**，并非实测最优组合：
+对有权使用 GPT-6.2 Sol 的账号，以下是合理的**可选候选方案**，并非实测最优组合：
 
 ```toml
 [memories]
-extract_model = "gpt-6.1-sol"
-consolidation_model = "gpt-6.1-sol"
+extract_model = "gpt-6.2-sol"
+consolidation_model = "gpt-6.2-sol"
 ```
 
 将这些键合并到已有 `[memories]` 表中，不要重复声明表或覆盖其他记忆设置。如需通过 profile 试用，可将片段放入 `$CODEX_HOME/memory-model-trial.config.toml`，再启动 `codex --profile memory-model-trial`。使用前确认账号具备模型访问权限。Profile 使用独立文件和顶层配置项，不使用内嵌的 `[profiles.<name>]` 表；项目配置和 CLI 覆盖可能具有更高优先级。见[官方 profile 说明](https://learn.chatgpt.com/docs/config-file/config-advanced#profiles)。
 
-旧模型不等于更便宜的模型。[日期化费率比较](compatibility.md#codex-configuration-guidance-2026-10-11)支持考虑这一候选，但单位费率、token 消耗、订阅限额和实际后台用量是不同指标。使用前核对[当前 Codex 价格](https://learn.chatgpt.com/docs/pricing#token-rates)，不能用 API 美元价格代替订阅用量证据。
+旧模型不等于更便宜的模型。[日期化费率比较](compatibility.md#codex-configuration-guidance-2026-10-11)只覆盖 GPT-5.6 Sol 和 GPT-6.1 Sol，不覆盖 GPT-6.2 Sol；单位费率、token 消耗、订阅限额和实际后台用量是不同指标。使用前核对[当前 Codex 价格](https://learn.chatgpt.com/docs/pricing#token-rates)，不能用 API 美元价格代替订阅用量证据。
 
 选择具有已知最终决定和纠正记录的代表性聊天进行评估。检查遗漏、错误归因、把过时决定当成当前事实、无必要细节，以及后续工作能否有效复用记忆。比较模型时固定生成资格与保留参数，并保留失败结果。单位费率更低或配置加载成功，都不能证明记忆质量更好或总用量更低。
 

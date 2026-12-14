@@ -83,7 +83,7 @@ For complex, disputed, or high-impact work:
 - Use workflows to cover required outcomes. Reuse valid upstream work and combine, reorder, or parallelize independent steps when prerequisites and completion criteria remain satisfied; justify material exclusions. Preserve mandatory sequences, authority boundaries, and applicable gates. Report the decision-relevant result without reproducing every internal check.
 - Validate the shortest path to the requested outcome before expanding supporting work. Run low-cost environment, authentication, dependency, or entry-point preflights early when failure would invalidate the plan.
 - Reuse applicable existing gates. Add a generalized validator, broad test matrix, security-hardening track, or framework only when required by the approved scope, an observed reproducible failure, an authoritative requirement, or a material risk; otherwise defer it with a re-entry condition.
-- If the primary path is blocked, report the blocker and resumable state instead of compensating with unrelated documentation, hardening, or tests. Do not substitute peripheral completeness for behavior, runtime, or user-outcome evidence.
+- If the primary path is blocked, try another approach within the authorized scope that still produces the requested result; do not substitute a different result without confirmation. If no such approach remains, report the blocker and resumable state instead of compensating with unrelated documentation, hardening, or tests. Do not substitute peripheral completeness for behavior, runtime, or user-outcome evidence.
 
 ## Task Identification and Skill Routing
 
