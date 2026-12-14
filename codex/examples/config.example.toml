@@ -20,9 +20,10 @@ hide_agent_reasoning = true
 model_reasoning_effort = "xhigh"
 plan_mode_reasoning_effort = "high"
 model_reasoning_summary = "none"
-model_verbosity = "high"
-# Standard processing remains the default when service_tier is omitted.
-# Select Fast through the UI/command or an explicit service-tier setting only when the active model advertises it.
+model_verbosity = "medium"
+
+# This example leaves service_tier unset. If your model and account support Fast,
+# select it in the client or set service_tier to "fast". Codex sends "priority".
 
 # Live search is appropriate when current external evidence matters. Use cached or indexed
 # instead when freshness is not required or external retrieval should be more constrained.

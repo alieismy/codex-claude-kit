@@ -6,6 +6,9 @@ This project uses GitHub releases for versioning. Directory names should not con
 
 ## Unreleased
 
+- Streamline the [ChatGPT web profile](docs/personalized-custom-instructions.md) and its [Simplified Chinese version](zh-CN/docs/personalized-custom-instructions.md). Cover destructive actions and changes in scope, limit unnecessary work, and flag untested advice. Explain how to compare responses before and after the change, and refresh both character counts.
+- Clarify in the English and Simplified Chinese global templates for Codex and Claude that Skills cannot expand authorization. Require explicit approval for actions such as payments, publication and irreversible changes. Clarify how Codex should follow a running task after a wait times out.
+- Change `model_verbosity` from `high` to `medium` in the [English](codex/examples/config.example.toml) and [Simplified Chinese](zh-CN/codex/examples/config.example.toml) Codex configuration examples. Both leave `service_tier` unset and explain how to opt in to Fast.
 - Add [everyday prompt templates](docs/everyday-prompts.md) in English and Simplified Chinese and expand the [Skills guide](docs/user-skills-guide.md) with role-based examples.
 
 ## 5.0.0 - 2026-12-12
