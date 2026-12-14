@@ -971,7 +971,7 @@ try {
 
     Invoke-NegativeCase -Name "claude-global-settings-and-mcp" -ExpectedPattern @(
         "Claude global settings must preserve attribution and explicit project-MCP opt-in",
-        "Claude global settings must use opus with model-specific Opus 5.5 xhigh effort",
+        "Claude global settings must use opus with model-specific Opus 5.5 high effort",
         "Claude global settings is missing credential deny permission 'Read\(~/.ssh/\*\*\)'",
         "Claude MCP example must use DeepWiki and Tavily HTTP with environment-based authentication",
         "Language-neutral platform examples differ across translations"
@@ -981,7 +981,7 @@ try {
         $settingsPath = Join-Path $caseRoot "claude/examples/settings.example.json"
         $settings = Get-Content -LiteralPath $settingsPath -Raw | ConvertFrom-Json
         $settings.enableAllProjectMcpServers = $true
-        $settings.modelSettings.'claude-opus-5-5'.effortLevel = "high"
+        $settings.modelSettings.'claude-opus-5-5'.effortLevel = "xhigh"
         $settings.permissions.deny = @($settings.permissions.deny | Where-Object { $_ -cne "Read(~/.ssh/**)" })
         Set-LfText -Path $settingsPath -Content (($settings | ConvertTo-Json -Depth 10) + "`n")
         $mcpPath = Join-Path $caseRoot "claude/examples/mcp.example.json"
@@ -992,12 +992,12 @@ try {
     }
 
     Invoke-NegativeCase -Name "recommended-codex-models-and-mcp" -ExpectedPattern @(
-        "required contract model must be 'gpt-6-astra'",
+        "required contract model must be 'gpt-6.3-astra'",
         "required contract model_reasoning_effort must be 'xhigh'",
         "required contract plan_mode_reasoning_effort must be 'high'",
         "required contract agents.enabled must be True",
         "required contract agents.max_concurrent_threads_per_session must be 2",
-        "required contract agents.default_subagent_model must be 'gpt-6.1-sol'",
+        "required contract agents.default_subagent_model must be 'gpt-6.2-sol'",
         "required contract agents.default_subagent_reasoning_effort must be 'high'",
         "required contract mcp_servers.deepwiki.url must be",
         "required contract mcp_servers.deepwiki.enabled_tools must be",
@@ -1008,12 +1008,12 @@ try {
         param($caseRoot)
 
         $replacements = [ordered]@{
-            'model = "gpt-6-astra"' = 'model = "gpt-6.1-sol"'
+            'model = "gpt-6.3-astra"' = 'model = "gpt-6.2-sol"'
             'model_reasoning_effort = "xhigh"' = 'model_reasoning_effort = "medium"'
             'plan_mode_reasoning_effort = "high"' = 'plan_mode_reasoning_effort = "medium"'
             "[agents]`nenabled = true" = "[agents]`nenabled = false"
             'max_concurrent_threads_per_session = 2' = 'max_concurrent_threads_per_session = 3'
-            'default_subagent_model = "gpt-6.1-sol"' = 'default_subagent_model = "gpt-6-astra"'
+            'default_subagent_model = "gpt-6.2-sol"' = 'default_subagent_model = "gpt-6.3-astra"'
             'default_subagent_reasoning_effort = "high"' = 'default_subagent_reasoning_effort = "medium"'
             'https://mcp.deepwiki.com/mcp' = 'https://example.invalid/mcp'
             'enabled_tools = ["read_wiki_structure", "read_wiki_contents", "ask_wiki_question"]' = 'enabled_tools = ["read_wiki_structure", "read_wiki_contents", "ask_question"]'

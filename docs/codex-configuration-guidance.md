@@ -4,7 +4,7 @@ Use the [public configuration example](../codex/examples/config.example.toml) as
 
 ## Main model, subagents, and configuration entry points
 
-The base explicitly recommends `gpt-6-astra` with `xhigh` main reasoning and `high` plan reasoning. Subagents default to `gpt-6.1-sol` with `high` reasoning and a concurrency limit of two subagents, excluding the parent. These are starting choices for research, design, and professional documents, not a measured universal optimum. Confirm [model access](https://learn.chatgpt.com/docs/models) and inspect the selection in a fresh session.
+The base explicitly recommends `gpt-6.3-astra` with `xhigh` main reasoning and `high` plan reasoning. Subagents default to `gpt-6.2-sol` with `high` reasoning and a concurrency limit of two subagents, excluding the parent. These are starting choices for research, design, and professional documents, not a measured universal optimum. Confirm [model access](https://learn.chatgpt.com/docs/models) and inspect the selection in a fresh session.
 
 `[agents].default_subagent_model` supplies the default; existing role definitions can override it. Setting a default model does not require a role file. Subagents inherit the parent's permissions; role files should not be presented as independent permission isolation. See [official subagent configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents).
 
@@ -22,17 +22,17 @@ Codex [local memories](https://learn.chatgpt.com/docs/customization/memories) us
 
 Extraction must preserve final decisions, corrections, scope, and evidence status. Consolidation must reconcile useful information across chats. As an engineering judgment, neither phase is necessarily easy, and a stronger consolidator cannot be assumed to repair omissions or misclassification during extraction. Different models are an option, not a requirement.
 
-For an account with access to GPT-6.1 Sol, the following is a reasonable **optional candidate**, not a measured optimum:
+For an account with access to GPT-6.2 Sol, the following is a reasonable **optional candidate**, not a measured optimum:
 
 ```toml
 [memories]
-extract_model = "gpt-6.1-sol"
-consolidation_model = "gpt-6.1-sol"
+extract_model = "gpt-6.2-sol"
+consolidation_model = "gpt-6.2-sol"
 ```
 
 Merge these keys into an existing `[memories]` table; do not add a duplicate table or replace unrelated memory settings. To try this through a profile, put the fragment in `$CODEX_HOME/memory-model-trial.config.toml` and launch `codex --profile memory-model-trial`. Confirm model access before using it. Profiles use separate files with top-level settings, not nested `[profiles.<name>]` tables; project configuration and CLI overrides can take precedence. See [official profile guidance](https://learn.chatgpt.com/docs/config-file/config-advanced#profiles).
 
-Do not equate an older model with a cheaper model. The [dated rate comparison](compatibility.md#codex-configuration-guidance-2026-10-11) supports considering this candidate, but unit rates, token consumption, subscription limits, and actual background usage are different measures. Check [current Codex pricing](https://learn.chatgpt.com/docs/pricing#token-rates); API dollar prices are not a substitute for subscription usage evidence.
+Do not equate an older model with a cheaper model. The [dated rate comparison](compatibility.md#codex-configuration-guidance-2026-10-11) covered GPT-5.6 Sol and GPT-6.1 Sol, not GPT-6.2 Sol, and unit rates, token consumption, subscription limits, and actual background usage are different measures. Check [current Codex pricing](https://learn.chatgpt.com/docs/pricing#token-rates); API dollar prices are not a substitute for subscription usage evidence.
 
 Evaluate representative chats with known final decisions and corrections. Check omissions, mistaken attribution, obsolete decisions retained as current, unnecessary detail, and useful recall in later work. Keep eligibility and retention settings fixed while comparing models, and retain failures. Lower unit rates or a successful config load do not establish better memory quality or lower total usage.
 

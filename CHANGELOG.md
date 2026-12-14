@@ -6,6 +6,14 @@ This project uses GitHub releases for versioning. Directory names should not con
 
 ## Unreleased
 
+## 5.1.0 - 2026-12-14
+
+- Recommend `gpt-6.3-astra` for the main agent and `gpt-6.2-sol` for subagents in the [English](codex/examples/config.example.toml) and [Simplified Chinese](zh-CN/codex/examples/config.example.toml) Codex examples, following the current OpenAI model guidance; the optional memory-model recipe now uses `gpt-6.2-sol`. Remove `features.unified_exec`, which is stable and on by default, and explain when the `CLAUDE.md` fallback applies.
+- Refresh the vendored Codex schema provenance to `0.177.4`. The tagged and live schemas are byte-identical to the `0.177.3` snapshot, and all six public examples pass live schema validation and isolated strict loading.
+- In the global and shared project templates, try another in-scope approach that still produces the requested result before reporting a blocked primary path, and do not substitute a different result without confirmation. The Claude global templates no longer rely on a project routing table to select a Skill.
+- Explain in the [design principles](docs/design-principles.md) why three rules are repeated across rule layers. State in the [Claude examples guide](claude/examples/README.md) that a moved `opus` alias silently stops matching the per-model effort entry, and that `CLAUDE_CODE_SUBAGENT_EFFORT` is now documented.
+- Remove the pre-delivery self-check sentence from the [Claude web instructions](docs/claude-personalized-instructions.md), following Anthropic's Claude Opus 5 guidance that explicit verification instructions cause over-verification; the block is now 11,481 characters.
+- Record a blinded `high` versus `xhigh` comparison on four RD evals and a two-scenario check of the blocked-path rule in the [compatibility notes](docs/compatibility.md). Neither found a measured difference. The Claude user settings example now uses `high` for Opus 5.5, and the Codex example keeps `xhigh`.
 - Streamline the [ChatGPT web profile](docs/personalized-custom-instructions.md) and its [Simplified Chinese version](zh-CN/docs/personalized-custom-instructions.md). Cover destructive actions and changes in scope, limit unnecessary work, and flag untested advice. Explain how to compare responses before and after the change, and refresh both character counts.
 - Clarify in the English and Simplified Chinese global templates for Codex and Claude that Skills cannot expand authorization. Require explicit approval for actions such as payments, publication and irreversible changes. Clarify how Codex should follow a running task after a wait times out.
 - Change `model_verbosity` from `high` to `medium` in the [English](codex/examples/config.example.toml) and [Simplified Chinese](zh-CN/codex/examples/config.example.toml) Codex configuration examples. Both leave `service_tier` unset and explain how to opt in to Fast.

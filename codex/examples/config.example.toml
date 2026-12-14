@@ -5,13 +5,16 @@
 # Merge into $CODEX_HOME/config.toml manually (default: ~/.codex/config.toml). Do not overwrite an existing config blindly.
 
 # Recommended for demanding research/design work; confirm both models are available to your account.
-model = "gpt-6-astra"
+model = "gpt-6.3-astra"
 model_provider = "openai"
 
 approval_policy = "on-request"
 sandbox_mode = "workspace-write"
 developer_instructions = "Respond clearly, precisely, and with evidence when facts are uncertain."
 
+# Codex tries CLAUDE.md only in a directory without AGENTS.override.md or AGENTS.md.
+# In a Claude-only project, that file can carry Claude-specific text such as an
+# @AGENTS.md import line or Skill tool guidance; remove this entry if unsuitable.
 project_doc_fallback_filenames = ["CLAUDE.md"]
 project_doc_max_bytes = 65536
 tool_output_token_limit = 10000
@@ -43,7 +46,6 @@ network_access = false
 
 [features]
 memories = true
-unified_exec = true
 
 [features.multi_agent_v2]
 enabled = true
@@ -54,7 +56,7 @@ max_wait_timeout_ms = 120000
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 2
-default_subagent_model = "gpt-6.1-sol"
+default_subagent_model = "gpt-6.2-sol"
 default_subagent_reasoning_effort = "high"
 
 [agents.default]

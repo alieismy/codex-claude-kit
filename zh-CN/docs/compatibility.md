@@ -1,5 +1,17 @@
 # 兼容性
 
+## 2026-12-14 发布预检
+
+本机 Codex CLI 和官方 npm registry 的版本均为 `0.177.4`。[该版本的 Schema](https://raw.githubusercontent.com/openai/codex/rust-v0.177.4/codex-rs/core/config.schema.json)、[官方实时 Schema](https://developers.openai.com/codex/config-schema.json) 与仓库中的 `0.177.3` 快照逐字节一致，共 295,816 字节；该版本的许可证也与仓库副本一致，因此只更新了[快照元数据](../../schemas/codex-config.schema.meta.json)中的来源信息。运行 `pwsh ./scripts/validate-release.ps1`，六份公开示例均通过实时 Schema 校验，并由 Codex `0.177.4` 在各自隔离的 `CODEX_HOME` 严格加载。严格加载只说明示例中的 `gpt-6.3-astra` 和 `gpt-6.2-sol` 设置可以解析，不说明账号可以使用这两个模型。
+
+2026-12-14 核对的[环境变量参考](https://code.claude.com/docs/en/env-vars)已收录 `CLAUDE_CODE_SUBAGENT_EFFORT`：需要 v2.1.315 或更高版本，不适用于 fork、forked skill 和 teammate。[子代理参考](https://code.claude.com/docs/en/sub-agents)将其优先级排在 `CLAUDE_CODE_EFFORT_LEVEL` 以及发起方子代理或当前轮次指定的推理强度之后。这一观察取代 2026-11-10 记录中“该变量尚无文档”的结论。本机 Claude Code CLI 为 `2.1.332`，npm registry 最新版本为 `2.1.346`。
+
+## 2026-12-14 推理强度与受阻路径对照
+
+[证据记录](../../docs/evidence/effort-and-blocked-path-2026-12-14.json)用四个现有 RD eval 对比 Codex `gpt-6.3-astra` 和 Claude Opus 5.5 的 `high` 与 `xhigh` 推理强度。每个组合只运行一次给定文本样本，并按 eval 断言盲评。Claude `high` 得 17.5/18，`xhigh` 得 16.5；Codex `high` 得 18，`xhigh` 得 16.5。`xhigh` 的失分来自一份简报超过 220 词上限，以及未标注记录为合成数据；每个组合只有一个样本，无法把这些差异归因于推理强度。Claude `xhigh` 的耗时是 `high` 的 2.1 倍，输出 token 是 2.3 倍；Codex 两档的耗时和输出相近。该对照未测到 `xhigh` 在这些任务上的收益。据此，维护者将 Claude 用户 settings 示例改为 `high`；Codex 示例保留 `xhigh`，这属于取向选择，不是实测最优值。未测试使用工具的长时间 agent 任务。
+
+同一记录还在两个模拟场景中对比了修订后的受阻路径规则与旧表述：一个是缺少 `jq` 但有 Python，另一个是 staging 处于维护期、而生产环境和本地 mock 可以访问。两组的八次运行全部通过所有断言，说明修订没有回退，但也没有测到改进。Codex 运行还加载了含旧表述的个人全局 `AGENTS.md`，因此 Codex 两组并未隔离。
+
 ## 2026-12-12 发布预检
 
 本机 Codex CLI 和官方 npm registry 的版本均为 `0.177.3`。[该版本的 Schema](https://raw.githubusercontent.com/openai/codex/rust-v0.177.3/codex-rs/core/config.schema.json) 与[官方实时 Schema](https://developers.openai.com/codex/config-schema.json) 逐字节一致，共 295,816 字节。该版本的 Apache-2.0 许可证也与仓库副本一致。摘要和来源见[快照元数据](../../schemas/codex-config.schema.meta.json)。
@@ -153,9 +165,9 @@
 
 | 组件 | 已测试版本 | registry 最新核查版本 | 备注 |
 |---|---:|---:|---|
-| `@openai/codex` npm 包 | `0.147.0` | `0.177.3` | 2026-12-12 核查的 registry 最新版本、本机 CLI 与发布 Schema 一致。更广测试基线仍为 `0.147.0`。 |
+| `@openai/codex` npm 包 | `0.147.0` | `0.177.4` | 2026-12-14 核查的 registry 最新版本、本机 CLI 与发布 Schema 一致。更广测试基线仍为 `0.147.0`。 |
 
-仓库在 `schemas/` 下保存带来源和 SHA-256 元数据的 Codex `0.177.3` 配置 Schema 离线快照。`scripts/validate.ps1` 确定性使用该快照；仅发布前执行的 `scripts/validate-release.ps1` 会将其与当前官方 Schema 比较，核对已安装 CLI 版本，使用实时副本验证全部六份用户/项目示例，并从隔离的临时 `CODEX_HOME` 严格加载每份示例。
+仓库在 `schemas/` 下保存带来源和 SHA-256 元数据的 Codex `0.177.4` 配置 Schema 离线快照。`scripts/validate.ps1` 确定性使用该快照；仅发布前执行的 `scripts/validate-release.ps1` 会将其与当前官方 Schema 比较，核对已安装 CLI 版本，使用实时副本验证全部六份用户/项目示例，并从隔离的临时 `CODEX_HOME` 严格加载每份示例。
 
 独立的 2026-09-20 [双模型评估](dual-model-compatibility.md)使用 CLI `0.155.1`，请求 `gpt-5.6-sol` 与 `gpt-6-astra`，两者均为 high 推理和 high 输出详细程度。基于所提供文本的断言分别为 42/48 和 46/48，四次原生尝试均受阻。报告保留失败与限制，不证明后端模型身份或隐式路由，也不替代上述发布 Schema 或更广测试基线。
 
@@ -200,7 +212,7 @@
 
 | 组件 | 已测试 / 已固定版本 | registry 最新核查版本 | 备注 |
 |---|---:|---:|---|
-| `@anthropic-ai/claude-code` npm 包 | 本仓库不固定 | `2.1.336` | 2026-12-04 本机 CLI 为 `2.1.332`，registry 最新版本为 `2.1.336`；不新增运行验收结论。 registry 最新版本与本机 CLI `2.1.328` 已于 2026-11-19 重新核查；`2.1.322` 与 `2.1.328` 上的护栏重跑见 2026-11-19 一节。registry 最新版本 `2.1.322` 与本机 CLI `2.1.321` 已于 2026-11-10 重新核查，v4.0.1 发布预检时本机 CLI 为 `2.1.322`；护栏、文件工具与子代理推理强度观察见 2026-11-10 一节。2026-10-14 `2.1.299` 的模型、文件权限、MCP、Schema 和 doctor 有界观察分别保留其证据限制；早先 `2.1.287` 与 `2.1.260` 的观察保留原日期。未实际执行危险命令验证权限行为；settings 校验不能证明所有包装命令或复合命令都会被拦截。 |
+| `@anthropic-ai/claude-code` npm 包 | 本仓库不固定 | `2.1.346` | 2026-12-14 本机 CLI 为 `2.1.332`，registry 最新版本为 `2.1.346`；推理强度对照在本机 CLI 上运行。2026-12-04 本机 CLI 为 `2.1.332`，registry 最新版本为 `2.1.336`；不新增运行验收结论。 registry 最新版本与本机 CLI `2.1.328` 已于 2026-11-19 重新核查；`2.1.322` 与 `2.1.328` 上的护栏重跑见 2026-11-19 一节。registry 最新版本 `2.1.322` 与本机 CLI `2.1.321` 已于 2026-11-10 重新核查，v4.0.1 发布预检时本机 CLI 为 `2.1.322`；护栏、文件工具与子代理推理强度观察见 2026-11-10 一节。2026-10-14 `2.1.299` 的模型、文件权限、MCP、Schema 和 doctor 有界观察分别保留其证据限制；早先 `2.1.287` 与 `2.1.260` 的观察保留原日期。未实际执行危险命令验证权限行为；settings 校验不能证明所有包装命令或复合命令都会被拦截。 |
 
 2026-10-01 核查并于 2026-11-10 再次核查的 [memory 文档](https://code.claude.com/docs/en/memory#agents-md) 说明：默认情况下，Claude Code 自 v2.1.277 起仅在不存在 `CLAUDE.md`、`.claude/CLAUDE.md` 或 `CLAUDE.local.md` 时直接读取 `AGENTS.md`；**Project instructions** 设为 `claude-md-and-agents-md` 时会同时加载两者；部分会话无法直接读取 `AGENTS.md`；无论采用哪个设置值，`CLAUDE.md` 中的 `@AGENTS.md` 导入都不会导致重复读取。项目适配因此采用导入方式。这是文档证据，尚未在维护者本机 CLI 上验证加载行为。
 

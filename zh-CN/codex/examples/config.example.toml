@@ -5,13 +5,16 @@
 # 使用时请手动合并到 $CODEX_HOME/config.toml（默认路径为 ~/.codex/config.toml），不要盲目覆盖已有配置。
 
 # 面向复杂研究与设计工作的推荐组合；使用前确认账号可用这两个模型。
-model = "gpt-6-astra"
+model = "gpt-6.3-astra"
 model_provider = "openai"
 
 approval_policy = "on-request"
 sandbox_mode = "workspace-write"
 developer_instructions = "请用清晰、准确、可验证的方式回答；事实不确定时明确说明证据边界。"
 
+# Codex 仅在目录中没有 AGENTS.override.md 或 AGENTS.md 时才尝试读取 CLAUDE.md。
+# 在只使用 Claude 的项目中，该文件可能含有 @AGENTS.md 导入行或 Skill 工具说明等
+# Claude 专属内容；不适用时请删除此项。
 project_doc_fallback_filenames = ["CLAUDE.md"]
 project_doc_max_bytes = 65536
 tool_output_token_limit = 10000
@@ -42,7 +45,6 @@ network_access = false
 
 [features]
 memories = true
-unified_exec = true
 
 [features.multi_agent_v2]
 enabled = true
@@ -53,7 +55,7 @@ max_wait_timeout_ms = 120000
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 2
-default_subagent_model = "gpt-6.1-sol"
+default_subagent_model = "gpt-6.2-sol"
 default_subagent_reasoning_effort = "high"
 
 [agents.default]
