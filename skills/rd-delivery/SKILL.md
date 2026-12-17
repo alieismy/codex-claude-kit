@@ -79,13 +79,13 @@ Route work to the narrowest matching Skill:
 | Option selection and high-level architecture | `rd-solution` |
 | Implementation-ready contracts and detailed design | `rd-design` |
 | Normative clauses or standards work | `rd-specification` |
-| Audience-ready professional narrative | `rd-writing` |
+| Professional prose or engineering documentation based on established behavior or decisions | `rd-writing` |
 | Independent document findings and verdict | `rd-doc-review` |
 | Interaction and visual design | `rd-ui-ux` |
 | Authorized software changes and developer checks | `rd-implement` |
 | Independent code findings | `rd-code-review` |
 | Software test plans, automation, authorized runs or retests | `rd-test` |
-| Existing behavior and change impact | `rd-codebase` |
+| Recover current behavior from code or assess change impact | `rd-codebase` |
 | Development tasks and dependencies | `rd-dev-plan` |
 | Failure reproduction and diagnosis | `rd-diagnose` |
 

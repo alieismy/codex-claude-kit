@@ -19,7 +19,7 @@
 | 系统与软件架构 | `rd-solution` | `rd-research`、`rd-doc-review` | 负责方案选择和概要架构，不负责详细契约 |
 | 可进入实现阶段的技术设计 | `rd-design` | `rd-research`、`rd-doc-review` | 设计配置和回退契约，不编写运行命令 |
 | 标准和规范性文档 | `rd-specification` | `rd-research`、`rd-doc-review` | 明确效力、适用性和符合性 |
-| 技术文章、白皮书、证据报告、决策简报 | `rd-writing` | `rd-research`、`rd-doc-review` | 证据稳定后形成面向受众的成稿 |
+| 技术文章、白皮书、证据报告、决策简报、研发文档 | `rd-writing` | `rd-research`、`rd-doc-review` | 依据已核实证据成稿，解释既有行为或决策 |
 | 技术或时政文章事实核查与论证审读 | `rd-research`、`rd-doc-review` | `rd-writing` | 逐项主张核验，证据标准不随立场变化 |
 | 多文档任务、阶段门禁、制品状态和跨会话交接 | `rd-delivery` | 仅调用任务所需的专业 Skill | 仅显式编排，不构成强制流水线 |
 | 交互与视觉设计 | `rd-ui-ux` | `rd-requirement`、`rd-design` | 交付可走查的状态和界面规格，原型另标证据范围 |
@@ -34,7 +34,7 @@
 ## 职责划分依据
 
 - `rd-delivery` 仅在明确请求编排时协调制品、依赖、门禁和交接。各阶段的专业产出由对应 Skill 负责。
-- `rd-writing` 负责叙事成稿，`rd-research` 负责证据，`rd-doc-review` 负责独立文档结论。评审建议与干系人批准分开。
+- `rd-writing` 解读已采纳的设计或标准。新的技术选型交给 `rd-solution`，实现契约交给 `rd-design`，规范条款交给 `rd-specification`。`rd-research` 负责证据，`rd-doc-review` 负责独立文档结论。评审建议与干系人批准分开。
 - 开源与 AI 工具研究、基础设施/配置研究、事实核查共享同一证据契约，因此作为 `rd-research` 的按需模式，而不是新增 3 个互相竞争的顶层 Skill。
 - 研究报告评审和文章评审共享问题定位、分级、整改和结论机制，因此作为 `rd-doc-review` 模式。
 - 外部责任人确认问卷是 `rd-requirement` 的条件性需求获取模式，不是独立可触发的生命周期或写作领域。

@@ -19,7 +19,7 @@ The suite contains fifteen independently usable specialists and one explicit orc
 | System and software architecture | `rd-solution` | `rd-research`, `rd-doc-review` | option selection and high-level architecture, not detailed contracts |
 | Implementation-ready technical design | `rd-design` | `rd-research`, `rd-doc-review` | design configuration and rollback contracts, not operational commands |
 | Standards and normative documents | `rd-specification` | `rd-research`, `rd-doc-review` | authority, applicability, and conformity remain explicit |
-| Technical articles, white papers, evidence reports, decision briefs | `rd-writing` | `rd-research`, `rd-doc-review` | audience-ready narrative after evidence is stable |
+| Technical articles, white papers, evidence reports, decision briefs, engineering documentation | `rd-writing` | `rd-research`, `rd-doc-review` | write from verified evidence and explain existing behavior or decisions |
 | Technical or public-affairs fact-checking and argument review | `rd-research`, `rd-doc-review` | `rd-writing` | claim-level evidence and position-neutral review standards |
 | Multi-document programs, phase gates, artifact status, and cross-session handoff | `rd-delivery` | only the specialist Skills required by the engagement | explicit orchestration only; never a mandatory pipeline |
 | Interaction and visual design | `rd-ui-ux` | `rd-requirement`, `rd-design` | walkthrough-ready screens and states with explicit prototype limits |
@@ -34,7 +34,7 @@ The suite contains fifteen independently usable specialists and one explicit orc
 ## Ownership criteria
 
 - `rd-delivery` coordinates artifacts, dependencies, gates and handoffs only on explicit request. Each specialist owns its stage outputs.
-- `rd-writing` owns narrative composition, `rd-research` supplies evidence and `rd-doc-review` assesses documents. Keep reviewer recommendations separate from stakeholder approvals.
+- `rd-writing` explains an adopted design or standard. Route new technical choices to `rd-solution`, implementation contracts to `rd-design` and normative clauses to `rd-specification`. `rd-research` supplies evidence and `rd-doc-review` assesses documents. Keep reviewer recommendations separate from stakeholder approvals.
 - Open-source and AI-tool research, infrastructure/configuration research, and fact-checking share the same evidence contract. They are modes under `rd-research`, with focused references loaded on demand, rather than three competing top-level Skills.
 - Research-report and article review are modes under `rd-doc-review` because they share findings, severity, remediation, and verdict mechanics.
 - External-stakeholder questionnaires are a conditional `rd-requirement` elicitation mode, not an independently triggerable lifecycle or authoring domain.

@@ -77,13 +77,13 @@ description: >-
 | 方案选择与高层架构 | `rd-solution` |
 | 可实施契约与详细设计 | `rd-design` |
 | 规范性条款或标准工作 | `rd-specification` |
-| 面向受众的专业成稿 | `rd-writing` |
+| 专业成稿或依据既有行为与决策编写的研发文档 | `rd-writing` |
 | 独立文档评审问题与结论 | `rd-doc-review` |
 | 交互和视觉设计 | `rd-ui-ux` |
 | 获授权的软件变更和开发自测 | `rd-implement` |
 | 独立代码评审发现 | `rd-code-review` |
 | 软件测试方案、自动化用例、授权执行或复验 | `rd-test` |
-| 存量行为与变更影响 | `rd-codebase` |
+| 从代码查明现有行为或评估变更影响 | `rd-codebase` |
 | 开发任务与依赖计划 | `rd-dev-plan` |
 | 故障复现与归因 | `rd-diagnose` |
 

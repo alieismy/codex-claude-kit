@@ -66,7 +66,7 @@ $rd-code-review 基于 HEAD 评审当前工作区，包含 src/review 下的新�
 | 技术负责人、软件工程师 | 现有系统怎么工作，改哪里，先做哪一步 | 用 [rd-codebase](#rd-codebase) 追踪影响，用 [rd-dev-plan](#rd-dev-plan) 拆任务，用 [rd-implement](#rd-implement) 实现并自测。 |
 | 评审人、测试工程师 | 变更是否符合需求 | 用 [rd-doc-review](#rd-doc-review) 审文档，用 [rd-code-review](#rd-code-review) 审补丁，用 [rd-test](#rd-test) 验证软件行为。 |
 | 运维、性能或安全工程师 | 为什么出错，改动有多大收益，权限控制是否有效 | 用 [rd-diagnose](#rd-diagnose) 定位原因，用 [performance-optimization](#performance-optimization) 对比实测数据，用 [security-and-hardening](#security-and-hardening) 检查安全控制。 |
-| 技术研究员、标准编制人员、技术作者 | 核实依据、制定条款或向读者解释决策 | 用 [rd-research](#rd-research) 核实主张，用 [rd-specification](#rd-specification) 起草规范，用 [rd-writing](#rd-writing) 写简报，用 [humanizer-zh](#humanizer-zh) 润色已核验的中文文章终稿。 |
+| 技术研究员、标准编制人员、技术作者 | 核实依据、制定条款或向读者解释决策 | 用 [rd-research](#rd-research) 核实主张，用 [rd-specification](#rd-specification) 起草规范，用 [rd-writing](#rd-writing) 写简报或指南，或[润色已核验的中文文章](#chinese-editing)。 |
 | 资料研究员 | 找公开资料，比较来源，跟踪更新 | 用 [tavily-search](#tavily-search) 查单个事实，用 [tavily-research](#tavily-research) 综合多方证据，用 [tavily-monitor](#tavily-monitor) 跟踪变化。 |
 | 数据分析师 | 补全已有名单，或发现新对象 | 用 [tavily-entity](#tavily-entity) 补字段，用 [tavily-list](#tavily-list) 按条件找候选。 |
 | 应用开发、平台工程师 | 接入检索服务、给请求分类、引导人工配置 | 用 [tavily-sdk](#tavily-sdk) 开发检索功能，用 [typesafe-ai](#typesafe-ai) 设计带类型的判断，用 [wizard](#wizard) 编写配置向导。 |
@@ -315,6 +315,8 @@ $rd-writing 依据所附已核验的测试报告，为运维负责人写一页�
 
 逐项核对数字和适用范围。简报可以解释用例失败的影响，原因尚未查清时保留不确定性。若关键事实仍有争议，可用 [rd-research](#rd-research) 补证后再定稿。
 
+编写[研发文档](../skills/rd-writing/references/engineering-documentation.md)时，提供既有行为或决策的依据。例如，请它在 README 中说明请求超时后如何查询状态、何时停止。团队还需要制定重试契约时，使用 [rd-design](#rd-design)。
+
 <a id="rd-delivery"></a>
 #### [rd-delivery](../skills/rd-delivery/SKILL.md) · 协调多个阶段，明确进入下一阶段的条件 · [English](../../docs/user-skills-guide.md#rd-delivery)
 
@@ -366,12 +368,15 @@ $prototype 请比较按状态分组、行内标签、独立问题面板三种布
 如果要验证逻辑，可以指定生成一份独立 HTML，让每次正常、非法、临界操作后都显示当前状态。优先在内存中保存数据，保持生产模块不变。把试出来的行为交给 `rd-ui-ux` 或 `rd-design` 记录。[原型](https://github.com/mattpocock/skills/blob/main/docs/engineering/prototype.md)能演示一种做法，进入生产实现仍需相应授权和测试。
 
 <a id="humanizer-zh"></a>
-### humanizer-zh · 润色已核验的中文文章终稿 · [English](../../docs/user-skills-guide.md#humanizer-zh)
+<a id="chinese-editing"></a>
+### 润色已核验的中文文章 · [English](../../docs/user-skills-guide.md#chinese-editing)
 
-先用 `rd-writing` 确定事实、引用、论证和结论，再提供终稿与读者信息。这里采用的个人约定把[上游润色方法](https://github.com/op7418/Humanizer-zh/blob/f4518a8eab97b8bfebc66a89d34320a89bef6930/SKILL.md)限定在准备发表的中文文章上。
+起草或实质修订可用 `rd-writing`。核验事实、引用、论证和结论后，按读者需要做一次语言编辑。同一版稿件已润色时，直接复核改动是否等义，不再重复润色。
+
+原选集收录了 [humanizer-zh](https://github.com/op7418/Humanizer-zh/blob/f4518a8eab97b8bfebc66a89d34320a89bef6930/SKILL.md)。下面的请求也可直接使用。处理中文技术文章时，如果另行安装的 [techwrite-zh](https://github.com/alieismy/techwrite-zh) 版本支持终稿润色，可以选用它。政策、时政等非技术文章直接提出编辑要求即可。本仓库不依赖这两个外部 Skill。
 
 ```text
-$humanizer-zh 只润色所附中文终稿，面向工程师发表。删掉重复表达和空泛宣传，保留作者语气。
+只润色所附已核验的中文文章，面向指定读者。删掉重复表达和空泛宣传，保留作者语气。
 锁定数字、日期、版本、引用链接、动作主体、否定词、限定条件、因果强度和结论。
 不确定能否保持原意的句子保留原文，另作说明。返回完整中文正文，不写回文件。
 ```

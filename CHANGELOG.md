@@ -6,6 +6,9 @@ This project uses GitHub releases for versioning. Directory names should not con
 
 ## Unreleased
 
+- Strengthen [rd-writing](skills/rd-writing/SKILL.md) in English and Simplified Chinese. Explain competing technical interpretations, preserve the author's reasons for changing a judgment, and recheck claims after editing. Add writing and routing cases for both languages.
+- Add an [engineering documentation mode](skills/rd-writing/references/engineering-documentation.md) for existing behavior, decisions and procedures in both languages. Align project routing, solution and delivery handoffs, and prompt examples. Clarify the optional final edit in the [user guide](docs/user-skills-guide.md#chinese-editing). Exercise retry permissions, quoted standards, standalone captions and claims about AI tool results.
+
 ## 5.1.0 - 2026-12-14
 
 - Recommend `gpt-6.3-astra` for the main agent and `gpt-6.2-sol` for subagents in the [English](codex/examples/config.example.toml) and [Simplified Chinese](zh-CN/codex/examples/config.example.toml) Codex examples, following the current OpenAI model guidance; the optional memory-model recipe now uses `gpt-6.2-sol`. Remove `features.unified_exec`, which is stable and on by default, and explain when the `CLAUDE.md` fallback applies.

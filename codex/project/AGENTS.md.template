@@ -47,7 +47,7 @@ Select the narrowest owning workflow. Use research as an evidence supplier, not 
 | Select an architecture or technical approach | `rd-solution` | Recommended solution and decision rationale |
 | Specify implementation-ready behavior | `rd-design` | Interfaces, models, flows, controls, recovery |
 | Establish normative rules | `rd-specification` | Standards, specifications, guidelines, conformance criteria |
-| Produce sourced explanatory prose | `rd-writing` | Article, white paper, report, or brief |
+| Explain evidence, established behavior or decisions | `rd-writing` | Article, white paper, report, brief, or engineering documentation |
 | Independently assess a document, including one submitted as a PR | `rd-doc-review` | Findings and document verdict |
 | Design user interactions or visual structure | `rd-ui-ux` | Journey, screens, states, accessible behavior |
 | Implement a feature or fix | `rd-implement` | Code and developer verification |
