@@ -1,6 +1,6 @@
 #:schema https://developers.openai.com/codex/config-schema.json
 # Advanced high-permission profile.
-# Broader tested baseline: codex-cli 0.147.0. Schema and strict-load rechecked with 0.177.4 on 2026-12-14.
+# The broader test baseline remains codex-cli 0.147.0. Schema validation and strict loading passed with 0.179.0 on 2026-12-18.
 # Use only for trusted local workspaces after reviewing the risks.
 
 approval_policy = "on-request"

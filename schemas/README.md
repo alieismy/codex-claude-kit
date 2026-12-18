@@ -1,8 +1,8 @@
 # Vendored Schemas
 
 `codex-config.schema.json` is an offline snapshot of the OpenAI Codex
-configuration schema. It is pinned to Codex `0.177.4`; provenance, retrieval
-date, size, and digest are recorded in `codex-config.schema.meta.json`.
+configuration schema for Codex `0.179.0`. The metadata file
+`codex-config.schema.meta.json` records the source, retrieval date, size and digest.
 
 The ordinary repository validator uses this snapshot so configuration checks
 are deterministic and do not require network access. The release-only
