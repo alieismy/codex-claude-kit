@@ -66,7 +66,7 @@ Follow the links in the row that fits today's assignment. Each leads to an examp
 | Tech lead or software engineer | Understand or change an existing system | Trace impact with [rd-codebase](#rd-codebase), order tasks with [rd-dev-plan](#rd-dev-plan) or deliver a patch with [rd-implement](#rd-implement). |
 | Reviewer or test engineer | Decide whether a change meets the requirement | Assess a document with [rd-doc-review](#rd-doc-review), a patch with [rd-code-review](#rd-code-review) or software behavior with [rd-test](#rd-test). |
 | Reliability, performance or security engineer | Explain a failure, measure a change or assess an access rule | Investigate with [rd-diagnose](#rd-diagnose), compare measurements with [performance-optimization](#performance-optimization) or review controls with [security-and-hardening](#security-and-hardening). |
-| Researcher, standards author or technical writer | Establish evidence, set a rule or explain a decision | Check a claim with [rd-research](#rd-research), draft clauses with [rd-specification](#rd-specification), write a brief with [rd-writing](#rd-writing) or polish final Chinese prose with [humanizer-zh](#humanizer-zh). |
+| Researcher, standards author or technical writer | Establish evidence, set a rule or explain a decision | Check a claim with [rd-research](#rd-research), draft clauses with [rd-specification](#rd-specification), write a brief or guide with [rd-writing](#rd-writing) or [edit a verified Chinese article](#chinese-editing). |
 | Research analyst | Find public evidence or track updates | Look up a fact with [tavily-search](#tavily-search), compare sources with [tavily-research](#tavily-research) or track changes with [tavily-monitor](#tavily-monitor). |
 | Analyst working with tables | Complete an existing list or find new candidates | Fill supplied rows with [tavily-entity](#tavily-entity) or discover matches with [tavily-list](#tavily-list). |
 | Application or platform engineer | Integrate search, classify requests or guide a human through setup | Develop with [tavily-sdk](#tavily-sdk), design a typed decision with [typesafe-ai](#typesafe-ai) or draft a setup script with [wizard](#wizard). |
@@ -324,6 +324,8 @@ check and the decision still needed. Do not announce a launch. Return the draft 
 
 Check the numbers and their scope against the report. A decision brief can explain the effect of a failed case without asserting a cause. For a disputed factual premise, use [rd-research](#rd-research) before finalizing the argument.
 
+For [engineering documentation](../skills/rd-writing/references/engineering-documentation.md), supply the existing behavior or decision. For example, ask for a README entry that explains how to check a timed-out request and when to stop. If the team still needs to define the retry contract, use [rd-design](#rd-design). If you also use a Chinese technical editor, [choose by deliverable and action](#chinese-editing).
+
 <a id="rd-delivery"></a>
 #### [rd-delivery](../skills/rd-delivery/SKILL.md) · Coordinate stages with explicit gates · [中文](../zh-CN/docs/user-skills-guide.md#rd-delivery)
 
@@ -378,12 +380,27 @@ and in-memory data. Give one launch command, a comparison task and what you obse
 For a logic question, request a self-contained HTML page showing the current state after valid, invalid and boundary actions. Keep data in memory and production modules untouched. Feed the chosen behavior into `rd-ui-ux` or `rd-design`. A [prototype](https://github.com/mattpocock/skills/blob/main/docs/engineering/prototype.md) demonstrates a possibility. Production integration needs its own tests and authorization.
 
 <a id="humanizer-zh"></a>
-### humanizer-zh · Polish a verified Chinese article · [中文](../zh-CN/docs/user-skills-guide.md#humanizer-zh)
+<a id="chinese-editing"></a>
+### Choose a writing workflow and edit a verified Chinese article · [中文](../zh-CN/docs/user-skills-guide.md#chinese-editing)
 
-First settle claims, references and conclusions with `rd-writing`. Supply the verified draft and intended audience. This personal workflow narrows the [upstream editing method](https://github.com/op7418/Humanizer-zh/blob/f4518a8eab97b8bfebc66a89d34320a89bef6930/SKILL.md) to Chinese publication prose.
+The kit's [rd-writing](#rd-writing) can draft technical articles on its own. The separate [techwrite-zh](https://github.com/alieismy/techwrite-zh) can also write Chinese project documentation on its own. If you have both, name the intended Skill explicitly where they overlap. The following division of work is optional. Installing both does not establish a priority.
+
+| Deliverable and action | Suggested entry when both are available |
+|---|---|
+| Draft or substantially revise a README, API guide, runbook, release note, postmortem or explanation of an adopted architecture | `$rd-writing`, even for a public manual |
+| Write a research synthesis, evidence report, decision brief or English technical article | `$rd-writing` |
+| Write or adapt a Chinese technical article, tutorial, evaluation or technical white paper | `$techwrite-zh`, including AI and software development pieces for Zhihu, WeChat or X |
+| Check technical meaning or polish selected wording in an existing Chinese technical document | `$techwrite-zh`. Keep a review-only request read-only. Use [rd-doc-review](#rd-doc-review) for an independent verdict |
+| Draft or substantially revise a professional article on policy, current affairs or another nontechnical topic | `$rd-writing`. For wording alone or the final Chinese edit, ask directly |
+
+**Check the installed copy.** Kit `v5.1.0` predates the engineering documentation mode introduced in `4498ad8`. Look for `references/engineering-documentation.md` under `rd-writing`. TechWrite ZH `v0.1.0` excludes article finishing. Its platform and final editing modes first appear in `3143052`. Check for “受限终稿润色” in its `SKILL.md` and the corresponding `references/publication.md`. These are source revisions, not release guarantees. If a mode is missing, state that limitation and use a direct request within the available scope.
+
+**Choose one final edit per version.** For a mixed Chinese article, follow the reader's main question. An analysis of AI regulation is a policy article. A tutorial on implementing the same rule is technical. After verifying facts, citations, argument and conclusions, use `$techwrite-zh` for the technical article and a direct request for the policy piece. If already polished, check only the meaning. A platform change alone never calls for a second edit.
+
+The original selection included [humanizer-zh](https://github.com/op7418/Humanizer-zh/blob/f4518a8eab97b8bfebc66a89d34320a89bef6930/SKILL.md). Neither external Skill is required. Use the following request directly or with the selected editor.
 
 ```text
-$humanizer-zh Polish only the attached final Chinese article for an engineering audience.
+Polish only the attached, verified Chinese article for the specified audience.
 Keep the output in Chinese. Remove repetition and generic promotion. Preserve the author's voice,
 numbers, dates, versions, citations, actors, negations, qualifiers, causality and conclusions.
 Leave ambiguous sentences unchanged and explain them separately. Reply here without editing files.

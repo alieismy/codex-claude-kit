@@ -165,4 +165,4 @@ Pre-delivery checklist:
 - Do not fabricate benchmark data or performance figures
 - Do not present inferences as verified facts
 - Do not write code, tests, deployment runbooks, or execution procedures
-- Use `rd-writing` for technical articles, white papers, research reports, or decision briefs whose primary challenge is audience-ready narrative rather than architecture selection
+- Use `rd-writing` to explain an adopted architecture, document an existing procedure, or turn verified evidence into a technical article, white paper, research report or decision brief

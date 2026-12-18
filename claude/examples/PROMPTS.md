@@ -401,19 +401,19 @@ Use /rd-doc-review, Standards Review mode
 ## 12. Professional Technical Writing (`/rd-writing`)
 
 ```text
-Use /rd-writing, {Technical Article / Evidence Report / Decision Brief} mode
+/rd-writing {Technical Article / Evidence Report / Decision Brief / Engineering Documentation} mode
 
 ## Audience and Purpose
-{real readers, publication or decision purpose, expected depth and length}
+{readers, what they need to understand, decide or do, expected depth and length}
 
 ## Verified Inputs
-{source files, evidence package, approved claims, date/version boundary}
+{sources, evidence, existing decisions or procedures, date/version boundary, text to preserve verbatim}
 
-## Central Question or Candidate Conclusion
-{what the document must explain or help decide; treat a preferred conclusion as a proposition to test}
+## Reader Task or Central Question
+{what the reader needs to accomplish or answer. Test any preferred conclusion against the evidence}
 
 ## Required Output
-Produce audience-ready prose with traceable claims, the strongest material counterargument, explicit limitations, and a conclusion that stays within the evidence.
+Keep claims traceable and limitations explicit. For a judgment, address the strongest material objection and keep the conclusion within the evidence. For a procedure, state prerequisites, actions, observable results and when to stop.
 ```
 
 ---
@@ -646,7 +646,7 @@ Collect and validate external evidence when feasibility, solution, standards, de
 
 # Optional: Professional Writing
 Use /rd-writing
-Turn verified evidence into a technical article, evidence report, or decision brief when audience-ready narrative is the actual deliverable.
+Turn verified evidence into a technical article, evidence report, decision brief or engineering documentation of existing behavior or decisions.
 
 # Step 3: Feasibility Analysis
 Use /rd-feasibility
