@@ -67,7 +67,7 @@ Choose by what the reader needs to do. Read the relevant reference for each requ
 
 - Lead with the answer or decision relevance unless the genre requires another structure
 - Use the minimum sufficient structure. Define unfamiliar terms on first use and use the same term for the same concept. Name the actor and action when responsibility matters
-- Where a judgment is at stake, address the strongest material objection fairly. State what would change the judgment
+- Where a judgment is at stake, address the strongest material objection fairly and state what would change the judgment. When asked whether to act, give the recommendation and its basis separately from the current policy
 - Keep evidence close to the claim it supports. For each citation, identify the exact statement the source establishes. Separate observations, the author's analysis and editorial suggestions
 - Where readers could reasonably disagree, explain how the evidence supports the judgment and which assumptions it depends on
 - During structural revision, let each section answer a question raised by the preceding material. Move the decisive observation forward. If two observations lack a causal link, explain the gap. End when the reader has the answer or next action
@@ -78,9 +78,12 @@ Choose by what the reader needs to do. Read the relevant reference for each requ
 ### 5. Edit and Verify
 
 - Check factual accuracy, citation entailment, chronology, causal logic, internal consistency, terminology, and numerical units
-- Check stock phrases in context. Cut filler and unsupported praise. Before dropping a contrast, caveat or repetition, ask whether readers would infer a broader claim, miss a cost or act differently. Keep necessary limits next to the claim, including in excerpts that travel alone
-- Match the actor, action, object, environment and stage to the source. Do not infer relationships from names or transfer authorization between actions. Separate readiness, permission, approval, execution and verified results
-- Check baselines, units and denominators. Distinguish final values from changes and percentage points from relative percentages. A count alone cannot establish a rate
+- State supported findings plainly. Cut filler, unsupported praise, stacked hedges and disclaimers that answer no plausible objection. Test the deletion in context. Would it change the author's position, obscure uncertainty, costs or responsibility, broaden a claim or change what a reader does? If so, preserve that meaning
+- Keep each limit beside the claim or action it governs. Merge redundant reminders in continuous prose. Read each standalone excerpt, table row or troubleshooting entry without its shared heading or preamble. Retain the scope, version, source status and warnings needed to interpret or act on that fragment alone
+- Match the actor, action, object, environment and stage to the source. First-person analysis does not identify the operator. If the record omits the actor, describe what changed without adding “I” or “we” to the action. Do not infer relationships from names or transfer authorization between actions. Permission for one role does not establish exclusivity. Distinguish readiness, permission, approval, execution and verified results. A design goal alone cannot establish a verified outcome
+- Check baselines, units and denominators. Distinguish final values from changes and percentage points from relative percentages. A rate needs a matching denominator. Totals from different stages cannot establish which items correspond
+- For comparable positive values, the final multiple is `final / baseline`. Subtract one from that ratio and express the result as a percentage to report the relative change. Prefer endpoints or an explicit ratio. Check every number against this assignment's sources or recompute it from them. Never infer a missing baseline or calculate a multiple or relative change from zero
+- Flag ambiguous wording such as “times more” or “times less” separately from missing or incomparable data. Explain what the phrase leaves unclear about the final value or the change. Preserve quotations verbatim and give any requested assessment outside them. When limited to wording edits, flag doubts outside the draft without recalculating
 - For missing evidence, keep the source's wording about what is missing. A reading may have been taken without being recorded. “Never measured” and “measured zero” each require their own evidence. A missing record leaves the event open
 - Check the direction of each rule against its source. “Only if” states a prerequisite. Meeting it alone cannot establish permission. “If” can give a sufficient trigger without ruling out other triggers. Preserve what it triggers, including the difference between permission and obligation. Test exceptions and equality at the threshold
 - When rephrasing within a revision, answer the same reader question from both drafts. Preserve negation, scope, timing, certainty and causal strength. If the source leaves the answer open, the edit must too. Restore the original wording if you cannot confirm equivalence
@@ -97,7 +100,7 @@ Choose by what the reader needs to do. Read the relevant reference for each requ
 - Use local document and repository inspection before external retrieval
 - When the evidence check identifies a need to build or refresh the evidence package, use `rd-research`; keep routine supporting checks within drafting
 - Use document-format Skills for `.docx`, PDF, presentation, or spreadsheet artifacts after the content is stable
-- Use language-polish Skills only after factual and argumentative integrity is established
+- For a requested publication edit, verify facts, citations, argument and conclusions first. Use one editing workflow for that version. If already polished, check meaning without a second style pass
 
 ## Quality Gates
 
@@ -106,7 +109,7 @@ Choose by what the reader needs to do. Read the relevant reference for each requ
 - [ ] Facts, inferences, estimates, predictions, opinions, and examples are distinguishable
 - [ ] Material limits and relevant counterarguments are represented fairly. Readers can locate the answer or safe next step. Distinguish a desk check from a reader test or a verified run
 - [ ] Citations support the adjacent claims and volatile facts carry time/version context
-- [ ] Tone is professional and specific, without promotional or template filler
+- [ ] Findings are direct and specific. Removing filler has left the author's stance, evidence limits and point-of-use warnings intact
 - [ ] The final conclusion stays within the evidence. Read each headline, summary, and caption alone. Could all the records be true while a factual claim here is false? If so, narrow the claim. For example, an empty log supports “No outages logged.” An outage could still have occurred
 - [ ] Publication content contains no secrets or unnecessary sensitive identifiers
 

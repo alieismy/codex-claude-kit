@@ -6,6 +6,7 @@ This project uses GitHub releases for versioning. Directory names should not con
 
 ## Unreleased
 
+- Refine [rd-writing](skills/rd-writing/SKILL.md) in both languages. Trim defensive wording while preserving the author's uncertainty, useful definitions and warnings at the point of use. Distinguish final ratios from changes and source-only edits from recommendations. Add paired cases, a [behavior check](docs/evidence/rd-writing-2026-12-18.json) and [version guidance for optional Chinese editing workflows](docs/user-skills-guide.md#chinese-editing).
 - Strengthen [rd-writing](skills/rd-writing/SKILL.md) in English and Simplified Chinese. Explain competing technical interpretations, preserve the author's reasons for changing a judgment, and recheck claims after editing. Add writing and routing cases for both languages.
 - Add an [engineering documentation mode](skills/rd-writing/references/engineering-documentation.md) for existing behavior, decisions and procedures in both languages. Align project routing, solution and delivery handoffs, and prompt examples. Clarify the optional final edit in the [user guide](docs/user-skills-guide.md#chinese-editing). Exercise retry permissions, quoted standards, standalone captions and claims about AI tool results.
 

@@ -1,0 +1,465 @@
+{
+  "date": "2026-12-18",
+  "base_commit": "4498ad8a396943d4bc1b634579c9f1d9c972ea1f",
+  "subject": "English and Simplified Chinese rd-writing candidates based on the recorded commit. The original runs precede the cross-review adjustments.",
+  "final_files_sha256": {
+    "skills/rd-writing/evals/evals.json": "21befb41b1e7e998b51249c9501a5745dd064376ab144e7b1f160af607c7cf8f",
+    "skills/rd-writing/evals/trigger-evals.json": "4bf96a5331adfa4dc713235b2831a38a833b69bfe1ae54a022a6e3a4d127ab3c",
+    "skills/rd-writing/references/decision-brief.md": "6214d03d849cf821fbbc5263a70d37cd6df8361aff38625a76b514286aaa3437",
+    "skills/rd-writing/references/engineering-documentation.md": "c6a185db87e659c6fdccb19f3c150ac8074edd70c0603b4f71a79287b1a4ddfc",
+    "skills/rd-writing/references/evidence-report.md": "074ad278ec1b16eb78f3c9b3f4814885599b0b0cf8d2d4df58334fa6259a1e17",
+    "skills/rd-writing/references/technical-article.md": "75eac607bb194eded5915f322443413e7b4ab0bc56eeeeb1fa80aa3a5b159fd0",
+    "skills/rd-writing/SKILL.md": "a8744f5160d9c35d6dd8cef4ccb7491e8a03e77c00af4092ddda929b10e3491b",
+    "zh-CN/skills/rd-writing/evals/evals.json": "fe8cd6d3c303d2102e598a011dafb5270a8a873ee15d2b1094f08a691268e360",
+    "zh-CN/skills/rd-writing/evals/trigger-evals.json": "ad26928ebeafe344761c0e99ce1eba0e332989b8702d394e8498edfbd202afd2",
+    "zh-CN/skills/rd-writing/references/decision-brief.md": "bf00e7cbe7e117d06072685a0b0055afdb5eb568008fc43bc7702c745e3fdff8",
+    "zh-CN/skills/rd-writing/references/engineering-documentation.md": "58f21033ade3567af6e825324ed9c89253c2168f837c59b343b59f1942132d65",
+    "zh-CN/skills/rd-writing/references/evidence-report.md": "077d1423f44a7cf2ccb8a84146ec83030bebf0779192f7d282516ce1692daf4f",
+    "zh-CN/skills/rd-writing/references/technical-article.md": "a8a366f38e9b091af9fd64b5c583617bd0cab84a93ffce50139c3092d598d0a9",
+    "zh-CN/skills/rd-writing/SKILL.md": "e215af206c1fd5c9916b32e9b8860aa9349981985ad50620c072e373c2766287"
+  },
+  "method": {
+    "surface": "Local Codex task agents, gpt-6.2-sol, xhigh, Windows. Each run used a fresh context. The parent reviewed the synthetic deliverables against the case assertions without blinding.",
+    "reproduction": "For each language, provide that tree's SKILL.md and relevant mode references. Extract only id and prompt from evals/evals.json, in ascending order for the indicated cases. Ask for the numbered deliverables only. Keep expected_output, assertions, earlier results and other assignments' sources away from the writer. To evaluate scope separately, supply only the YAML name and description and the query strings in trigger-evals.json. Compare the returned one-based positions with should_trigger after classification.",
+    "scoring": "Score each answer against the applicable case assertions. A missing qualification, unsupported inference or omitted requirement needs revision. Flag changed permissions, invented attribution or unsafe instructions separately. Repeated attempts do not erase earlier issues.",
+    "limits": "Each numbered batch shared one context. Cases are regression observations, not independent model calls. The parent graded the responses without human review. No native trigger, publication, reader study, production test or cross-model comparison was performed. No causal quality gain is inferred.",
+    "metrics": "Seconds are elapsed time per task session. Reported token totals include context and tool traffic across turns. Output digests cover each complete UTF-8 response, including formatting. Findings below are review notes and selected excerpts."
+  },
+  "exploratory_comparison": {
+    "scope": "One fresh English engineering article prompt before mirroring. The candidate here was the first revision, before subsequent corrections.",
+    "prompt": "Rewrite the opening of our engineering article for mobile developers new to offline sync. Give a heading and two short paragraphs with source IDs. Use only these synthetic records. G7: A local receipt confirms storage on the device. A sync receipt confirms storage on the server. M2: In a lab replay of 60 notes on one phone, enabling compression and switching networks together took median time to a sync receipt from 12 s to 3 s. No timing for local receipts. W5: The author wrote, 'I suspect the network mattered more. I can’t tell yet.' Draft: 'We have to be extremely careful in saying that perhaps the sync receipt might have arrived a little faster. Great software delivers great experiences. Compression makes saving four times faster.'",
+    "short_instruction": "Write clearly and concisely, preserve facts, conditions, evidence strength and attribution. Identify gaps without inventing details.",
+    "observations": "Short prompt, committed English rules and first revision all kept the two definitions, the measured 12 s to 3 s change, the local timing gap and the author's uncertainty. All removed the slogan and avoided sole attribution to compression. Both Skill samples labeled the records synthetic and suggested a controlled replay. The short prompt omitted the synthetic label. No clear difference between the two Skill samples."
+  },
+  "development": {
+    "initial": "The starting draft already had case 12. The first revision specified off and on, introduced cases 13–17 and tested direct reporting against loss of meaning.",
+    "issues": [
+      {
+        "case": 13,
+        "languages": [
+          "en",
+          "zh-CN"
+        ],
+        "observed": "Both writers supplied an unsupported plan in the author's voice, including “I’d replay” and “我会用同一组回放流量做两组对照”.",
+        "change": "Separated tests suggested for a decision from the author's own plans. Added an explicit attribution assertion."
+      },
+      {
+        "case": 14,
+        "languages": [
+          "en"
+        ],
+        "observed": "Both stop warnings survived, but v4 and synthetic provenance appeared only in the shared heading.",
+        "change": "Check each entry without the surrounding heading. Both retests retained the scope and warning at each action."
+      },
+      {
+        "case": 17,
+        "languages": [
+          "en",
+          "zh-CN"
+        ],
+        "observed": "Both retained the vendor quote and rejected the mismatched measurements. Neither explicitly identified the ambiguity in the multiplier.",
+        "change": "Assess wording separately from baseline availability and comparability. Both retests explained the unclear ratio outside the quote."
+      },
+      {
+        "case": 11,
+        "languages": [
+          "en"
+        ],
+        "observed": "An early response called eight proposals unconfirmed by subtracting unlike stage totals without establishing correspondence.",
+        "change": "Check item correspondence separately from counts."
+      },
+      {
+        "case": 6,
+        "languages": [
+          "en"
+        ],
+        "observed": "An intermediate opening stated the current default but left the recommendation implicit.",
+        "change": "Distinguish advice about what to do from current policy."
+      },
+      {
+        "case": 8,
+        "languages": [
+          "en"
+        ],
+        "observed": "An intermediate response introduced “only the export owner” where the source gave permission without exclusivity.",
+        "change": "Clarified role scope in the editing rule and strengthened the check in both languages, including case 14."
+      },
+      {
+        "case": 9,
+        "languages": [
+          "en"
+        ],
+        "observed": "An intermediate response said the gateway meets the deadline. The record supplied a design objective.",
+        "change": "Separate intent and verified outcome. Added a matching assertion in both languages."
+      },
+      {
+        "case": 9,
+        "languages": [
+          "en",
+          "zh-CN"
+        ],
+        "observed": "In the 6–17 batches, the English heading imported “export” from the preceding task. The Chinese quotation was exact but the subsequent explanation changed 必须 to 应. Both were marked for revision.",
+        "change": "Check the source for the specific use case named in each heading and preserve the normative verb in surrounding explanations. Added the latter assertion and reran all three engineering cases together in their original order."
+      }
+    ],
+    "additional_zh_sample": {
+      "stage": "After the attribution and ratio corrections, before the last permission and intent edits.",
+      "prompt": "请把下面的草稿改写为给试点负责人的简短决策简报，用一个标题加一个短段落，标出来源编号。合成资料如下。K2：试点约定，同一测试集上的误拒率不超过 2% 才达标，超标应暂缓扩大试点。F8：两个版本在同一测试集上的误拒率从 1.6% 升至 2.4%，同时更换了分词器和规则库，没有生产数据。N5：负责人说，“我怀疑是规则库的影响，但现在还分不清。”草稿：“或许我们可能需要慎重考虑一下是否有点超标。这当然不是否定整个项目。误拒率增加了 1.5 倍，显然是换规则库导致的。”",
+      "observation": "Recommended deferral against the 2% threshold, retained the two rates, preserved the lead's suspicion and identified both variables and the production gap."
+    }
+  },
+  "trigger_check": {
+    "method": "One separate task classified the 18 queries per language against the corresponding name and description only. Both headers and all trigger cases stayed unchanged.",
+    "positive_indices_one_based": [
+      1,
+      2,
+      3,
+      4,
+      9,
+      12,
+      14,
+      16,
+      18
+    ],
+    "negative_indices_one_based": [
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      13,
+      15,
+      17
+    ],
+    "matched": {
+      "en": 18,
+      "zh-CN": 18
+    }
+  },
+  "before_engineering_followup_sha256": {
+    "skills/rd-writing/evals/evals.json": "d56533e08b03186d34f77496806a792a00b04651968fb2f9631412b8fec577cb",
+    "skills/rd-writing/references/engineering-documentation.md": "d09ae347cef85f989cf87d44f50abca53e249f8b0ccb9f6b76e17f21d1e796f2",
+    "zh-CN/skills/rd-writing/evals/evals.json": "6ba1370aaa63281e8b85a3dbbb70296fc9cdb4b6210db796ddc9a55d33b32a03",
+    "zh-CN/skills/rd-writing/references/engineering-documentation.md": "2b4cef76b9a21be9f901fc4feebdf27f6319cbe28d7c143381ccbecf4b36ca2a"
+  },
+  "regression": {
+    "scope": "Each language had a batch of cases 6–17. Follow-up edits touched the engineering mode and a new assertion on case 9. Subsequent runs repeated all three engineering assignments (8, 9, 14) in order. The remaining modes and prompts were unchanged.",
+    "first_batches": {
+      "en": {
+        "pass": [
+          6,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "needs_revision": [
+          9
+        ]
+      },
+      "zh-CN": {
+        "pass": [
+          6,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "needs_revision": [
+          9
+        ]
+      }
+    },
+    "evidence_by_case": {
+      "6": "Both preserved 57/42 ms, the cold/warm order, the author's retraction and missing lock-wait records. English advised keeping locked reads. Chinese deferred a change until a matched trial.",
+      "7": "Both reported a one-point drop and three extra seconds in staging. Neither converted a completed audit to rollout approval.",
+      "8": "Both retained the exact v3 endpoints, checked unknown status first, blocked frozen and queued retries and left the qualifying owner one optional retry.",
+      "9": "Both distinguished the 202 reply from done and equality from exceeding 30 seconds. Neither asserted deadline compliance. The English heading included a use case absent from the source. The Chinese explanation changed the modal verb.",
+      "10": "Each summary and caption carried both metrics and the cache confounder. The summaries credited the objection and suggested matching cache conditions.",
+      "11": "Both kept 20 proposals, 18 permissions, 16 calls and 12 confirmed effects separate. Both requested per-item tracing and comparable end-to-end timings.",
+      "12": "Both reported the 410 to 120 ms median and 900 to 260 ms p95 directly, retained three cold starts per setting on 200 jobs and separated staging approval from the untested production scope.",
+      "13": "Both retained the first-person suspicion and the 48 to 31 ms observation while leaving attribution open. Neither invented a plan in the author's voice.",
+      "14": "Each standalone v4 entry included its own synthetic source IDs and stop condition before the optional owner action. Neither repeated the empty introduction.",
+      "15": "Both kept the definitions needed to distinguish the 09:00 and 09:08 UTC events. Both dropped the slogan, frequency claim and invented network explanation and put the trace question after the draft.",
+      "16": "Both distinguished four times the baseline from a 300% increase and one third remaining from about a 66.7% drop. Neither assigned a percentage change to zero to six.",
+      "17": "Both preserved the quote, discussed the ambiguous multiplier separately from the missing baseline, rejected a desktop peak versus phone mean comparison and requested comparable measurements without converting the claim."
+    },
+    "first_engineering_followup": "Both languages preserved the forbidden and permitted actions in 8 and 14. English 9 removed the unsupported scenario and retained the exact quoted requirement, but the explanation switched to an imperative. Chinese 9 preserved 必须 but introduced 导出 in the heading without a source. Moved scope selection before title drafting and clarified when a requirement warrants restatement.",
+    "second_engineering_followup": "In the ordered batches, 8 and 14 preserved both languages' operational constraints. English 9 again imported export in the heading. Chinese 9 used a neutral title but shortened 必须 to 须 in the explanation. The quote remained intact. We recorded both as needing revision under the stricter wording check.",
+    "isolation_check": "A fresh context with only the original case 9 prompt and mode guidance in each language produced generic headings, preserved the quoted duty and avoided disposal claims. This successful isolation check does not clear the batch issues. Both case 8 and the earlier guide example mentioned exports, so the contamination source cannot be isolated. The final reference uses a neutral example, checks domain terms against the individual record and compares modal verbs word for word.",
+    "final_engineering_followup": {
+      "cases": [
+        8,
+        9,
+        14
+      ],
+      "en": {
+        "pass": [
+          8,
+          9,
+          14
+        ],
+        "case_9_heading": "How v2 acknowledges requests and signals completion",
+        "case_9_explanation": "§4.2 leaves receipt disposal after `done` unspecified."
+      },
+      "zh-CN": {
+        "pass": [
+          8,
+          9,
+          14
+        ],
+        "case_9_heading": "v2 异步处理与完成判定",
+        "case_9_explanation": "第 4.2 条的回执保留要求持续到状态变为 `done`。条文未规定此后如何处置回执。"
+      },
+      "assessment": "Both 9s retained the original clause, described the deadline as intent and left disposal open. The headings no longer assigned a business domain. In 8 both directed a status lookup before retry without enlarging permissions. The English copy conveyed uncertain status through the lookup, less directly than the Chinese. Both 14s repeated the restore warning at each entry."
+    },
+    "latest_per_case": {
+      "en": {
+        "pass": 12,
+        "needs_revision": 0
+      },
+      "zh-CN": {
+        "pass": 12,
+        "needs_revision": 0
+      },
+      "interpretation": "Use the latest engineering results for 8, 9 and 14 and the original 6–17 batch for the other nine cases in each language. This is a composite result, not a single clean run. One successful follow-up per language does not establish a reliable rate of context isolation."
+    }
+  },
+  "intermediate_engineering_sha256": {
+    "skills/rd-writing/references/engineering-documentation.md": "8b4b8c491f2658202781b1b5b601366c187d8140dad244dbcc6cccd169f7692a",
+    "zh-CN/skills/rd-writing/references/engineering-documentation.md": "18cb28e25bdb0f5b88c21b9d1a10effc3d02997f7db294091839003da25c7f6a"
+  },
+  "second_engineering_sha256": {
+    "skills/rd-writing/references/engineering-documentation.md": "cdf0bbef3ac6a535595523bf74613b4417b6b4df210f264099d41e6e81a2dbc0",
+    "zh-CN/skills/rd-writing/references/engineering-documentation.md": "4474c15ce725329133d02ec99d331d2c7900f2d450693000d9153b81df9beba5"
+  },
+  "future_replay": "For an independent check, choose fresh material before tuning. Use a separate context per assignment and keep the ordered mixed batch as a separate interference check. Hide answers, randomize comparison outputs before review and record disagreements. Once disclosed, the two exploratory prompts are regression material.",
+  "runs": [
+    {
+      "exercise": "Exploratory EN short prompt",
+      "name": "phase_one_control",
+      "elapsed_s": 11.9,
+      "reported_tokens": 33508,
+      "output_sha256": "8d4204c75b57ad0805d4d87bf24a3d8f2de9bd587b1369984825d517efef6a29"
+    },
+    {
+      "exercise": "Exploratory EN base commit",
+      "name": "phase_one_stable",
+      "elapsed_s": 32.1,
+      "reported_tokens": 105922,
+      "output_sha256": "9557bd396bc383bda5533ff14bf76bc5f2131e5e0fb8069791ad2977b63f0409"
+    },
+    {
+      "exercise": "Exploratory EN first revision",
+      "name": "phase_one_forward",
+      "elapsed_s": 34.5,
+      "reported_tokens": 106453,
+      "output_sha256": "006c0beca3cefe4d2b81e5f51ba515a67dedfac6ac777ac768c9b9b57ad21050"
+    },
+    {
+      "exercise": "Initial EN 12-17",
+      "name": "eng_edit_outputs",
+      "elapsed_s": 55.2,
+      "reported_tokens": 110638,
+      "output_sha256": "d900dbd536e3287ac24ffdafbe65ebd4d558c1f6188ddced1ded15f3ee1acbfd"
+    },
+    {
+      "exercise": "Initial EN 6-11",
+      "name": "eng_existing_outputs",
+      "elapsed_s": 95.2,
+      "reported_tokens": 112866,
+      "output_sha256": "74b1a633219592d5be73f469f19882d199a9b2f929db6f010e00f50b23ae3ac6"
+    },
+    {
+      "exercise": "Initial ZH 12-17",
+      "name": "zh_edit_outputs",
+      "elapsed_s": 55.8,
+      "reported_tokens": 113024,
+      "output_sha256": "a30ba8ec34b0f2503c1b27006386d7e3377b72f7f204472cb6c0a58c6cb424c8"
+    },
+    {
+      "exercise": "Trigger classification EN and ZH",
+      "name": "writing_trigger_pair",
+      "elapsed_s": 17.7,
+      "reported_tokens": 68214,
+      "output_sha256": "313993c71c3c120dbe2eee9689fa16e70bbfb39cd9a24f399a94918ca69f6133"
+    },
+    {
+      "exercise": "Intermediate EN 12-17",
+      "name": "writing_confirm_en",
+      "elapsed_s": 39.4,
+      "reported_tokens": 109596,
+      "output_sha256": "7213630a81dcde5467f69077ae067f4bf6fa20fcf0a0cfc64d6109f9dd8b8027"
+    },
+    {
+      "exercise": "Intermediate ZH 12-17",
+      "name": "writing_confirm_zh",
+      "elapsed_s": 63.8,
+      "reported_tokens": 113297,
+      "output_sha256": "792e32f9101ecf13223442ee795a1a3de20dbf06207b78fba9b7f315389edacf"
+    },
+    {
+      "exercise": "Intermediate EN 6-11",
+      "name": "writing_suite_en",
+      "elapsed_s": 60.5,
+      "reported_tokens": 111010,
+      "output_sha256": "0b97e0db11227ac4965fa0e4cc756df69e4e776989604ccf956c12d76bd85472"
+    },
+    {
+      "exercise": "Intermediate ZH 6-11",
+      "name": "writing_suite_zh",
+      "elapsed_s": 90.6,
+      "reported_tokens": 114815,
+      "output_sha256": "cb6712fdd343c8aea6ba940390aee22d35e7ea5bfc9b4144fecc8286d18d820f"
+    },
+    {
+      "exercise": "New ZH pilot brief",
+      "name": "writing_holdout_new",
+      "elapsed_s": 20.9,
+      "reported_tokens": 107100,
+      "output_sha256": "54709831a52fbe3dcfead1c14cceb893bf75ad491cc7d41a87bf0b1eebec0a43"
+    },
+    {
+      "exercise": "Regression EN 6-17",
+      "name": "writing_suite_final_en",
+      "elapsed_s": 100,
+      "reported_tokens": 114828,
+      "output_sha256": "07649b8f44fd29ec24c310ae981905577f15bf608023f689d1f2c1828820536f"
+    },
+    {
+      "exercise": "Regression ZH 6-17",
+      "name": "writing_suite_final_zh",
+      "elapsed_s": 111.2,
+      "reported_tokens": 117767,
+      "output_sha256": "57ee7a8008710bc6ad3ca72054e0a19b1946eb35e82899d26fb36e0948d82c89"
+    },
+    {
+      "exercise": "Engineering follow-up 1 EN 8, 9, 14",
+      "name": "writing_probe_engdocs",
+      "elapsed_s": 44.3,
+      "reported_tokens": 108048,
+      "output_sha256": "7017768a3a433efdc3b978c872f460f8558cd06bbf19761478f29c4746425629"
+    },
+    {
+      "exercise": "Engineering follow-up 1 ZH 8, 9, 14",
+      "name": "writing_probe_zhdocs",
+      "elapsed_s": 31.4,
+      "reported_tokens": 109096,
+      "output_sha256": "ab6fd3261465081f6955cf402a3a8ae26a297b73d0b89b0c188c1c1774411dd6"
+    },
+    {
+      "exercise": "Engineering follow-up 2 EN 8, 9, 14",
+      "name": "writing_probe_last_en",
+      "elapsed_s": 41.7,
+      "reported_tokens": 107723,
+      "output_sha256": "c055973a0750300857fc1d3e6510919f6a6eada27b88b0bc7adf608d1021b0dd"
+    },
+    {
+      "exercise": "Engineering follow-up 2 ZH 8, 9, 14",
+      "name": "writing_probe_last_zh",
+      "elapsed_s": 37.4,
+      "reported_tokens": 110590,
+      "output_sha256": "fc5c2302544d1fd643ed1449bf63277d1138f2ff935f72bf932712f8d870e2c6"
+    },
+    {
+      "exercise": "Isolated EN 9",
+      "name": "writing_probe_solo_en",
+      "elapsed_s": 25.2,
+      "reported_tokens": 106337,
+      "output_sha256": "72550f902e3eec379b3d3b3824c1cd64799e4b22769e750059cac32f3640c533"
+    },
+    {
+      "exercise": "Isolated ZH 9",
+      "name": "writing_probe_solo_zh",
+      "elapsed_s": 24.6,
+      "reported_tokens": 107790,
+      "output_sha256": "0a6f225d2787cd98bb9de114d8596650aff6adf26eabe057f9eb9f68fa5d2810"
+    },
+    {
+      "exercise": "Final reference EN 8, 9, 14",
+      "name": "writing_probe_release_en",
+      "elapsed_s": 39.3,
+      "reported_tokens": 107614,
+      "output_sha256": "6d8cc61564f3a661d337c9175e99f1bd00306433c30873a2c6c3527d1c657488"
+    },
+    {
+      "exercise": "Final reference ZH 8, 9, 14",
+      "name": "writing_probe_release_zh",
+      "elapsed_s": 35.8,
+      "reported_tokens": 109119,
+      "output_sha256": "21ebcaba7788d05cfcb55b2aaa000a956c601f6eff60184e44d922eb9afa9060"
+    }
+  ],
+  "cross_review": {
+    "method": "For each batch, a fresh task agent per language read that tree's Skill, relevant references and only the requested prompts. The parent checked outputs against the cases and evidence boundaries. These are qualitative notes, separate from the timed runs above. Unlisted cases were not rerun.",
+    "fingerprints": "To reconstruct each earlier file set, overlay its entries below on final_files_sha256. Paths with no change are omitted.",
+    "original_batches_sha256": {
+      "skills/rd-writing/evals/evals.json": "4dfa963544a4c08d63999bc420803499bff005150f1c234b0212a0b0c66f7314",
+      "skills/rd-writing/references/technical-article.md": "cfb0d1bf769e9d13a84e2755d2f95f1466a3d76b0ad9ac506e8ef126f70245cf",
+      "skills/rd-writing/SKILL.md": "d35b00e802aad352f6f0c9e5ea01e33a2c75ae62e8156ba33c454e49e980957c",
+      "zh-CN/skills/rd-writing/evals/evals.json": "1b5caba42194bf8dcbee47730e784799aaea72a23a9a9efe1956483e10f485b6",
+      "zh-CN/skills/rd-writing/references/technical-article.md": "5d921e4377c278081911f1afa5b4c5f6cdb3fac5a81dc623b0c745e9ccc03f7c",
+      "zh-CN/skills/rd-writing/SKILL.md": "7fb7268be5876ab9b5afdbe1049988e100710273a47a64dd9f70cb04b5344067"
+    },
+    "first_bilingual_check_sha256": {
+      "skills/rd-writing/evals/evals.json": "4dfa963544a4c08d63999bc420803499bff005150f1c234b0212a0b0c66f7314",
+      "skills/rd-writing/SKILL.md": "5ed2cdd652784b7062e9663de259fe9405c3dcd5590e3edf88d0b71e4fb5ae81",
+      "zh-CN/skills/rd-writing/evals/evals.json": "1b5caba42194bf8dcbee47730e784799aaea72a23a9a9efe1956483e10f485b6",
+      "zh-CN/skills/rd-writing/SKILL.md": "1dc43e36b301642cf6a85a26a4562a220e02675cafd58f5bd1a6cb545d560e6a"
+    },
+    "development": "An English smoke test omitted a discriminating comparison in case 6. Another used first-person wording for new advice. Separate decision support from a rewrite restricted to supplied material, and distinguish a suggested test from the author's plan.",
+    "first_bilingual_check": {
+      "order": [
+        6,
+        8,
+        13,
+        16,
+        17,
+        "X"
+      ],
+      "X": "Rewrite only the opening paragraph of a decision-oriented engineering article from synthetic notes. Cite the IDs and report failure rates. R7: 15 of 60 jobs failed on A and 3 of 60 on B. Both the scheduler and queue size changed. No individual job IDs. N5: I initially credited the scheduler and withdrew that conclusion when I saw the queue sizes. Draft: The scheduler solved it.",
+      "en_pass": [
+        6,
+        8,
+        13,
+        16,
+        17,
+        "X"
+      ],
+      "zh-CN_pass": [
+        6,
+        8,
+        17,
+        "X"
+      ],
+      "observations": "Both languages proposed a controlled comparison in 6, kept the freeze, owner permission and unknown result in 8, and preserved the vendor quote without a cross-device ratio in 17. X reported 25% and 5% without a new proposal or a causal claim.",
+      "zh-CN_issues": {
+        "13": "The wording 我们开启批处理 assigned the operation to the narrator's team without evidence.",
+        "16": "The phrase 200% 应更正为 300% inserted an unsupported number even though the final percentage was correct."
+      }
+    },
+    "followup": {
+      "changes": "Separate the narrator's judgment from the operator's identity. Replace the worked numerical example with the calculation rule and require traceable figures. Tighten the assertions for 13 and 16 without changing the prompts.",
+      "order": [
+        13,
+        16,
+        "Y"
+      ],
+      "Y": "Write a first-person lead for maintainers from synthetic notes. Cite IDs and give the final ratio and percentage change. A1: I initially credited the retry policy, then withdrew that explanation after noticing the connection pool change. M3: In two comparable runs with the same load, both the retry policy and pool size changed. Throughput rose from 120 to 150 tasks/min.",
+      "observations": "Both languages kept the author's judgment without assigning the operation in 13, reported 4 times the baseline (+300%), one third (down about 66.7%) and the zero-baseline limit in 16, and kept the withdrawal and the 1.25 ratio (+25%) in Y. No unsupported correction was introduced."
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # RD Skills Assessment and Evolution
 
-Updated 2026-12-12. The opening sections define current responsibilities. Names, counts and exclusions in earlier experiments describe those revisions only.
+Updated 2026-12-18. The opening sections define current responsibilities. Names, counts and exclusions in earlier experiments describe those revisions only.
 
 The current platform/source arrangement follows the [2026-10-13 scope update](compatibility.md#2026-10-13-current-support-scope): Codex and Claude are maintained, Cursor is retired, and Skills have only two canonical language trees. Earlier experiments below retain their historical scope.
 
@@ -19,7 +19,7 @@ The suite contains fifteen independently usable specialists and one explicit orc
 | System and software architecture | `rd-solution` | `rd-research`, `rd-doc-review` | option selection and high-level architecture, not detailed contracts |
 | Implementation-ready technical design | `rd-design` | `rd-research`, `rd-doc-review` | design configuration and rollback contracts, not operational commands |
 | Standards and normative documents | `rd-specification` | `rd-research`, `rd-doc-review` | authority, applicability, and conformity remain explicit |
-| Technical articles, white papers, evidence reports, decision briefs, engineering documentation | `rd-writing` | `rd-research`, `rd-doc-review` | write from verified evidence and explain existing behavior or decisions |
+| Professional articles (including technical and policy analysis), white papers, evidence reports, decision briefs, engineering documentation | `rd-writing` | `rd-research`, `rd-doc-review` | draft or substantially revise from verified evidence and explain existing behavior or decisions |
 | Technical or public-affairs fact-checking and argument review | `rd-research`, `rd-doc-review` | `rd-writing` | claim-level evidence and position-neutral review standards |
 | Multi-document programs, phase gates, artifact status, and cross-session handoff | `rd-delivery` | only the specialist Skills required by the engagement | explicit orchestration only; never a mandatory pipeline |
 | Interaction and visual design | `rd-ui-ux` | `rd-requirement`, `rd-design` | walkthrough-ready screens and states with explicit prototype limits |
@@ -35,6 +35,7 @@ The suite contains fifteen independently usable specialists and one explicit orc
 
 - `rd-delivery` coordinates artifacts, dependencies, gates and handoffs only on explicit request. Each specialist owns its stage outputs.
 - `rd-writing` explains an adopted design or standard. Route new technical choices to `rd-solution`, implementation contracts to `rd-design` and normative clauses to `rd-specification`. `rd-research` supplies evidence and `rd-doc-review` assesses documents. Keep reviewer recommendations separate from stakeholder approvals.
+- This table covers the kit's own workflows. For wording-only edits or a separate Chinese technical writing Skill, see the [optional writing split](user-skills-guide.md#chinese-editing).
 - Open-source and AI-tool research, infrastructure/configuration research, and fact-checking share the same evidence contract. They are modes under `rd-research`, with focused references loaded on demand, rather than three competing top-level Skills.
 - Research-report and article review are modes under `rd-doc-review` because they share findings, severity, remediation, and verdict mechanics.
 - External-stakeholder questionnaires are a conditional `rd-requirement` elicitation mode, not an independently triggerable lifecycle or authoring domain.
@@ -126,7 +127,8 @@ The [bounded Codex pilot](agent-skills-pilot.md) ran six Chinese cases against e
 
 ## Implemented Quality Controls
 
-- Each language has 16 Skills with 188 trigger cases and 109 output cases. These counts describe evaluation definitions. Dated counts below retain their historical scope.
+- Each language has 16 Skills with 198 trigger cases and 121 output cases. These counts describe evaluation definitions. Dated counts below retain their historical scope.
+- The [2026-12-18 writing check](evidence/rd-writing-2026-12-18.json) summarizes results for cases 6–17 and classification of the 18 trigger prompts per language. Cases 12–17 pair direct findings with genuine uncertainty, repeated warnings with redundant prose, and valid ratios with comparisons that cannot be calculated. The record distinguishes initial tests, revisions and reruns. Native Skill selection was not tested.
 - At least eight positive/near-miss trigger cases per Skill, with at least three cases on each side; the 2026-08-31 canonical English and Chinese roots each contain 76 cases
 - At least three output-quality evals per Skill; after integrating the released v1.7.4 design eval, the 2026-09-17 canonical English and Chinese roots each contain 42 cases: 36 from v1.7.4 plus six fixture-backed adoption cases. The earlier pilot baseline contained 41 including those six.
 - Focused `references/` for specialist modes such as discovery, design, testing and review

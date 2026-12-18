@@ -315,7 +315,7 @@ $rd-writing 依据所附已核验的测试报告，为运维负责人写一页�
 
 逐项核对数字和适用范围。简报可以解释用例失败的影响，原因尚未查清时保留不确定性。若关键事实仍有争议，可用 [rd-research](#rd-research) 补证后再定稿。
 
-编写[研发文档](../skills/rd-writing/references/engineering-documentation.md)时，提供既有行为或决策的依据。例如，请它在 README 中说明请求超时后如何查询状态、何时停止。团队还需要制定重试契约时，使用 [rd-design](#rd-design)。
+编写[研发文档](../skills/rd-writing/references/engineering-documentation.md)时，提供既有行为或决策的依据。例如，请它在 README 中说明请求超时后如何查询状态、何时停止。团队还需要制定重试契约时，使用 [rd-design](#rd-design)。另装了中文技术写作工具时，[按交付物和动作选择入口](#chinese-editing)。
 
 <a id="rd-delivery"></a>
 #### [rd-delivery](../skills/rd-delivery/SKILL.md) · 协调多个阶段，明确进入下一阶段的条件 · [English](../../docs/user-skills-guide.md#rd-delivery)
@@ -369,11 +369,23 @@ $prototype 请比较按状态分组、行内标签、独立问题面板三种布
 
 <a id="humanizer-zh"></a>
 <a id="chinese-editing"></a>
-### 润色已核验的中文文章 · [English](../../docs/user-skills-guide.md#chinese-editing)
+### 选择写作入口与润色已核验的中文文章 · [English](../../docs/user-skills-guide.md#chinese-editing)
 
-起草或实质修订可用 `rd-writing`。核验事实、引用、论证和结论后，按读者需要做一次语言编辑。同一版稿件已润色时，直接复核改动是否等义，不再重复润色。
+本仓库的 [rd-writing](#rd-writing) 可以独立编写技术文章。另行维护的 [techwrite-zh](https://github.com/alieismy/techwrite-zh) 也可以独立编写中文项目文档。两者同时安装时，建议在职责重叠处显式指定入口。下表提供一种可选分工，同时安装本身不决定优先级。
 
-原选集收录了 [humanizer-zh](https://github.com/op7418/Humanizer-zh/blob/f4518a8eab97b8bfebc66a89d34320a89bef6930/SKILL.md)。下面的请求也可直接使用。处理中文技术文章时，如果另行安装的 [techwrite-zh](https://github.com/alieismy/techwrite-zh) 版本支持终稿润色，可以选用它。政策、时政等非技术文章直接提出编辑要求即可。本仓库不依赖这两个外部 Skill。
+| 交付物和动作 | 两者均可用时的建议入口 |
+|---|---|
+| 起草或实质修订 README、API 指南、操作手册、版本说明、复盘或已决架构说明 | `$rd-writing`，公开发布的手册仍按手册处理 |
+| 写研究综述、证据报告、决策简报或英文技术文章 | `$rd-writing` |
+| 编写或改编中文技术文章、教程、评测或技术白皮书 | `$techwrite-zh`，包括面向知乎、微信公众号或 X 的 AI 与软件开发稿件 |
+| 审校现有中文技术文档的技术含义或受控润色指定文字 | `$techwrite-zh`。只要求审校时不改稿。需要独立评审结论时用 [rd-doc-review](#rd-doc-review) |
+| 起草或实质修订政策、时政等非技术专业文章 | `$rd-writing`。仅改措辞或润色中文终稿时直接提出要求 |
+
+**先核对已安装的版本。** 套件 `v5.1.0` 尚无 `4498ad8` 引入的研发文档模式，检查 `rd-writing` 下是否有 `references/engineering-documentation.md`。TechWrite ZH `v0.1.0` 排除了文章终稿润色。平台改编和终稿模式始于 `3143052`，检查其 `SKILL.md` 是否写明“受限终稿润色”，并确认有对应的 `references/publication.md`。这些提交用于定位源码，不能据此认定已有发布版。缺少相应模式时，说明限制，在可用范围内直接提出要求。
+
+**同一版稿件只做一次终稿润色。** 混合稿按读者的主要问题选择。例如，分析 AI 监管政策影响属于政策稿，教开发者实现同一项要求属于技术稿。核验事实、引用、论证和结论后，技术稿用 `$techwrite-zh`，政策稿直接提出编辑要求。已润色的同版稿件只复核等义性。换平台本身不触发第二遍润色。
+
+原选集收录了 [humanizer-zh](https://github.com/op7418/Humanizer-zh/blob/f4518a8eab97b8bfebc66a89d34320a89bef6930/SKILL.md)。本仓库不依赖这两个外部 Skill。下面的请求可直接提出，也可交给选定的编辑工具。
 
 ```text
 只润色所附已核验的中文文章，面向指定读者。删掉重复表达和空泛宣传，保留作者语气。
