@@ -6,6 +6,8 @@ This project uses GitHub releases for versioning. Directory names should not con
 
 ## Unreleased
 
+## 5.2.1 - 2026-12-19
+
 - Clarify subagent inheritance, V2 switches, shell filtering and DeepWiki tool discovery in the English and Simplified Chinese [Codex examples](codex/examples/README.md) and [configuration guide](docs/codex-configuration-guidance.md). All configuration values are unchanged. See the [compatibility checks](docs/compatibility.md#codex-config-2026-12-19).
 
 ## 5.2.0 - 2026-12-18
