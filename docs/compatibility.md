@@ -1,5 +1,14 @@
 # Compatibility
 
+<a id="codex-config-2026-12-19"></a>
+## 2026-12-19 Codex configuration checks
+
+On Windows x64, the standalone CLI reported `0.179.0` and ChatGPT Desktop `26.1215.40051` bundled `0.179.0-alpha.5.1`. Their tagged schemas matched the [repository snapshot](../schemas/codex-config.schema.meta.json). The following checks used separate test settings where indicated.
+
+- **Subagents.** In one Desktop session with distinct parent and child defaults, two default-role children with full history kept the parent's model and effort. A fresh default-role child and a fresh explorer used the child defaults. A fresh reviewer used the child model and its role's effort. All five inherited the parent sandbox and approval settings, including the two roles with read-only sandbox entries. These observations cover thread settings on this host. They do not measure quality or test filesystem enforcement. See [role overrides](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/agent/role.rs#L33-L104).
+- **Delegation switches.** With `agents.enabled` false and `features.multi_agent_v2.enabled` true in an isolated configuration, the standalone CLI's `codex features list` still reported V2 enabled. No child was spawned in that check. The [feature registry](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/features/src/lib.rs#L1875-L1885) marks the older `features.multi_agent` deprecated and V2 stable.
+- **DeepWiki.** With only DeepWiki enabled in an isolated test, each binary's `mcpServerStatus/list` returned two read tools with the old `ask_question` allowlist entry and all three tools after replacing it with `ask_wiki_question`. The [service documentation](https://docs.devin.ai/work-with-devin/deepwiki-mcp) now describes the rename. This checked discovery only. The public example keeps the server disabled.
+
 ## 2026-12-18 release preflight
 
 On Windows 11 x64, the installed Codex CLI and the npm registry both reported `0.179.0`. The [tagged schema](https://raw.githubusercontent.com/openai/codex/rust-v0.179.0/codex-rs/core/config.schema.json) and the [live schema](https://developers.openai.com/codex/config-schema.json) matched byte for byte (300,279 bytes). The snapshot replaces `0.177.4`. The tag's Apache-2.0 license matched the copy in the repository. See the [snapshot metadata](../schemas/codex-config.schema.meta.json) for provenance and SHA-256.

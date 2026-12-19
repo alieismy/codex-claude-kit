@@ -13,7 +13,7 @@ Back up and merge existing destinations; copying an example must not replace a w
 
 ## Models and permissions
 
-The user example selects `gpt-6.3-astra` with `xhigh` reasoning for the main agent, `high` in Plan mode, and `gpt-6.2-sol` with `high` reasoning for subagents. Two subagents may run concurrently, excluding the primary agent. This is a reviewed research/design starting point, not a measured optimum; confirm both models are available to the account and client. An explicit spawn model can override the subagent default. See [models](https://learn.chatgpt.com/docs/models) and [subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents).
+For research and design, the example starts with `gpt-6.3-astra` at `xhigh` and uses `high` in Plan mode. It sets `gpt-6.2-sol` at `high` as the subagent default and allows two open child threads in addition to the parent. Check [model access](https://learn.chatgpt.com/docs/models) before use. A child that inherits the full conversation may keep the parent's model and effort. See [how to check subagent settings](../../docs/codex-configuration-guidance.md#check-what-a-subagent-inherits).
 
 The standard configuration retains `on-request`, `workspace-write`, and disabled sandbox shell networking. Built-in live web search and MCP are separate capabilities. Role descriptions are task guidance; subagents inherit the parent turn's permissions. No separate role files are required to select the default subagent model.
 
@@ -23,7 +23,7 @@ Memories remain enabled. Optional memory-model choices, Windows MXC, service tie
 
 The recommended pair is **DeepWiki** for public repository research and **Tavily** for web search and extraction. All MCP entries remain disabled in the source configuration. Review the data sent to each service, configure authentication where required, then set only the selected entries to `enabled = true`.
 
-- DeepWiki uses `https://mcp.deepwiki.com/mcp` without credentials. Its answers help locate evidence; verify important claims against the relevant source revision. [Official service](https://docs.devin.ai/work-with-devin/deepwiki-mcp)
+- DeepWiki uses `https://mcp.deepwiki.com/mcp` without credentials. Verify important claims against the relevant source revision. If only the two read tools appear, check `enabled_tools` against the server's `tools/list`. [DeepWiki renamed the question tool](https://docs.devin.ai/work-with-devin/deepwiki-mcp) to `ask_wiki_question`. Replace the old `ask_question` entry in an existing allowlist and check discovery again in a fresh session.
 - Tavily uses `https://mcp.tavily.com/mcp` and reads a bearer token from `TAVILY_API_KEY` in the **client process environment**. The example exposes `tavily_search` and `tavily_extract`; add other tools only for a task that needs them. A `.env` file alone does not configure an HTTP MCP connection. [Official authentication](https://docs.tavily.com/documentation/mcp)
 - For Tavily OAuth instead, remove `bearer_token_env_var` from the installed Tavily entry and use `codex mcp login tavily`. Complete login in the target client; do not combine an unconfigured bearer-token entry with the OAuth recipe.
 - If HTTP access is unsuitable, replace the installed Tavily entry with the local alternative below. It requires Node.js/npm and an independently checked package version. Use one transport for that server, not both.

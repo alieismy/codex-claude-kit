@@ -199,7 +199,9 @@ fi
 
 如果 `$CODEX_HOME/config.toml` 已存在（默认路径为 `~/.codex/config.toml`），先检查实际内容，再只合并需要的片段；不得盲目覆盖正常工作的个人配置。
 
-标准示例推荐 `gpt-6.3-astra`（`xhigh`）主模型、`high` 计划推理、`gpt-6.2-sol`（`high`）子代理，最多并发两个子代理；使用前确认目标账户可用性。[示例指南](../codex/examples/README.md)区分完整基础配置、项目覆盖和可选 profile。标准示例有意设置 `web_search = "live"`、启用 `features.memories`、完整继承父 shell 环境，并设置 `ignore_default_excludes = false`，使 Codex 仍过滤名称中含 `KEY`、`SECRET` 或 `TOKEN` 的环境变量。这些选择与维护者已评审的运行基线一致，但不是适用于所有账户、工作区和威胁模型的通用安全或隐私默认值。
+标准示例推荐主代理使用 `gpt-6.3-astra` 和 `xhigh` 推理强度，Plan 模式使用 `high`。子代理默认采用 `gpt-6.2-sol` 和 `high`，最多同时打开两个子线程。使用前请确认账号的模型访问权限。[示例指南](../codex/examples/README.md)说明了模型继承机制，以及基础配置、项目覆盖和可选 profile 的适用场景。
+
+请按工作区要求评估 `web_search = "live"`、`features.memories` 和 shell 环境继承策略。示例从完整的父进程环境开始，显式设置 `ignore_default_excludes = false`，过滤名称中含 `KEY`、`SECRET` 或 `TOKEN` 的环境变量。其他名称的变量携带的凭据仍可能传给 shell 命令。
 
 高权限配置档需要显式选择：
 

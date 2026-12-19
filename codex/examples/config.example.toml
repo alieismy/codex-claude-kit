@@ -4,7 +4,7 @@
 # Versioned validation evidence: ../../docs/compatibility.md.
 # Merge into $CODEX_HOME/config.toml manually (default: ~/.codex/config.toml). Do not overwrite an existing config blindly.
 
-# Recommended for demanding research/design work; confirm both models are available to your account.
+# Starting point for demanding research and design. Check access to both models.
 model = "gpt-6.3-astra"
 model_provider = "openai"
 
@@ -17,16 +17,20 @@ developer_instructions = "Respond clearly, precisely, and with evidence when fac
 # @AGENTS.md import line or Skill tool guidance; remove this entry if unsuitable.
 project_doc_fallback_filenames = ["CLAUDE.md"]
 project_doc_max_bytes = 65536
+# Limit each tool result stored in history. The model supplies its own context window.
 tool_output_token_limit = 10000
 
+# Hide reasoning events in the TUI and codex exec output.
 hide_agent_reasoning = true
+# Plan mode uses its own effort setting. Compare effort levels on your own tasks.
 model_reasoning_effort = "xhigh"
 plan_mode_reasoning_effort = "high"
+# Supported models let you adjust reasoning summaries and answer detail separately.
 model_reasoning_summary = "none"
 model_verbosity = "medium"
 
-# This example leaves service_tier unset. If your model and account support Fast,
-# select it in the client or set service_tier to "fast". Codex sends "priority".
+# Leave service_tier unset to allow model defaults. "default" selects Standard.
+# If your account and model support Fast, Codex maps "fast" to "priority".
 
 # Live search is appropriate when current external evidence matters. Use cached or indexed
 # instead when freshness is not required or external retrieval should be more constrained.
@@ -36,26 +40,31 @@ check_for_update_on_startup = true
 
 [shell_environment_policy]
 inherit = "all"
-# Keep Codex's default KEY/SECRET/TOKEN name filtering enabled while inheriting
-# the rest of the parent shell environment.
+# Explicitly filter names containing KEY, SECRET or TOKEN. Omitting this key
+# skips the built-in filter unless another layer enables it.
 ignore_default_excludes = false
 
 [sandbox_workspace_write]
-# Leave shell-command network access disabled by default. The built-in web_search tool is separate.
+# Restrict shell networking in workspace-write mode. Web search and MCP are separate.
 network_access = false
 
 [features]
 memories = true
 
 [features.multi_agent_v2]
+# Enabled V2 takes precedence over agents.enabled. Turn off both to disable delegation.
 enabled = true
+# These limits apply to each wait call. A timeout does not cancel the child.
 min_wait_timeout_ms = 10000
 default_wait_timeout_ms = 60000
 max_wait_timeout_ms = 120000
 
 [agents]
 enabled = true
+# Count open child threads only. The parent is separate.
 max_concurrent_threads_per_session = 2
+# A child that inherits the full conversation may keep the parent's model and
+# effort. Check the actual child settings before estimating usage.
 default_subagent_model = "gpt-6.2-sol"
 default_subagent_reasoning_effort = "high"
 
@@ -66,9 +75,8 @@ description = "General-purpose helper."
 description = "Drafts or edits scoped document content and configuration files."
 
 [agents.explorer]
-# "Read-only" is task guidance; this description does not enforce a sandbox.
-# Subagents inherit the parent turn's permissions; role files do not establish
-# an independent read-only permission boundary.
+# For enforced read-only access, set the parent turn's sandbox before delegating.
+# Role files cannot override the parent's sandbox or approval policy.
 description = "Read-only exploration: searches, reads, maps documents, sources, and references."
 
 [agents.awaiter]
@@ -88,6 +96,7 @@ enabled = false
 [mcp_servers.deepwiki]
 url = "https://mcp.deepwiki.com/mcp"
 enabled = false
+# Use the names returned by tools/list so the allowlist includes the question tool.
 enabled_tools = ["read_wiki_structure", "read_wiki_contents", "ask_wiki_question"]
 
 [mcp_servers.tavily]

@@ -1,5 +1,14 @@
 # 兼容性
 
+<a id="codex-config-2026-12-19"></a>
+## 2026-12-19 Codex 配置核验
+
+在 Windows x64 上，独立 CLI 报告的版本为 `0.179.0`，ChatGPT 桌面版 `26.1215.40051` 内置的 CLI 为 `0.179.0-alpha.5.1`。两个版本标签下的 Schema 均与[仓库快照](../../schemas/codex-config.schema.meta.json)一致。下列各项分别说明所用的测试设置。
+
+- **子代理。** 在一次桌面会话中，父代理与子代理的默认设置不同。两个继承完整历史的 default 子代理沿用父代理的模型和推理强度。未继承历史的 default 和 explorer 使用子代理默认值，未继承历史的 reviewer 使用子代理默认模型和角色指定的推理强度。五个子代理均继承了父会话的沙箱和审批设置，其中两个角色的文件中写有只读沙箱配置。观察范围限于本机线程设置，未测量任务质量或验证文件系统是否拒绝写入。见[角色配置实现](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/agent/role.rs#L33-L104)。
+- **委派开关。** 在隔离配置中将 `agents.enabled` 设为 `false`、`features.multi_agent_v2.enabled` 设为 `true` 后，独立 CLI 的 `codex features list` 仍显示 V2 已启用。此项检查未创建子代理。[功能注册表](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/features/src/lib.rs#L1875-L1885)将旧的 `features.multi_agent` 标为已弃用，将 V2 标为稳定。
+- **DeepWiki。** 在仅启用 DeepWiki 的隔离测试中，允许列表含旧名称 `ask_question` 时，两个版本的 `mcpServerStatus/list` 均只返回两个读取工具。替换为 `ask_wiki_question` 后均返回三个工具。[服务文档](https://docs.devin.ai/work-with-devin/deepwiki-mcp)现已说明此次改名。测试只验证了工具发现，公开示例仍禁用该服务。
+
 ## 2026-12-18 发布预检
 
 在 Windows 11 x64 上，本机 Codex CLI 和 npm registry 的版本均为 `0.179.0`。[该版本的 Schema](https://raw.githubusercontent.com/openai/codex/rust-v0.179.0/codex-rs/core/config.schema.json) 与[官方实时 Schema](https://developers.openai.com/codex/config-schema.json) 逐字节一致，共 300,279 字节。新快照替换了 `0.177.4` 版。该版本的 Apache-2.0 许可证与仓库副本一致。来源和 SHA-256 见[快照元数据](../../schemas/codex-config.schema.meta.json)。

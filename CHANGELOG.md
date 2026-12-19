@@ -6,6 +6,8 @@ This project uses GitHub releases for versioning. Directory names should not con
 
 ## Unreleased
 
+- Clarify subagent inheritance, V2 switches, shell filtering and DeepWiki tool discovery in the English and Simplified Chinese [Codex examples](codex/examples/README.md) and [configuration guide](docs/codex-configuration-guidance.md). All configuration values are unchanged. See the [compatibility checks](docs/compatibility.md#codex-config-2026-12-19).
+
 ## 5.2.0 - 2026-12-18
 
 - Update the Codex configuration schema to `0.179.0`. All six public examples retain their settings and pass live schema validation and isolated strict loading. The [compatibility notes](docs/compatibility.md) cover the new `skills.catalog_layout` field.

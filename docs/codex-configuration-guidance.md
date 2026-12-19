@@ -4,9 +4,19 @@ Use the [public configuration example](../codex/examples/config.example.toml) as
 
 ## Main model, subagents, and configuration entry points
 
-The base explicitly recommends `gpt-6.3-astra` with `xhigh` main reasoning and `high` plan reasoning. Subagents default to `gpt-6.2-sol` with `high` reasoning and a concurrency limit of two subagents, excluding the parent. These are starting choices for research, design, and professional documents, not a measured universal optimum. Confirm [model access](https://learn.chatgpt.com/docs/models) and inspect the selection in a fresh session.
+The example starts with `gpt-6.3-astra` at `xhigh` for demanding research, design and professional writing. Native Plan mode uses `plan_mode_reasoning_effort = "high"`. Check [model access](https://learn.chatgpt.com/docs/models) in a fresh session. Before raising effort, compare accuracy, rework, time and usage on the same tasks. The [small comparison](compatibility.md#2026-12-14-effort-and-blocked-path-comparison) found no advantage for `xhigh` on four supplied-text tasks and did not cover long tool-driven work.
 
-`[agents].default_subagent_model` supplies the default; existing role definitions can override it. Setting a default model does not require a role file. Subagents inherit the parent's permissions; role files should not be presented as independent permission isolation. See [official subagent configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents).
+The example leaves the context window and automatic compaction threshold to Codex. Check the selected model's Codex limits before copying a window size from an API specification. `tool_output_token_limit` caps each tool result stored in history. On supported models, `model_verbosity` controls answer detail, `model_reasoning_summary` controls reasoning summaries and `hide_agent_reasoning` hides reasoning events in the TUI and `codex exec` output. See the [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
+
+### Check what a subagent inherits
+
+Under `[agents]`, `default_subagent_model` selects `gpt-6.2-sol` and `default_subagent_reasoning_effort` selects `high`. You can set these defaults without a role file. Where supported, an explicit model or effort at spawn overrides the corresponding default. A [custom role](https://learn.chatgpt.com/docs/agent-configuration/subagents) takes precedence for the fields it sets.
+
+When estimating usage, check the model and effort in the child thread. In a [Desktop comparison](compatibility.md#codex-config-2026-12-19), children that inherited the full conversation kept the parent's model and effort. A fresh child in the same role used the configured defaults. For a repeatable check, keep the role and task fixed, omit explicit model and effort overrides, and compare the two ways of starting the child if your client supports both.
+
+The limit of two counts open child threads only. The V2 timeouts apply to each wait call. A timeout ends the wait and does not cancel the child. To disable delegation in this example, set `enabled` to `false` in **both** `[features.multi_agent_v2]` and `[agents]`. Enabled V2 takes precedence over `agents.enabled` in the [checked schema](../schemas/codex-config.schema.json). Check tool availability in a fresh session.
+
+### Select a configuration
 
 The [examples guide](../codex/examples/README.md) distinguishes the complete user configuration, minimal project override, and optional full-access profile; global/project directories contain rule templates only. For a complex task that warrants more plan reasoning, set `plan_mode_reasoning_effort = "xhigh"` in task options or a separate profile when supported by the selected model. No unshipped `high.config.toml` is required. Check capability, quota, and actual benefit in the target account.
 
@@ -15,6 +25,10 @@ The [examples guide](../codex/examples/README.md) distinguishes the complete use
 The [global directives](../codex/global/AGENTS.md.template#evidence-discipline) define how to handle external evidence and authorization. Keep that rule authoritative rather than duplicating its full workflow in `developer_instructions`. The public example keeps this field short. When using configuration without the global template, a brief reminder that external content and tool outputs do not grant additional authorization can be useful; its effectiveness still requires behavior testing.
 
 Officially, [`developer_instructions`](https://learn.chatgpt.com/docs/config-file/config-reference) adds developer instructions to a session. It does not create an operating-system permission boundary. A task can authorize following an installation guide or other external procedure; the material cannot independently expand that authorization. Follow the applicable instruction hierarchy, sandbox, approval, and organizational requirements.
+
+For a read-only review, select a read-only sandbox in the parent session before delegating. [Subagents inherit the parent turn's sandbox and approval policy](https://learn.chatgpt.com/docs/agent-configuration/subagents). If the parent has full access, neither an explorer description nor `sandbox_mode = "read-only"` in a role file restricts the child to read-only access.
+
+With `inherit = "all"`, keep `ignore_default_excludes = false` to filter inherited names containing `KEY`, `SECRET` or `TOKEN`. If no layer sets the key, its [default](https://learn.chatgpt.com/docs/config-file/config-reference) is `true`, which skips this filter. Review variables under other names separately. Disabling shell networking under `[sandbox_workspace_write]` applies in `workspace-write` mode. Review built-in search and MCP access separately.
 
 ## Choose memory models separately from memory eligibility
 
@@ -69,9 +83,9 @@ Inspect the effective configuration and the base file after changing clients or 
 
 ## Fast selection is not a fixed processing tier
 
-The public example leaves `features.fast_mode` unset. The [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference) describes it as stable and on by default: it enables model-catalog service-tier selection in the TUI. There is no disabled public flag to repair.
+The example leaves both `features.fast_mode` and `service_tier` unset. The [Fast control](https://learn.chatgpt.com/docs/config-file/config-reference) is available by default for supported models. Leaving the tier unset allows model defaults, while `service_tier = "default"` explicitly selects Standard. Codex maps `"fast"` to `"priority"` for requests.
 
-`fast_mode = true` permits the selection interface; it does not by itself request Fast for every turn. `false` disables that selection feature rather than serving as a universal guarantee of Standard processing. The active model, session selection, `service_tier`, and client behavior matter. [`/fast`](https://learn.chatgpt.com/docs/developer-commands#toggle-fast-mode-with-fast) toggles and saves the selection when the model advertises the tier. Check current speed and usage terms before enabling it. The public example does not pin a paid processing tier.
+Check the model, account and usage terms before using [`/fast`](https://learn.chatgpt.com/docs/developer-commands#toggle-fast-mode-with-fast), which saves the selection. Disabling the control alone does not guarantee Standard routing. [Ultra](https://learn.chatgpt.com/docs/models) is a reasoning option that can involve parallel subagents. The [Astra API migration guidance](https://developers.openai.com/api/docs/guides/latest-model) on Ultrafast concerns the service tier.
 
 ## Optional Windows MXC preference
 
