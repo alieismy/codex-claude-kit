@@ -142,7 +142,7 @@ cd codex-claude-kit
 ### 选择规则与配置
 
 - **规则** · 个人规则放在 `$CODEX_HOME/AGENTS.md`（默认 `~/.codex/AGENTS.md`）或 `~/.claude/CLAUDE.md`。安装项目规则时，按[源文件与安装位置对照表](docs/installation.md#source-and-destination-map)去掉 `.template` 后缀。已有文件请先备份再合并。若存在生效的 `AGENTS.override.md`，先[核对覆盖规则与 Claude 的导入目标](claude/README.md#安装)。
-- **客户端配置** · [Codex 用户配置示例](docs/codex-configuration-guidance.md)采用 `workspace-write`，启用实时搜索和记忆，继承 Shell 环境并保留默认的敏感变量名过滤。高权限配置单独提供。用户示例中的外部 MCP 服务默认关闭。在任一客户端启用工具前，请核对权限和[环境变量](docs/installation.md#environment-variables)。
+- **客户端配置** · [Codex 用户配置示例](docs/codex-configuration-guidance.md)采用 `workspace-write`，启用实时搜索和记忆，并显式按名称过滤从 Shell 继承的环境变量。高权限配置单独提供。用户示例中的外部 MCP 服务默认关闭。在任一客户端启用工具前，请核对权限和[环境变量](docs/installation.md#environment-variables)。
 
 本仓库根目录的 `AGENTS.md` 和 `.claude/settings.json` 仅用于维护本仓库。为自己的项目配置规则时，请使用上面链接的模板。
 

@@ -193,7 +193,9 @@ fi
 
 If `$CODEX_HOME/config.toml` already exists (default: `~/.codex/config.toml`), inspect it and merge only the relevant sections. Do not replace a working personal configuration blindly.
 
-The standard example recommends a `gpt-6.3-astra` main model (`xhigh`), `high` plan reasoning, and `gpt-6.2-sol` subagents (`high`) with at most two concurrent subagents. Confirm account access before use. The [examples guide](../codex/examples/README.md) distinguishes the complete base, project override, and optional profile. The standard example deliberately sets `web_search = "live"`, enables `features.memories`, inherits the full parent shell environment, and sets `ignore_default_excludes = false` so Codex still filters environment-variable names containing `KEY`, `SECRET`, or `TOKEN`. These choices align with the maintainer's reviewed operating baseline but are not universal security or privacy defaults; evaluate them for the target account, workspace, and threat model.
+The standard example recommends `gpt-6.3-astra` at `xhigh` for the main agent and `high` for Plan mode. It sets `gpt-6.2-sol` at `high` as the subagent default and allows two open child threads. Confirm account access before use. The [examples guide](../codex/examples/README.md) explains model inheritance and when to use the base, project override or optional profile.
+
+Review `web_search = "live"`, `features.memories` and shell inheritance for your workspace. The example starts from the full parent environment and explicitly sets `ignore_default_excludes = false` to filter names containing `KEY`, `SECRET` or `TOKEN`. Credentials under other names can still reach shell commands.
 
 The full-access profile is opt-in:
 

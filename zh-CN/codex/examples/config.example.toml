@@ -4,7 +4,7 @@
 # 版本化验证证据：../../docs/compatibility.md。
 # 使用时请手动合并到 $CODEX_HOME/config.toml（默认路径为 ~/.codex/config.toml），不要盲目覆盖已有配置。
 
-# 面向复杂研究与设计工作的推荐组合；使用前确认账号可用这两个模型。
+# 这组配置适合用作复杂研究与设计任务的起点。使用前确认账号能访问两个模型。
 model = "gpt-6.3-astra"
 model_provider = "openai"
 
@@ -17,16 +17,21 @@ developer_instructions = "请用清晰、准确、可验证的方式回答；事
 # Claude 专属内容；不适用时请删除此项。
 project_doc_fallback_filenames = ["CLAUDE.md"]
 project_doc_max_bytes = 65536
+# 限制单次工具输出存入历史的 token 数。上下文窗口由模型提供。
 tool_output_token_limit = 10000
 
+# 在终端界面和 codex exec 的人类可读输出中隐藏推理事件。
+# 不要依赖此设置对 codex exec --json 的输出进行脱敏。
 hide_agent_reasoning = true
+# Plan 模式单独设置推理强度。建议用自己的任务比较不同档位。
 model_reasoning_effort = "xhigh"
 plan_mode_reasoning_effort = "high"
+# 模型支持时，可分别控制推理摘要和回答的详细程度。
 model_reasoning_summary = "none"
 model_verbosity = "medium"
 
-# 本示例不指定 service_tier。如果模型和账户支持 Fast，可在客户端选择，
-# 或将 service_tier 设为 "fast"。Codex 发送请求时使用 "priority"。
+# 不指定 service_tier 时可沿用模型默认档位。显式指定 "default" 则选择 Standard。
+# 账号和模型支持 Fast 时，Codex 会将 "fast" 映射为 "priority"。
 
 # 需要最新外部证据时适合使用实时检索；如果不要求时效性，或需要更严格地
 # 限制外部检索，可改用 cached 或 indexed。
@@ -36,25 +41,31 @@ check_for_update_on_startup = true
 
 [shell_environment_policy]
 inherit = "all"
-# 继承父 shell 的其余环境时，仍启用 Codex 对名称含 KEY/SECRET/TOKEN 的默认过滤。
+# 显式过滤名称中含 KEY、SECRET 或 TOKEN 的环境变量。
+# 省略此项且其他配置层也未启用过滤时，Codex 会跳过这项内置过滤。
 ignore_default_excludes = false
 
 [sandbox_workspace_write]
-# 默认不开放 shell 命令的网络访问；内置 web_search 工具是独立能力。
+# 在 workspace-write 模式下限制 shell 命令联网。内置搜索和 MCP 另行控制。
 network_access = false
 
 [features]
 memories = true
 
 [features.multi_agent_v2]
+# 启用 V2 时，它优先于 agents.enabled。要关闭委派，需同时关闭这两个开关。
 enabled = true
+# 下面的时限适用于单次等待。等待超时不会取消子任务。
 min_wait_timeout_ms = 10000
 default_wait_timeout_ms = 60000
 max_wait_timeout_ms = 120000
 
 [agents]
 enabled = true
+# 只计算同时打开的子线程，不含主线程。
 max_concurrent_threads_per_session = 2
+# 继承完整对话历史的子代理可能沿用父代理的模型和推理强度。
+# 估算用量前，请核对子线程的实际设置。
 default_subagent_model = "gpt-6.2-sol"
 default_subagent_reasoning_effort = "high"
 
@@ -65,8 +76,9 @@ description = "General-purpose helper."
 description = "Drafts or edits scoped document content and configuration files."
 
 [agents.explorer]
-# “只读”是任务指导；角色描述本身不强制实施沙箱权限。
-# 子代理继承父任务当前轮次的权限；角色文件不构成独立的只读权限边界。
+# “只读”描述的是任务要求。角色文件无法覆盖父会话当前轮次的沙箱和审批策略。
+# 使用 on-request 时，即使沙箱设为只读，仍可申请在沙箱外执行命令。
+# 委派前请核对这两项设置。
 description = "Read-only exploration: searches, reads, maps documents, sources, and references."
 
 [agents.awaiter]
@@ -86,6 +98,7 @@ enabled = false
 [mcp_servers.deepwiki]
 url = "https://mcp.deepwiki.com/mcp"
 enabled = false
+# 按 tools/list 返回的名称填写允许列表，确保问答工具也能被发现。
 enabled_tools = ["read_wiki_structure", "read_wiki_contents", "ask_wiki_question"]
 
 [mcp_servers.tavily]

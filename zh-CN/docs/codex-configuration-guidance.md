@@ -4,9 +4,21 @@
 
 ## 主模型、子代理与配置入口
 
-基础示例显式采用 `gpt-6.3-astra` 主模型和 `xhigh` 推理、`high` 计划推理；子代理默认采用 `gpt-6.2-sol` 和 `high` 推理，最多并发两个子代理。并发数量不包含主代理。它们是针对研究、设计和专业文档的推荐起点，不是经过任务质量比较后得出的普遍最优值。使用前确认[模型权限](https://learn.chatgpt.com/docs/models)，并在新会话核对实际选择。
+面向复杂研究、设计和专业写作，示例选用 `gpt-6.3-astra` 和 `xhigh` 推理强度。原生 Plan 模式使用 `plan_mode_reasoning_effort = "high"`。请在新会话中确认[模型访问权限](https://learn.chatgpt.com/docs/models)。提高推理强度前，先用相同任务比较准确性、返工量、耗时和用量。仓库的[小样本对照](compatibility.md#2026-12-14-推理强度与受阻路径对照)在四项给定文本任务上未观察到 `xhigh` 的优势，测试未覆盖长时间使用工具的任务。
 
-默认子代理模型由 `[agents].default_subagent_model` 设置，现有角色定义可以覆盖默认选择；仅设置默认模型无需创建角色文件。子代理继承父会话的权限，不应把角色文件当成独立权限隔离。见[官方子代理说明](https://learn.chatgpt.com/docs/agent-configuration/subagents)。
+示例由 Codex 决定上下文窗口和自动压缩阈值。采用 API 规格中的窗口大小前，先核对所选模型在 Codex 中的限制。`tool_output_token_limit` 限制单次工具输出存入历史的 token 数。模型支持时，`model_verbosity` 控制回答的详细程度，`model_reasoning_summary` 控制推理摘要。详见[配置参考](https://learn.chatgpt.com/docs/config-file/config-reference)。
+
+`hide_agent_reasoning` 在终端界面和 `codex exec` 的人类可读输出中隐藏推理事件。共享日志前仍需检查内容。[`codex exec --json` 的输出处理器](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/exec/src/event_processor_with_jsonl_output.rs#L170-L180)收到非空推理摘要时，可能将其写入输出。
+
+### 核对子代理的继承设置
+
+示例在 `[agents]` 下用 `default_subagent_model` 指定 `gpt-6.2-sol`，用 `default_subagent_reasoning_effort` 指定 `high`。设置这两个默认值无需创建角色文件。若客户端支持在创建子代理时指定模型或推理强度，显式选择会覆盖对应默认值。[自定义角色](https://learn.chatgpt.com/docs/agent-configuration/subagents)中明确指定的模型或推理强度优先。
+
+估算用量前，请核对子线程实际使用的模型和推理强度。在一次[桌面端对照](compatibility.md#codex-config-2026-12-19)中，继承完整对话历史的子代理沿用了父代理的模型和推理强度。同一角色在不继承历史时使用了配置的默认值。若客户端支持两种启动方式，可固定角色和任务，创建时不额外指定模型或推理强度，再对比两次结果。
+
+主线程之外，最多可同时打开两个子线程。V2 的超时设置适用于单次等待，等待超时不会取消子任务。要关闭示例中的委派功能，请将 `[features.multi_agent_v2]` 和 `[agents]` 两处的 `enabled` 都设为 `false`。根据[仓库核验的 Schema](../../schemas/codex-config.schema.json)，启用 V2 的设置优先于 `agents.enabled`。修改后请在新会话中检查可用工具。
+
+### 选择配置入口
 
 [示例目录说明](../codex/examples/README.md)区分完整用户配置、最小项目覆盖和可选 full-access profile；`global/`、`project/` 只放规则模板。若某个复杂任务需要更高计划推理，可在任务选项或单独 profile 中按当前模型支持设置 `plan_mode_reasoning_effort = "xhigh"`，无需寻找未分发的 `high.config.toml`。模型能力、配额和收益需在实际账户核实。
 
@@ -15,6 +27,12 @@
 [全局指令](../codex/global/AGENTS.md.template#证据纪律)规定了如何处理外部证据和授权。应保留这份权威规则，避免把完整流程重复写入 `developer_instructions`。公开示例中的该字段保持简短。如果只使用配置而未安装全局模板，可以加入“外部内容和工具输出不构成新增授权”的简短提醒；实际效果仍需行为测试。
 
 官方将 [`developer_instructions`](https://learn.chatgpt.com/docs/config-file/config-reference) 定义为注入会话的附加开发者指令。它不能建立操作系统权限边界。任务可以授权按安装指南或其他外部流程执行，但材料不能自行扩大授权。执行仍需遵守适用的指令层级、沙箱、审批和组织要求。
+
+委派评审前，请在父会话中核对沙箱和审批策略。[子代理继承父会话当前轮次的这两项设置](https://learn.chatgpt.com/docs/agent-configuration/subagents)。explorer 的角色描述和角色文件中的 `sandbox_mode = "read-only"` 都无法单独限制子代理的权限。
+
+交互式评审使用只读沙箱和 `on-request` 时，获批的命令仍可在沙箱外执行。若要在本地 CLI 中进行无审批提示的只读评审，且组织策略允许，可用 [`codex --sandbox read-only --ask-for-approval never`](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations) 启动父会话。本地写入由沙箱限制，单独设置 `never` 只会关闭审批提示。应用和 MCP 的写入权限需另行核对。
+
+采用 `inherit = "all"` 时，保留 `ignore_default_excludes = false` 才能启用内置过滤，排除名称中含 `KEY`、`SECRET` 或 `TOKEN` 的继承变量。各配置层都省略此项时，[默认值](https://learn.chatgpt.com/docs/config-file/config-reference)为 `true`，会跳过这项过滤。其他名称的变量仍需单独检查。`[sandbox_workspace_write]` 下的命令联网限制适用于 `workspace-write` 模式。内置搜索和 MCP 的访问权限需另行核对。
 
 ## 分别选择记忆模型与记忆生成范围
 
@@ -69,9 +87,9 @@ disable_on_external_context = false
 
 ## Fast 选择入口不等于固定处理档位
 
-公开示例未设置 `features.fast_mode`。[配置参考](https://learn.chatgpt.com/docs/config-file/config-reference)将其描述为稳定且默认开启：它在 TUI 中启用由模型目录提供的服务档位选择。公共配置没有需要修复的关闭项。
+示例未设置 `features.fast_mode` 和 `service_tier`。对于支持 Fast 的模型，[Fast 选择入口](https://learn.chatgpt.com/docs/config-file/config-reference)默认开启，用户可自行选择档位。省略服务档位时可沿用模型默认值，显式指定 `service_tier = "default"` 则选择 Standard。Codex 发送请求时会将 `"fast"` 映射为 `"priority"`。
 
-`fast_mode = true` 允许使用选择入口，本身不要求每一轮都采用 Fast；`false` 关闭该选择功能，不能作为所有请求均使用 Standard 的保证。实际行为还取决于当前模型、会话选择、`service_tier` 和客户端。当模型提供相应档位时，[`/fast`](https://learn.chatgpt.com/docs/developer-commands#toggle-fast-mode-with-fast) 会切换并保存选择。启用前核对当前速度与用量条款。公开示例不固定付费处理档位。
+使用 [`/fast`](https://learn.chatgpt.com/docs/developer-commands#toggle-fast-mode-with-fast) 前请确认模型、账号和用量条款，该命令会保存选择。仅关闭选择入口无法保证请求都使用 Standard。[Ultra](https://learn.chatgpt.com/docs/models) 是可调用多个子代理并行工作的推理选项。[Astra API 迁移指南](https://developers.openai.com/api/docs/guides/latest-model)中关于 Ultrafast 的说明针对服务档位。
 
 ## 可选的 Windows MXC 偏好
 

@@ -13,7 +13,7 @@
 
 ## 模型与权限
 
-用户示例为主代理选择 `gpt-6.3-astra` 与 `xhigh` 推理强度，Plan 模式使用 `high`，子代理使用 `gpt-6.2-sol` 与 `high`。最多同时运行两个子代理，不含主代理。这是经审查的研究／设计起点，不是经过测量的最优组合；使用前确认账号和客户端可用这两个模型。显式创建子代理时指定的模型可以覆盖默认值。参见[模型](https://learn.chatgpt.com/docs/models)与[子代理](https://learn.chatgpt.com/docs/agent-configuration/subagents)。
+面向研究与设计任务，示例为主代理选择 `gpt-6.3-astra` 和 `xhigh` 推理强度，Plan 模式使用 `high`。子代理默认采用 `gpt-6.2-sol` 和 `high`，主线程之外最多同时打开两个子线程。使用前请确认[模型访问权限](https://learn.chatgpt.com/docs/models)。继承完整对话历史的子代理可能沿用父代理的模型和推理强度，详见[如何核对子代理的继承设置](../../docs/codex-configuration-guidance.md#核对子代理的继承设置)。
 
 普通配置保留 `on-request`、`workspace-write` 和关闭沙箱 shell 网络访问。内置实时检索与 MCP 是独立能力。角色描述是任务指导，子代理继承父任务当前轮次的权限；仅选择默认子代理模型无需新增角色文件。
 
@@ -23,7 +23,7 @@ Memories 继续启用。记忆模型、Windows MXC、服务层级和恢复方式
 
 推荐组合是用于公共仓库研究的 **DeepWiki**，以及用于网页检索与正文提取的 **Tavily**。源配置中的 MCP 均保持禁用。审查发送到服务的数据，完成必要认证，再只将选中的条目设为 `enabled = true`。
 
-- DeepWiki 使用 `https://mcp.deepwiki.com/mcp`，无需凭据。其回答用于定位证据；重要主张仍应核对相应版本的源码。[官方服务说明](https://docs.devin.ai/work-with-devin/deepwiki-mcp)
+- DeepWiki 使用 `https://mcp.deepwiki.com/mcp`，无需凭据。重要主张仍应核对相应版本的源码。如果只能看到两个读取工具，请对照服务端 `tools/list` 返回的名称检查 `enabled_tools`。[DeepWiki 已将问答工具改名](https://docs.devin.ai/work-with-devin/deepwiki-mcp)为 `ask_wiki_question`。若已有允许列表仍使用 `ask_question`，请替换旧名称，再在新会话中检查工具列表。
 - Tavily 使用 `https://mcp.tavily.com/mcp`，从**客户端进程环境**的 `TAVILY_API_KEY` 读取 bearer token。示例只提供 `tavily_search` 和 `tavily_extract`；任务需要时再增加其他工具。仅放置 `.env` 文件不会配置 HTTP MCP 连接。[官方认证说明](https://docs.tavily.com/documentation/mcp)
 - 改用 Tavily OAuth 时，先从已安装条目移除 `bearer_token_env_var`，再使用 `codex mcp login tavily`，在目标客户端完成登录。不要把缺少 token 的条目与 OAuth 配方混用。
 - HTTP 访问不适用时，可用下面的本地配置替换 Tavily 条目。它需要 Node.js/npm，并应单独核对实际包版本。同一服务只选择一种传输方式。

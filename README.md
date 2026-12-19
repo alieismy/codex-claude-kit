@@ -143,7 +143,7 @@ cd codex-claude-kit
 ### Choose rules and settings
 
 - **Rules** · Personal rules go in `$CODEX_HOME/AGENTS.md` (default `~/.codex/AGENTS.md`) or `~/.claude/CLAUDE.md`. For project rules, use the [installation map](docs/installation.md#source-and-destination-map) and remove `.template`. Back up and merge existing files. If `AGENTS.override.md` is active, [check which rules Claude should import](claude/README.md#installation).
-- **Client settings** · The [Codex user example](docs/codex-configuration-guidance.md) uses `workspace-write`, enables live search and Memories, and inherits the shell environment with default sensitive-name filtering. A separate example covers full access. External MCP servers are disabled in the user example. Review permissions and [environment variables](docs/installation.md#environment-variables) before enabling tools in either client.
+- **Client settings** · The [Codex user example](docs/codex-configuration-guidance.md) uses `workspace-write`, enables live search and Memories, and explicitly filters inherited shell variables by name. A separate example covers full access. External MCP servers are disabled in the user example. Review permissions and [environment variables](docs/installation.md#environment-variables) before enabling tools in either client.
 
 The root `AGENTS.md` and `.claude/settings.json` in this repository are for maintaining the kit. Use the linked templates for your own projects.
 
