@@ -6,7 +6,9 @@ Use the [public configuration example](../codex/examples/config.example.toml) as
 
 The example starts with `gpt-6.3-astra` at `xhigh` for demanding research, design and professional writing. Native Plan mode uses `plan_mode_reasoning_effort = "high"`. Check [model access](https://learn.chatgpt.com/docs/models) in a fresh session. Before raising effort, compare accuracy, rework, time and usage on the same tasks. The [small comparison](compatibility.md#2026-12-14-effort-and-blocked-path-comparison) found no advantage for `xhigh` on four supplied-text tasks and did not cover long tool-driven work.
 
-The example leaves the context window and automatic compaction threshold to Codex. Check the selected model's Codex limits before copying a window size from an API specification. `tool_output_token_limit` caps each tool result stored in history. On supported models, `model_verbosity` controls answer detail, `model_reasoning_summary` controls reasoning summaries and `hide_agent_reasoning` hides reasoning events in the TUI and `codex exec` output. See the [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
+The example leaves the context window and automatic compaction threshold to Codex. Check the selected model's Codex limits before copying a window size from an API specification. `tool_output_token_limit` caps each tool result stored in history. On supported models, `model_verbosity` controls answer detail and `model_reasoning_summary` controls reasoning summaries. See the [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
+
+`hide_agent_reasoning` hides reasoning events in the TUI and human-readable `codex exec` output. Review logs before sharing them. The [`codex exec --json` output handler](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/exec/src/event_processor_with_jsonl_output.rs#L170-L180) can include a nonempty reasoning summary if it receives one.
 
 ### Check what a subagent inherits
 
@@ -26,7 +28,9 @@ The [global directives](../codex/global/AGENTS.md.template#evidence-discipline) 
 
 Officially, [`developer_instructions`](https://learn.chatgpt.com/docs/config-file/config-reference) adds developer instructions to a session. It does not create an operating-system permission boundary. A task can authorize following an installation guide or other external procedure; the material cannot independently expand that authorization. Follow the applicable instruction hierarchy, sandbox, approval, and organizational requirements.
 
-For a read-only review, select a read-only sandbox in the parent session before delegating. [Subagents inherit the parent turn's sandbox and approval policy](https://learn.chatgpt.com/docs/agent-configuration/subagents). If the parent has full access, neither an explorer description nor `sandbox_mode = "read-only"` in a role file restricts the child to read-only access.
+Before delegating a review, check both settings in the parent session. [Subagents inherit the parent turn's sandbox and approval policy](https://learn.chatgpt.com/docs/agent-configuration/subagents). Neither the explorer description nor `sandbox_mode = "read-only"` in a role file can restrict a child independently.
+
+For an interactive review, a read-only sandbox with `on-request` still allows approved commands to run outside the sandbox. For a local CLI review without approval prompts, start the parent with [`codex --sandbox read-only --ask-for-approval never`](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations) if policy permits. The sandbox limits local writes. `never` alone only disables approval prompts. Check app and MCP write permissions separately.
 
 With `inherit = "all"`, keep `ignore_default_excludes = false` to filter inherited names containing `KEY`, `SECRET` or `TOKEN`. If no layer sets the key, its [default](https://learn.chatgpt.com/docs/config-file/config-reference) is `true`, which skips this filter. Review variables under other names separately. Disabling shell networking under `[sandbox_workspace_write]` applies in `workspace-write` mode. Review built-in search and MCP access separately.
 

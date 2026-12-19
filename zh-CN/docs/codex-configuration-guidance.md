@@ -6,7 +6,9 @@
 
 面向复杂研究、设计和专业写作，示例选用 `gpt-6.3-astra` 和 `xhigh` 推理强度。原生 Plan 模式使用 `plan_mode_reasoning_effort = "high"`。请在新会话中确认[模型访问权限](https://learn.chatgpt.com/docs/models)。提高推理强度前，先用相同任务比较准确性、返工量、耗时和用量。仓库的[小样本对照](compatibility.md#2026-12-14-推理强度与受阻路径对照)在四项给定文本任务上未观察到 `xhigh` 的优势，测试未覆盖长时间使用工具的任务。
 
-示例由 Codex 决定上下文窗口和自动压缩阈值。采用 API 规格中的窗口大小前，先核对所选模型在 Codex 中的限制。`tool_output_token_limit` 限制单次工具输出存入历史的 token 数。模型支持时，`model_verbosity` 控制回答的详细程度，`model_reasoning_summary` 控制推理摘要。`hide_agent_reasoning` 在终端界面和 `codex exec` 输出中隐藏推理事件。详见[配置参考](https://learn.chatgpt.com/docs/config-file/config-reference)。
+示例由 Codex 决定上下文窗口和自动压缩阈值。采用 API 规格中的窗口大小前，先核对所选模型在 Codex 中的限制。`tool_output_token_limit` 限制单次工具输出存入历史的 token 数。模型支持时，`model_verbosity` 控制回答的详细程度，`model_reasoning_summary` 控制推理摘要。详见[配置参考](https://learn.chatgpt.com/docs/config-file/config-reference)。
+
+`hide_agent_reasoning` 在终端界面和 `codex exec` 的人类可读输出中隐藏推理事件。共享日志前仍需检查内容。[`codex exec --json` 的输出处理器](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/exec/src/event_processor_with_jsonl_output.rs#L170-L180)收到非空推理摘要时，可能将其写入输出。
 
 ### 核对子代理的继承设置
 
@@ -26,7 +28,9 @@
 
 官方将 [`developer_instructions`](https://learn.chatgpt.com/docs/config-file/config-reference) 定义为注入会话的附加开发者指令。它不能建立操作系统权限边界。任务可以授权按安装指南或其他外部流程执行，但材料不能自行扩大授权。执行仍需遵守适用的指令层级、沙箱、审批和组织要求。
 
-评审需要强制只读时，请先在父会话中选择只读沙箱，再委派任务。[子代理继承父会话当前轮次的沙箱和审批策略](https://learn.chatgpt.com/docs/agent-configuration/subagents)。父会话拥有完全访问权限时，explorer 的角色描述和角色文件中的 `sandbox_mode = "read-only"` 都无法将子代理限制为只读。
+委派评审前，请在父会话中核对沙箱和审批策略。[子代理继承父会话当前轮次的这两项设置](https://learn.chatgpt.com/docs/agent-configuration/subagents)。explorer 的角色描述和角色文件中的 `sandbox_mode = "read-only"` 都无法单独限制子代理的权限。
+
+交互式评审使用只读沙箱和 `on-request` 时，获批的命令仍可在沙箱外执行。若要在本地 CLI 中进行无审批提示的只读评审，且组织策略允许，可用 [`codex --sandbox read-only --ask-for-approval never`](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations) 启动父会话。本地写入由沙箱限制，单独设置 `never` 只会关闭审批提示。应用和 MCP 的写入权限需另行核对。
 
 采用 `inherit = "all"` 时，保留 `ignore_default_excludes = false` 才能启用内置过滤，排除名称中含 `KEY`、`SECRET` 或 `TOKEN` 的继承变量。各配置层都省略此项时，[默认值](https://learn.chatgpt.com/docs/config-file/config-reference)为 `true`，会跳过这项过滤。其他名称的变量仍需单独检查。`[sandbox_workspace_write]` 下的命令联网限制适用于 `workspace-write` 模式。内置搜索和 MCP 的访问权限需另行核对。
 

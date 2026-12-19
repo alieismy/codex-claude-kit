@@ -20,7 +20,8 @@ project_doc_max_bytes = 65536
 # Limit each tool result stored in history. The model supplies its own context window.
 tool_output_token_limit = 10000
 
-# Hide reasoning events in the TUI and codex exec output.
+# Hide reasoning events in the TUI and human-readable codex exec output.
+# Do not rely on this setting to redact codex exec --json output.
 hide_agent_reasoning = true
 # Plan mode uses its own effort setting. Compare effort levels on your own tasks.
 model_reasoning_effort = "xhigh"
@@ -75,8 +76,9 @@ description = "General-purpose helper."
 description = "Drafts or edits scoped document content and configuration files."
 
 [agents.explorer]
-# For enforced read-only access, set the parent turn's sandbox before delegating.
-# Role files cannot override the parent's sandbox or approval policy.
+# "Read-only" describes the task. Role files cannot override the parent turn's
+# sandbox or approval policy. With on-request, even a read-only sandbox allows
+# requests to run commands outside it. Check both settings before delegating.
 description = "Read-only exploration: searches, reads, maps documents, sources, and references."
 
 [agents.awaiter]

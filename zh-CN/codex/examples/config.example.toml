@@ -20,7 +20,8 @@ project_doc_max_bytes = 65536
 # 限制单次工具输出存入历史的 token 数。上下文窗口由模型提供。
 tool_output_token_limit = 10000
 
-# 在终端界面和 codex exec 输出中隐藏推理事件。
+# 在终端界面和 codex exec 的人类可读输出中隐藏推理事件。
+# 不要依赖此设置对 codex exec --json 的输出进行脱敏。
 hide_agent_reasoning = true
 # Plan 模式单独设置推理强度。建议用自己的任务比较不同档位。
 model_reasoning_effort = "xhigh"
@@ -75,8 +76,9 @@ description = "General-purpose helper."
 description = "Drafts or edits scoped document content and configuration files."
 
 [agents.explorer]
-# 如需强制只读，请在委派前将父会话当前轮次的沙箱设为只读。
-# 角色文件无法覆盖父会话的沙箱和审批策略。
+# “只读”描述的是任务要求。角色文件无法覆盖父会话当前轮次的沙箱和审批策略。
+# 使用 on-request 时，即使沙箱设为只读，仍可申请在沙箱外执行命令。
+# 委派前请核对这两项设置。
 description = "Read-only exploration: searches, reads, maps documents, sources, and references."
 
 [agents.awaiter]
