@@ -127,8 +127,9 @@ The [bounded Codex pilot](agent-skills-pilot.md) ran six Chinese cases against e
 
 ## Implemented Quality Controls
 
-- Each language has 16 Skills with 198 trigger cases and 121 output cases. These counts describe evaluation definitions. Dated counts below retain their historical scope.
+- Each language has 16 Skills with 198 trigger cases and 122 output cases. These counts describe evaluation definitions. Dated counts below retain their historical scope.
 - The [2026-12-18 writing check](evidence/rd-writing-2026-12-18.json) summarizes results for cases 6–17 and classification of the 18 trigger prompts per language. Cases 12–17 pair direct findings with genuine uncertainty, repeated warnings with redundant prose, and valid ratios with comparisons that cannot be calculated. The record distinguishes initial tests, revisions and reruns. Native Skill selection was not tested.
+- The [2026-12-22 follow-up](evidence/rd-writing-2026-12-22.json) compares the consolidated editing rules with the preceding version on four new prompts and the existing cases, using Claude Opus 5.6. It found no added factual or authorization errors and fewer off-draft notes about routine edits. Case 18 covers a percentage that could be read as either the reduction or what remains.
 - At least eight positive/near-miss trigger cases per Skill, with at least three cases on each side; the 2026-08-31 canonical English and Chinese roots each contain 76 cases
 - At least three output-quality evals per Skill; after integrating the released v1.7.4 design eval, the 2026-09-17 canonical English and Chinese roots each contain 42 cases: 36 from v1.7.4 plus six fixture-backed adoption cases. The earlier pilot baseline contained 41 including those six.
 - Focused `references/` for specialist modes such as discovery, design, testing and review

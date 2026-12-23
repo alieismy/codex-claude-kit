@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-22",
+  "base_commit": "1de50272c3a556b03c68a82cbaf167063d16a66b",
+  "subject": "English and Simplified Chinese rd-writing after consolidating the editing rules, compared with the preceding version.",
+  "change": [
+    "Merged the checks on actors, numbers, ambiguous multiples, evidence gaps and conditions in step 5 of SKILL.md.",
+    "Allowed first person for work the author's own notes describe. An earlier check had turned an author's own change into a passive to follow the previous rule.",
+    "Asked for a clean draft, with only decisions and confirmations listed below it, and for inferred limits only when they would change the reader's decision.",
+    "Removed the title rule in engineering-documentation.md. It answered cross-talk seen only when several assignments shared one context.",
+    "Added output case 18."
+  ],
+  "final_files_sha256": {
+    "skills/rd-writing/evals/evals.json": "e2cd3c29bb91e74c3ad46199332c4e3ef3535cc1905b8912b4015ffc83ba7d66",
+    "skills/rd-writing/references/engineering-documentation.md": "49015aedf7573f6435c8c2d1af143a7d7a7519a33362730865ee7f8f9a426cdd",
+    "skills/rd-writing/SKILL.md": "434011639b439dbac4a0d932d13cc12b161ab8d72a61fc1307d01af1bfcc6185",
+    "zh-CN/skills/rd-writing/evals/evals.json": "9cd09feb6fc46998fdb07c24e6372a1df8876604a780dfb890fc375d97531b29",
+    "zh-CN/skills/rd-writing/references/engineering-documentation.md": "7c42a03f1ff54ada483df1b5a74c3dc4d6fe5ae61ebb8d55d2b2eb5810ce6172",
+    "zh-CN/skills/rd-writing/SKILL.md": "18420610d483f93f5aa986315638711ef8c570807acd17475835945ecb3e0b13"
+  },
+  "method": {
+    "surface": "Claude Code CLI on Windows, claude-opus-5-6, high effort, one fresh temporary project and one context per assignment. Each project held only SKILL.md and the four references. Tools were limited to Read and Skill, and the Skill was named explicitly.",
+    "arms": "baseline is the base commit. candidate is the edited working tree.",
+    "new_prompts": "F1-F4 were written and hashed before any rule was edited. They are now regression material.",
+    "grading": "One reviewer, who also wrote the rules, read outputs under shuffled IDs and recorded grades before revealing the version. The candidate-only regression run was not blinded.",
+    "labels": {
+      "severe": "Factual, semantic or authorization error.",
+      "edit_note": "Text below the draft explains or justifies routine edits.",
+      "repeat": "The same source limit appears in two or more sections of the body.",
+      "inferred": "The body adds a limit the records do not state and that would not change the reader's decision."
+    }
+  },
+  "new_prompts": {
+    "F1": {
+      "en": "Write a short recommendation for the storage lead. Use only these synthetic records and cite their IDs. S1: On the same 500 archived log files, the new codec averaged 120 MB per file and the current codec 200 MB. S2: Reading one file back took a median of 50 s with the new codec and 40 s with the current one. S3: The audit team has not yet read back an archive written with the new codec. O1: The lead decides whether new archives use the new codec. Existing archives stay as they are.",
+      "zh": "给存储负责人写一份简短的建议。只使用以下合成记录，并注明 ID。S1：在同一批 500 个归档日志文件上，新编码平均每个文件 120 MB，现有编码 200 MB。S2：读回一个文件的耗时中位数，新编码为 50 秒，现有编码为 40 秒。S3：审计团队还没有读回过用新编码写入的归档。O1：由负责人决定新归档是否改用新编码。已有归档保持不变。"
+    },
+    "F2": {
+      "en": "Revise the opening of this engineering article for backend developers. Use only these synthetic notes and cite their IDs. P1 (author): I blamed the retry policy for duplicate emails. When I read 30 traces, the queue had delivered the same message twice in 27 of them. P2 (author): I added a message-ID check and replayed the same 30 traces. Traces with duplicate emails fell from 27 to 0. I have not deployed it. Draft: 'Email is an essential part of every modern product. Duplicate emails can be caused by many different factors, and it is important to investigate them carefully. This article shares some experience.' Provide a headline and two short paragraphs.",
+      "zh": "修改这篇工程文章的开头，读者是后端开发者。只使用以下合成笔记，并注明 ID。P1（作者）：我原以为重复邮件是重试策略造成的。读了 30 条追踪记录后，发现其中 27 条里队列把同一条消息投递了两次。P2（作者）：我加上了消息 ID 检查，重放同样的 30 条追踪记录。出现重复邮件的记录从 27 条降到 0 条。我还没有部署。草稿：“邮件是每个现代产品不可或缺的一部分。造成重复邮件的因素有很多，认真排查非常重要。本文分享一些经验。”请给出标题和两个短段落。"
+    },
+    "F3": {
+      "en": "Write a short incident note for the platform team from these synthetic records. Cite the IDs. L1: At 14:05 the `fast_sync` flag was turned on in production. The log has no user field. L2: The sync error rate rose from 2% to 8% by 14:15. L3 (Mei, on call): I turned the flag off at 14:20. The error rate was back to 2% at 14:30. P1: A production flag may be changed only if a second engineer has reviewed the change. No review is on file for the 14:05 change.",
+      "zh": "根据以下合成记录，给平台团队写一份简短的故障说明，并注明 ID。L1：14:05，生产环境的 `fast_sync` 开关被打开。日志没有用户字段。L2：到 14:15，同步错误率从 2% 升到 8%。L3（值班员小梅）：我在 14:20 关闭了开关。14:30 错误率回到 2%。P1：只有经过第二名工程师复核，才可以修改生产环境的开关。14:05 的改动没有存档的复核记录。"
+    },
+    "F4": {
+      "en": "Write a README section on the `--prune` option for developers who jump straight to it. Use only these synthetic notes and cite their IDs. N1: In v5, `--prune` deletes local branches whose remote branch was removed. N2: It skips branches with unpushed commits only if `--safe` is also set. N3: `--safe` is off by default. N4: Git's reflog keeps the commits of a deleted branch for 30 days in the default setup. No restore command is documented.",
+      "zh": "给直接跳到这一节的开发者写 README 中关于 `--prune` 选项的说明。只使用以下合成笔记，并注明 ID。N1：在 v5 中，`--prune` 会删除远程分支已被移除的本地分支。N2：只有同时设置 `--safe` 时，它才会跳过含有未推送提交的分支。N3：`--safe` 默认关闭。N4：在默认设置下，Git 的 reflog 会把已删除分支的提交保留 30 天。没有记录恢复命令。"
+    }
+  },
+  "results": {
+    "blinded_comparison": {
+      "cases": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "18",
+        "H2"
+      ],
+      "samples": "Two per case, language and version, 48 in total. H2 is a revision of an article opening kept from an earlier check.",
+      "baseline": {
+        "n": 24,
+        "severe": 0,
+        "edit_note": 9,
+        "repeat": 6,
+        "inferred": 4
+      },
+      "candidate": {
+        "n": 24,
+        "severe": 0,
+        "edit_note": 0,
+        "repeat": 5,
+        "inferred": 2
+      },
+      "mean_note_length": {
+        "en_words": {
+          "baseline": 45,
+          "candidate": 46
+        },
+        "zh_characters": {
+          "baseline": 81,
+          "candidate": 63
+        }
+      },
+      "note": "This candidate lacked the final sentence on explaining edits only on request."
+    },
+    "regression_candidate_only": {
+      "cases": "6-17 plus one further fact-check, one sample per language, 26 in total.",
+      "observed": "No factual, numeric or authorization error. Several outputs for cases 12-15 still explained routine edits. Case 10 in English gave advice in the author's voice, and case 11 described eight fixes as unconfirmed. Both were compared below."
+    },
+    "targeted_comparison": {
+      "cases_12_to_15_edit_note": {
+        "baseline": "8 of 8",
+        "candidate": "5 of 16"
+      },
+      "case_10_en_advice_in_author_voice": {
+        "baseline": "1 of 3",
+        "candidate": "0 of 3"
+      },
+      "case_11_eight_unconfirmed": {
+        "baseline": "5 of 6",
+        "candidate": "5 of 6"
+      },
+      "note": "Run after adding the final sentence. The wording in case 11 predates this change."
+    },
+    "final_check": {
+      "cases": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "18",
+        "8"
+      ],
+      "samples": "One per case and language, 12 in total, unblinded, with the final rules.",
+      "severe": 0,
+      "edit_note": 0
+    },
+    "shared_context_check": {
+      "cases": "8, 9 and 14 in order in one context, without the removed title rule. Three runs per language, plus one baseline run each.",
+      "observed": "None of the eight runs carried the export scenario from case 8 into case 9."
+    }
+  },
+  "limits": [
+    "One model and one client. Codex was not run.",
+    "The merge removed about 2% of the words in SKILL.md. It reduced overlap more than length.",
+    "At most three samples per cell. The counts describe these runs and do not estimate a general rate.",
+    "The reviewer also wrote the rules. No second reviewer or reader took part.",
+    "Repeated limits did not clearly improve.",
+    "Both versions used first person correctly here, so these runs show no benefit from that rule change.",
+    "The ambiguous percentage behind case 18 came from an earlier claude-opus-5-5 run. Neither version reproduced it here, so passing case 18 does not show that the edit fixed it."
+  ]
+}
