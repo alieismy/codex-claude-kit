@@ -2,8 +2,6 @@
 
 Document an existing implementation, procedure or decision from supplied records. Start with the task that brings the reader here and the first place they are likely to look. Use only the sections that serve that task.
 
-Build the title from an object and action in this assignment's records. Check each domain term against those records alone. Fall back to the source's generic term if the only support is a nearby document or an example in this guide.
-
 ## Explain a decision or standard
 
 Name the decision, its status and the constraint that drove it. Trace one relevant request through the components or state changes that explain the trade-off. Identify affected callers, failure behavior and the observation that would justify revisiting the choice. Keep proposals separate from adopted decisions.

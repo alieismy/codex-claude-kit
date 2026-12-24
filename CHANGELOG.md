@@ -6,6 +6,9 @@ This project uses GitHub releases for versioning. Directory names should not con
 
 ## Unreleased
 
+- Consolidate the editing rules in [rd-writing](skills/rd-writing/SKILL.md) in both languages. Merge the checks on actors, numbers, evidence gaps and conditions. Allow first person for work an author's own notes describe, keep off-draft notes to what the author must decide or confirm, and drop a title rule that addressed shared-context test batches. Add case 18 and a [behavior check](docs/evidence/rd-writing-2026-12-22.json).
+- State minimum releases for the optional Chinese editing workflow in the [user guide](docs/user-skills-guide.md#chinese-editing).
+
 ## 5.2.1 - 2026-12-19
 
 - Clarify subagent inheritance, V2 switches, shell filtering and DeepWiki tool discovery in the English and Simplified Chinese [Codex examples](codex/examples/README.md) and [configuration guide](docs/codex-configuration-guidance.md). All configuration values are unchanged. See the [compatibility checks](docs/compatibility.md#codex-config-2026-12-19).
