@@ -125,7 +125,7 @@ pwsh -File ./scripts/package-claude-ai-skills.ps1 -Language zh-CN -Changed   # �
 
 本适配提供用户/项目原生规则、选定 settings/MCP 入口和独立 Skill 来源。规则导入、载体位置和 Skill scope 已核对官方文档；当前布局的源码维护隔离只在记录的 Claude CLI fixture 中做有界验证，不能升级为全部指令、配置、MCP 或账户行为验收。静态门禁、打包比对与真实客户端结果分别报告，见[兼容性记录](../docs/compatibility.md)。
 
-项目权限模式属于护栏；wrapper/复杂命令拦截、MCP 连接、账户远端最新状态、交互菜单和业务验收需在目标环境核验。修改 `CLAUDE.md`、settings 或 Skills 时复核相关载体与版本，不从其他产品的行为推导 Claude 结果。
+项目权限模式属于护栏；wrapper/复杂命令拦截、MCP 连接、账户远端最新状态、交互菜单和业务验收需在目标环境核验。修改 `CLAUDE.md`、settings 或 Skills 时复核相关载体与版本，不从其他产品的行为推导 Claude 结果。更换模型后，在目标会话中运行 `/doctor prompt-audit`（Claude Code v2.1.283 或更高版本）。它会报告为旧模型编写的指令、失效引用和相互矛盾之处，在你应用其建议前不会修改任何文件（[memory 文档](https://code.claude.com/docs/en/memory)，2026-12-24 核对）。
 
 ## 本地 fallback 与验证边界
 

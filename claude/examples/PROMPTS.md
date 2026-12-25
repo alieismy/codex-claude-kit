@@ -571,6 +571,8 @@ Report changed files, acceptance criteria covered, commands or actions actually 
 
 ## 20. Code Review (`/rd-code-review`)
 
+Run this from a session that did not write the change, such as a new session, or a subagent given only the task, the diff and the governing references. A reviewer that has seen the implementation reasoning is not independent.
+
 ```text
 Use /rd-code-review
 
@@ -678,7 +680,7 @@ Draft or revise standard/specification clauses with clause-level evidence and no
 
 # Optional: Software stages within the requested scope
 Use /rd-implement for authorized code and developer verification.
-Use /rd-code-review for independent findings on the resulting diff.
+Use /rd-code-review in a fresh session for independent findings on the resulting diff.
 Use /rd-test for selected acceptance cases against an identified build and environment.
 Link each result to the governing requirement or acceptance criterion.
 ```
@@ -697,3 +699,4 @@ Link each result to the governing requirement or acceptance criterion.
 | State review focus | Focused reviews produce higher signal than generic "please review" prompts |
 | Use standards wording constraints | For standards, require clause references, replacement wording, and "requires human verification" where evidence is missing |
 | State execution scope | Specify the workspace, build, and test environment. Give separate authorization for Git writes, deployment, or release operations |
+| Set depth with effort | For deeper reasoning, raise the level with `/effort` (a level typed after it becomes your saved default) or add `ultrathink` for one turn. Phrases such as "think hard" or "be thorough" are ordinary text and do not raise the level |

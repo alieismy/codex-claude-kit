@@ -6,6 +6,8 @@ This project uses GitHub releases for versioning. Directory names should not con
 
 ## Unreleased
 
+- Review the Claude Code surfaces against Anthropic's current Claude Code, prompting and Opus 5.5 guidance. The global and project rules and the project settings example already match it and are unchanged. The [user settings example](claude/examples/settings.example.json) also denies reads under `~/.aws/`. The [examples guide](claude/examples/README.md) states that `high` sits one level above the `medium` default and how `/effort` saves over it, and how the permission rules behave in auto mode and cloud threads. It also adds optional Bash sandbox and `autoMode` fragments. The [Claude Code prompts](claude/examples/PROMPTS.md) run code review from a session that did not write the change, and set reasoning depth with effort rather than wording. The [Claude guide](claude/README.md) recommends `/doctor prompt-audit` after a model change. Simplified Chinese mirrors match.
+
 ## 5.2.2 - 2026-12-24
 
 - Update the Codex configuration schema to `0.180.0`. All six public examples retain their settings and pass live schema validation and isolated strict loading. The [compatibility notes](docs/compatibility.md) list the changed fields, none of which the examples set.

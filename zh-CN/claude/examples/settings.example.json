@@ -17,6 +17,7 @@
   "permissions": {
     "deny": [
       "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
       "Read(~/.git-credentials)",
       "Read(~/.codex/auth.json)",
       "Read(~/.claude/.credentials.json)",

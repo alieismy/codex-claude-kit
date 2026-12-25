@@ -112,7 +112,7 @@ pwsh -File ./scripts/package-claude-ai-skills.ps1 -Language en -Changed   # comp
 
 This adapter provides native user/project rules, selected settings/MCP entry points, and a deliberate Skill source. Import syntax, carrier locations, and Skill scopes are checked against official documentation. Current source-maintenance isolation has only bounded Claude CLI fixture verification; it does not establish complete instructions, configuration, MCP, or account acceptance. Report static gates, packaging comparison, and real client results separately; see [compatibility](../docs/compatibility.md).
 
-Project permissions are guardrails. Wrapper/compound-command interception, MCP connections, current remote account state, interactive menus, and business acceptance require target-environment checks. Recheck relevant carriers and versions when changing `CLAUDE.md`, settings, or Skills; do not derive Claude behavior from another product's results.
+Project permissions are guardrails. Wrapper/compound-command interception, MCP connections, current remote account state, interactive menus, and business acceptance require target-environment checks. Recheck relevant carriers and versions when changing `CLAUDE.md`, settings, or Skills; do not derive Claude behavior from another product's results. After changing models, run `/doctor prompt-audit` (Claude Code v2.1.283 or later) in the target session. It reports instructions written for older models, missing references and contradictions, and changes nothing until you apply its edits ([memory documentation](https://code.claude.com/docs/en/memory), checked on 2026-12-24).
 
 ## Local fallback and verification boundaries
 
