@@ -1,6 +1,6 @@
 #:schema https://developers.openai.com/codex/config-schema.json
 # 高权限配置示例。
-# 更广测试基线仍为 codex-cli 0.147.0。2026-12-18 使用 0.179.0 通过了 Schema 校验和严格加载。
+# 更广测试基线仍为 codex-cli 0.147.0。2026-12-24 使用 0.180.0 通过了 Schema 校验和严格加载。
 # 仅在你完全信任的本地工作区中使用，并先审查风险。
 
 approval_policy = "on-request"
