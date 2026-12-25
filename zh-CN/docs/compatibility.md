@@ -1,5 +1,13 @@
 # 兼容性
 
+## 2026-12-24 发布预检
+
+在 Windows 11 x64 上，本机 Codex CLI 和 npm registry 的版本均为 `0.180.0`。[该版本的 Schema](https://raw.githubusercontent.com/openai/codex/rust-v0.180.0/codex-rs/core/config.schema.json) 与[官方实时 Schema](https://developers.openai.com/codex/config-schema.json) 逐字节一致，共 303,789 字节。新快照替换了 `0.179.0` 版。该版本的 Apache-2.0 许可证与仓库副本一致。来源和 SHA-256 见[快照元数据](../../schemas/codex-config.schema.meta.json)。
+
+六份公开 TOML 示例的解析值均保持不变。运行 `pwsh ./scripts/validate-release.ps1` 后，所有示例均通过实时 Schema 校验，并由 Codex `0.180.0` 在各自隔离的临时 `CODEX_HOME` 中严格加载。
+
+新 Schema 为权限配置新增凭据文件规则，新增 OpenTelemetry 资源属性 `otel.resource_attributes`，在 `tools.image_generation` 下新增图片存储设置，并新增一项 Guardian v3 功能设置和两个功能开关，同时删除了 `features.incremental_tools_legacy_gcp`。公开示例均未设置这些字段。检查仅覆盖配置解析。
+
 <a id="codex-config-2026-12-19"></a>
 ## 2026-12-19 Codex 配置核验
 
@@ -182,9 +190,9 @@
 
 | 组件 | 已测试版本 | registry 最新核查版本 | 备注 |
 |---|---:|---:|---|
-| `@openai/codex` npm 包 | `0.147.0` | `0.179.0` | 2026-12-18 核查的 registry 最新版本、本机 CLI 与发布 Schema 一致。更广测试基线仍为 `0.147.0`。 |
+| `@openai/codex` npm 包 | `0.147.0` | `0.180.0` | 2026-12-24 核查的 registry 最新版本、本机 CLI 与发布 Schema 一致。更广测试基线仍为 `0.147.0`。 |
 
-仓库在 `schemas/` 下保存带来源和 SHA-256 元数据的 Codex `0.179.0` 配置 Schema 离线快照。`scripts/validate.ps1` 确定性使用该快照。仅发布前执行的 `scripts/validate-release.ps1` 会将其与当前官方 Schema 比较，核对已安装 CLI 版本，使用实时副本验证全部六份用户/项目示例，并从隔离的临时 `CODEX_HOME` 严格加载每份示例。
+仓库在 `schemas/` 下保存带来源和 SHA-256 元数据的 Codex `0.180.0` 配置 Schema 离线快照。`scripts/validate.ps1` 确定性使用该快照。仅发布前执行的 `scripts/validate-release.ps1` 会将其与当前官方 Schema 比较，核对已安装 CLI 版本，使用实时副本验证全部六份用户/项目示例，并从隔离的临时 `CODEX_HOME` 严格加载每份示例。
 
 独立的 2026-09-20 [双模型评估](dual-model-compatibility.md)使用 CLI `0.155.1`，请求 `gpt-5.6-sol` 与 `gpt-6-astra`，两者均为 high 推理和 high 输出详细程度。基于所提供文本的断言分别为 42/48 和 46/48，四次原生尝试均受阻。报告保留失败与限制，不证明后端模型身份或隐式路由，也不替代上述发布 Schema 或更广测试基线。
 

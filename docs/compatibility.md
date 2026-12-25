@@ -1,5 +1,13 @@
 # Compatibility
 
+## 2026-12-24 release preflight
+
+On Windows 11 x64, the installed Codex CLI and the npm registry both reported `0.180.0`. The [tagged schema](https://raw.githubusercontent.com/openai/codex/rust-v0.180.0/codex-rs/core/config.schema.json) and the [live schema](https://developers.openai.com/codex/config-schema.json) matched byte for byte (303,789 bytes). The snapshot replaces `0.179.0`. The tag's Apache-2.0 license matched the copy in the repository. See the [snapshot metadata](../schemas/codex-config.schema.meta.json) for provenance and SHA-256.
+
+All six public TOML examples retained their parsed values. `pwsh ./scripts/validate-release.ps1` validated them against the live schema and strict-loaded each with Codex `0.180.0` in a separate temporary `CODEX_HOME`.
+
+The new schema adds credential file rules to permission profiles, OpenTelemetry resource attributes under `otel.resource_attributes`, an image storage setting under `tools.image_generation`, a Guardian v3 feature setting and two feature flags. It removes `features.incremental_tools_legacy_gcp`. The examples set none of these fields. These checks cover parsing only.
+
 <a id="codex-config-2026-12-19"></a>
 ## 2026-12-19 Codex configuration checks
 
@@ -182,9 +190,9 @@ The 2026-10-05 [configuration and Skill follow-up](config-skill-tuning.md) used 
 
 | Component | Tested version | Registry latest checked | Notes |
 |---|---:|---:|---|
-| `@openai/codex` npm package | `0.147.0` | `0.179.0` | On 2026-12-18 the registry, installed CLI and release schema matched. The broader tested baseline remains `0.147.0`. |
+| `@openai/codex` npm package | `0.147.0` | `0.180.0` | On 2026-12-24 the registry, installed CLI and release schema matched. The broader tested baseline remains `0.147.0`. |
 
-The repository vendors the Codex `0.179.0` configuration schema as an offline snapshot with provenance and SHA-256 metadata under `schemas/`. `scripts/validate.ps1` uses the snapshot deterministically. The release-only `scripts/validate-release.ps1` compares it with the current official schema, checks the installed CLI version, validates all six maintained user/project examples against the live copy, and strict-loads each example from an isolated temporary `CODEX_HOME`.
+The repository vendors the Codex `0.180.0` configuration schema as an offline snapshot with provenance and SHA-256 metadata under `schemas/`. `scripts/validate.ps1` uses the snapshot deterministically. The release-only `scripts/validate-release.ps1` compares it with the current official schema, checks the installed CLI version, validates all six maintained user/project examples against the live copy, and strict-loads each example from an isolated temporary `CODEX_HOME`.
 
 The separate 2026-09-20 [dual-model evaluation](dual-model-compatibility.md) used CLI `0.155.1` and requested `gpt-5.6-sol` and `gpt-6-astra`, both with high reasoning and high verbosity. Supplied-text assertions scored 42/48 and 46/48 respectively; four native attempts were blocked. The report preserves failures and limits, does not verify backend identity or implicit routing, and does not replace the release schema or broader baseline above.
 
