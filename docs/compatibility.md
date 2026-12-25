@@ -6,7 +6,7 @@ On Windows 11 x64, the installed Codex CLI and the npm registry both reported `0
 
 All six public TOML examples retained their parsed values. `pwsh ./scripts/validate-release.ps1` validated them against the live schema and strict-loaded each with Codex `0.180.0` in a separate temporary `CODEX_HOME`.
 
-The new schema adds credential file rules to permission profiles, an image storage setting under `tools.image_generation`, a Guardian v3 feature setting and two feature flags. It removes `features.incremental_tools_legacy_gcp`. The examples set none of these fields. These checks cover parsing only.
+The new schema adds credential file rules to permission profiles, OpenTelemetry resource attributes under `otel.resource_attributes`, an image storage setting under `tools.image_generation`, a Guardian v3 feature setting and two feature flags. It removes `features.incremental_tools_legacy_gcp`. The examples set none of these fields. These checks cover parsing only.
 
 <a id="codex-config-2026-12-19"></a>
 ## 2026-12-19 Codex configuration checks

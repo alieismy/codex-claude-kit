@@ -6,7 +6,7 @@
 
 六份公开 TOML 示例的解析值均保持不变。运行 `pwsh ./scripts/validate-release.ps1` 后，所有示例均通过实时 Schema 校验，并由 Codex `0.180.0` 在各自隔离的临时 `CODEX_HOME` 中严格加载。
 
-新 Schema 为权限配置新增凭据文件规则，在 `tools.image_generation` 下新增图片存储设置，并新增一项 Guardian v3 功能设置和两个功能开关，同时删除了 `features.incremental_tools_legacy_gcp`。公开示例均未设置这些字段。检查仅覆盖配置解析。
+新 Schema 为权限配置新增凭据文件规则，新增 OpenTelemetry 资源属性 `otel.resource_attributes`，在 `tools.image_generation` 下新增图片存储设置，并新增一项 Guardian v3 功能设置和两个功能开关，同时删除了 `features.incremental_tools_legacy_gcp`。公开示例均未设置这些字段。检查仅覆盖配置解析。
 
 <a id="codex-config-2026-12-19"></a>
 ## 2026-12-19 Codex 配置核验
