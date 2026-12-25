@@ -17,7 +17,7 @@ Codex 通过 `bearer_token_env_var` 引用 Tavily token；Claude 在 Authorizati
 
 | 需求 | 优先路径 | 采用条件 |
 |---|---|---|
-| 影响决策的证据包或来源核验 | `rd-research` 责任 Skill 加最窄来源工具 | Codex 使用 `$rd-research`；Claude 本地使用 `/rd-research`，账户同步使用 `/anthropic-skills:rd-research`。简单查询留在原责任工作流。 |
+| 影响决策的证据包或来源核验 | `rd-research` 责任 Skill 加最窄来源工具 | Codex 使用 `$rd-research`；Claude 本地使用 `/rd-research`，账户同步使用 `/anthropic-skills:rd-research`（账户插件为 `/rd-research:rd-research`）。简单查询留在原责任工作流。 |
 | 库、框架或 SDK 文档 | [Context7](https://github.com/upstash/context7)或直接读官方文档 | 详细设计与实现中的版本相关 API、示例；确认目标版本。 |
 | OpenAI 产品、Codex 或 API | [OpenAI Docs MCP](https://developers.openai.com/learn/docs-mcp) | 两个客户端均可使用文档服务；服务厂商不限定调用模型厂商。 |
 | Windows、PowerShell、Azure 或 .NET | [Microsoft Learn MCP](https://learn.microsoft.com/en-us/training/support/mcp) | 对应主张优先使用微软官方资料。 |

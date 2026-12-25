@@ -17,7 +17,7 @@
 |---|---|---|
 | Codex CLI 或 IDE 扩展 | 输入 `/skills` 或 `$` 查看。用户级目录为 `$HOME/.agents/skills/`。从当前工作目录到仓库根目录的各级目录也可能有项目副本。 | `$rd-test` |
 | Claude Code 本地 | 在 `/skills` 里查看个人目录 `~/.claude/skills/` 或项目目录 `.claude/skills/` 下的入口。斜杠命令放在消息开头。 | `/rd-test` |
-| Claude Code 从 claude.ai 账户同步 | 在 `/skills` 中确认账户来源。如果本地命令重名，用带命名空间的全名。同步副本从账户端管理。 | `/anthropic-skills:rd-test` |
+| Claude Code 从 claude.ai 账户同步 | 在 `/skills` 中确认账户来源。如果本地命令重名，用带命名空间的全名。同步副本从账户端管理。 | `/anthropic-skills:rd-test`；账户插件为 `/rd-test:rd-test` |
 
 使用 ChatGPT 桌面应用时，查看 Skills 选择器，可用时输入 `@` 选择。后文示例统一采用 Codex CLI 写法。在 Claude Code 中确认入口存在后，替换开头的调用名称即可。只在 Codex 安装，不能据此推断 Claude Code、Cowork 或远程会话也已可用。详见 [OpenAI 调用与发现机制](https://learn.chatgpt.com/docs/build-skills)和 [Claude Code 来源与同名处理](https://code.claude.com/docs/en/skills)。
 

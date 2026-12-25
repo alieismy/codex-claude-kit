@@ -269,6 +269,8 @@ Claude Code 官方文档核查入口：
 
 用户随后确认没有原备份，并授权以本轮修订后的中文全局模板为准；已先备份当前文件，再更新用户级 `~/.claude/CLAUDE.md`，文件哈希与中文模板一致。这是采用新基线，不是恢复原内容；上述探针均发生在该更新之前。
 
+2026-12-25，CLI `2.1.358` 下，维护者账户中的全部 16 个 RD Skill 以账户插件形式同步。每个位于 `~/.claude/plugins/synced/<account>/rd-*`，部分目录带 `~g2` 后缀，Skill 位于 `skills/<name>/`，市场为 `My Uploads`、类型为 `account_uploads`；会话列出的名称为 `rd-*:rd-*`。`~/.claude/skills/synced/<account>/` 下没有 RD Skill。上传方式没有记录，[插件加载文档](https://code.claude.com/docs/en/plugins/loading)也未说明哪些上传会成为插件。修复打包脚本前，`-Changed` 把 16 个全部报告为缺失；修复后报告 15 个一致、`rd-writing` 有变更，与尚未上传的源码修改相符。这是单个账户的本地状态，不是上传行为的通用规则。
+
 ## Cursor（退役支持，历史证据）
 
 本节保留此前检查时的文档契约与布局，不构成当前支持或安装说明。

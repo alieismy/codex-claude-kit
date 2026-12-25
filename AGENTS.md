@@ -24,7 +24,7 @@ The root `.claude/settings.json` is maintainer-only and intentionally empty. Sou
 
 - Make the smallest coherent change and preserve unrelated content, encoding, LF line endings, terminology, numbering, and platform-specific behavior.
 - Change the authoritative English source first, then synchronize Simplified Chinese and platform adapters where the same contract applies. Semantic parity is required; byte equality is required only where the validator explicitly defines it.
-- Preserve invocation differences: Codex prompt examples use `$rd-*`; Claude Code local Skill examples use `/rd-*`, and account-synced examples use `/anthropic-skills:rd-*`; `rd-delivery` is used only when the request explicitly asks for orchestration, without requiring the Skill to be named.
+- Preserve invocation differences: Codex prompt examples use `$rd-*`; Claude Code local Skill examples use `/rd-*`, and account-synced examples use `/anthropic-skills:rd-*`, or `/rd-*:rd-*` for Skills that sync as account plugins; `rd-delivery` is used only when the request explicitly asks for orchestration, without requiring the Skill to be named.
 - Keep one authoritative source for each rule, fact, decision, or workflow. Use resolvable pointers instead of copying detailed procedures into multiple always-loaded files.
 - Use `.tmp/local/` for ignored task-local clones, downloads, logs, and probes. Do not place durable artifacts, credentials, or the only copy of evidence there.
 

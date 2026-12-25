@@ -87,6 +87,33 @@ class PackagingTests(unittest.TestCase):
         self.assertEqual(json.loads((self.output / "en/manifest.json").read_text())["archives"], [])
         self.assertEqual(sentinel.read_text(), "unmanaged")
 
+    def test_changed_mode_finds_skills_synced_as_account_plugins(self):
+        # An upload stored as a plugin syncs under plugins/synced/<account>/<name>[~g<n>]/skills/<name>/,
+        # while skills/synced/<account>/ may hold only other Skills (observed 2026-12-25).
+        config = self.root / "config"
+        (config / "skills/synced/account/pdf").mkdir(parents=True)
+        (config / "skills/synced/account/pdf/SKILL.md").write_text("---\nname: pdf\n---\n", encoding="utf-8")
+        plugins = config / "plugins/synced/account"
+        names = sorted(p.name for p in (REPO / "skills").iterdir() if p.is_dir())
+        for index, name in enumerate(names):
+            folder = plugins / (f"{name}~g2" if index % 2 else name)
+            shutil.copytree(REPO / "skills" / name, folder / "skills" / name)
+            (folder / ".claude-plugin").mkdir()
+            (folder / ".claude-plugin/plugin.json").write_text(json.dumps({"name": name}), encoding="utf-8")
+        self.env["CLAUDE_CONFIG_DIR"] = str(config)
+        result = self.invoke("-Changed")
+        self.assert_success(result)
+        self.assertIn("no archives selected", result.stdout)
+        stale = plugins / "rd-test~g3/skills/rd-test"
+        shutil.copytree(REPO / "skills/rd-test", stale)
+        with open(stale / "SKILL.md", "a", encoding="utf-8") as handle:
+            handle.write("\nStale line.\n")
+        result = self.invoke("-Changed")
+        self.assert_success(result)
+        self.assertIn("Several synced copies of rd-test", result.stdout + result.stderr)
+        manifest = json.loads((self.output / "en/manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual([(a["skill"], a["status"]) for a in manifest["archives"]], [("rd-test", "changed")])
+
     @unittest.skipUnless(os.name == "nt", "Windows delete-sharing semantics")
     def test_locked_archive_or_manifest_never_reports_success(self):
         for name in ("rd-requirement.zip", "manifest.json"):

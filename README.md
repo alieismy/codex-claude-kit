@@ -175,6 +175,7 @@ pwsh -File ./scripts/install-rd-skills.ps1 -Language en -DestinationRoot $dest -
 | Codex CLI | `$rd-test` |
 | Claude Code with local Skills | `/rd-test` |
 | Claude Code with account sync | `/anthropic-skills:rd-test` |
+| Claude Code with an account plugin | `/rd-test:rd-test` |
 
 [Teams using both clients](docs/installation.md#mixed-client-teams) can share project rules. For project Skills, Codex uses `.agents/skills/` and Claude Code uses `.claude/skills/`. See [troubleshooting](docs/user-skills-guide.md#trouble) if an entry is missing or duplicated.
 

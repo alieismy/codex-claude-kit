@@ -174,6 +174,7 @@ pwsh -File ./scripts/install-rd-skills.ps1 -Language zh-CN -DestinationRoot $des
 | Codex CLI | `$rd-test` |
 | Claude Code 本地技能 | `/rd-test` |
 | Claude Code 账户同步技能 | `/anthropic-skills:rd-test` |
+| Claude Code 账户插件 | `/rd-test:rd-test` |
 
 [同时使用两个客户端的团队](docs/installation.md#mixed-client-teams)可以共享项目规则。项目级技能在 Codex 中放入 `.agents/skills/`，在 Claude Code 中放入 `.claude/skills/`。如遇技能缺失或重复，见[排查指南](docs/user-skills-guide.md#trouble)。
 

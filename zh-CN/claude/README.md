@@ -100,7 +100,7 @@ Claude Code v2.1.277 及以上版本可直接读取 `AGENTS.md`，但默认仅�
 
 ## claude.ai Skill 上传
 
-当 RD Skills 需要随 Claude 账户出现在 claude.ai 对话、Cowork 和 Claude Code 中，而不是按项目安装时，使用这一路径。上传的 Skill 保存在账户中；以同一账户登录的 Claude Code 会把它们下载到 `~/.claude/skills/synced/`，名称为 `anthropic-skills:rd-*`（[Claude Code skills 文档](https://code.claude.com/docs/en/skills)，2026-10-09 核查）。
+当 RD Skills 需要随 Claude 账户出现在 claude.ai 对话、Cowork 和 Claude Code 中，而不是按项目安装时，使用这一路径。上传的 Skill 保存在账户中；以同一账户登录的 Claude Code 会把它们下载到 `~/.claude/skills/synced/`，名称为 `anthropic-skills:rd-*`（[Claude Code skills 文档](https://code.claude.com/docs/en/skills)，2026-10-09 核查）。claude.ai 以插件形式保存的上传会同步到 `~/.claude/plugins/synced/`，调用名为 `/rd-*:rd-*`，例如 `/rd-test:rd-test`（[插件加载文档](https://code.claude.com/docs/en/plugins/loading)，2026-12-25 核查）。文档未说明哪些上传会成为插件，请以 `/skills` 列出的全名为准。
 
 ```powershell
 pwsh -File ./scripts/package-claude-ai-skills.ps1 -Language zh-CN            # 全部 16 个压缩包
@@ -110,15 +110,15 @@ pwsh -File ./scripts/package-claude-ai-skills.ps1 -Language zh-CN -Changed   # �
 - 脚本从所选语言的权威源 `skills/` 或 `zh-CN/skills/` 打包 15 个专业 Skill 与显式编排 Skill `rd-delivery`，输出至 `.tmp/local/claude-ai-skills/<language>/rd-*.zip`。每个被选中 Skill 一个包，顶层为 Skill 目录，打包排除仓库评测与 Codex 元数据。`manifest.json` 记录源提交和压缩包哈希。[Claude ZIP 结构要求](https://claude.com/docs/skills/how-to#package-your-skill)
 - 源目录存在未提交改动时脚本拒绝打包，使每次上传都能对应到提交；试验性打包可加 `-AllowDirty`，但仍必须能够解析源提交。该参数允许未提交的内容改动，不允许无效或尚无提交的 `HEAD`。
 - 输出须与两棵权威语言源和只读同步输入相互分离。脚本拒绝链接输出路径，先使旧 manifest 失效，再清理当前托管压缩包。旧 `rd-review.zip` 或 `rd-functional-test.zip` 会触发警告，文件原样保留以便回退。只使用新 `manifest.json` 列出的文件。若清理失败，解决报告的文件冲突后重新运行，再使用新的上传文件。
-- `-Changed` 将运行时载荷与 Claude Code 最近同步的副本比较。请以目标账户登录并启用 Skill 同步。元数据的 `name` 和 `description` 按取值比较，其余内容逐字节比较。存在多个同步账户目录时用 `-SyncedRoot` 指定。所选同步根存在旧 `rd-review` 或 `rd-functional-test` 时会收到警告。账户变更须在 claude.ai 上处理。
+- `-Changed` 将运行时载荷与 Claude Code 最近同步到 `~/.claude/skills/synced/` 和 `~/.claude/plugins/synced/` 的副本比较。请以目标账户登录并启用 Skill 同步。元数据的 `name` 和 `description` 按取值比较，其余内容逐字节比较。同一 Skill 有多个同步副本时，只有全部一致才算一致。存在多个同步账户时，用 `-SyncedRoot` 指定任一目录树下的一个账户目录。所选同步根存在旧 `rd-review` 或 `rd-functional-test` 时会收到警告。账户变更须在 claude.ai 上处理。
 - 打开 [claude.ai 的个人 Skills 页面](https://claude.ai/customize/skills/yours)。桌面版可进入 **Customize > Skills**，如侧栏显示 **Plugins** 则从该入口进入。选择 **Add > Upload skill**，若 **Add** 中未显示 **Upload skill**，选择 **Upload plugin**。添加 ZIP，页面如显示 **Upload** 按钮则点击完成上传。启用上传的 Skill，并确认该名称在账户中对应预定版本。[Claude 上传指引](https://claude.com/docs/skills/how-to#upload-the-skill)
-- 每个环境只保留一个来源。项目 `.claude/skills/rd-*` 或个人 `~/.claude/skills/rd-*` 副本不会隐藏同步副本：两者都会加载，本地副本占用 `/rd-*`，同步副本仍可通过 `/anthropic-skills:rd-*` 使用。使用上传的 Skill 时，项目规则配方保持不复制 Skills，也不另行默认安装本地 fallback 副本。
+- 每个环境只保留一个来源。项目 `.claude/skills/rd-*` 或个人 `~/.claude/skills/rd-*` 副本不会隐藏同步副本：两者都会加载，本地副本占用 `/rd-*`，同步副本仍可通过 `/anthropic-skills:rd-*` 使用，插件副本为 `/rd-*:rd-*`。使用上传的 Skill 时，项目规则配方保持不复制 Skills，也不另行默认安装本地 fallback 副本。
 
 ### 迁移账户中的旧名称
 
 1. 打包前保留旧发布 ZIP 或源修订，以及账户中的自定义改动。打包当前套件并上传所需的新 Skill。文档评审用 `rd-doc-review`，差异评审用 `rd-code-review`。
 2. 在目标账户的 Skill 列表中启用新名称，确认替代项可用后分别关闭旧条目（`rd-review` → `rd-doc-review`、`rd-functional-test` → `rd-test`）。保留已关闭的旧条目以便回退。以账户为同步源进行变更。[Claude Code 账户同步](https://code.claude.com/docs/en/skills#skills-synced-from-claudeai)
-3. 等待 Claude Code 同步后，在 `/skills` 的 **claude.ai sync** 分组确认名称。用一个小文档试运行 `/anthropic-skills:rd-doc-review`，用一个小 diff 试运行 `/anthropic-skills:rd-code-review`，再用 `/anthropic-skills:rd-test` 编写一份单元测试计划。更新使用旧名称的保存提示词及账户指令。同步后用 `-Changed` 对比本地下载副本，并在 claude.ai 另行确认生效集合。明确安装过的本地副本仍按本地流程迁移。
+3. 等待 Claude Code 同步后，在 `/skills` 中确认名称；账户 Skill 列在 **claude.ai sync** 分组。用一个小文档试运行 `/anthropic-skills:rd-doc-review`，用一个小 diff 试运行 `/anthropic-skills:rd-code-review`，再用 `/anthropic-skills:rd-test` 编写一份单元测试计划。插件副本使用 `/rd-doc-review:rd-doc-review` 等对应名称。更新使用旧名称的保存提示词及账户指令。同步后用 `-Changed` 对比本地下载副本，并在 claude.ai 另行确认生效集合。明确安装过的本地副本仍按本地流程迁移。
 4. 需要回退时重新启用保留的旧条目，或上传另存的旧包，只关闭本次要回退的新条目，并恢复对应的提示词和规则。同步后再次检查账户与客户端发现到的名称。本地目录按[本地迁移步骤](../docs/installation.md#migrate-from-rd-review)处理。
 
 ## 支持与验证范围
@@ -129,4 +129,4 @@ pwsh -File ./scripts/package-claude-ai-skills.ps1 -Language zh-CN -Changed   # �
 
 ## 本地 fallback 与验证边界
 
-账户上传适用于 Claude 桌面/聊天与登录同一账户的 Claude Code；本地项目/团队或不采用账号 Skill 的环境仍可从 `zh-CN/skills/` 安装到 `.claude/skills/` 或 `~/.claude/skills/`，见[可选安装](../docs/installation.md#optional-projectteam-and-claude-code-local-fallback)。默认调用账户全名 `/anthropic-skills:rd-*`；明确采用本地 fallback 时才使用 `/rd-*`。同步缓存只作只读比较目标，不编辑、不打包为源。目录迁移没有上传账户或修改用户安装，也没有完成全部客户端验收。
+账户上传适用于 Claude 桌面/聊天与登录同一账户的 Claude Code；本地项目/团队或不采用账号 Skill 的环境仍可从 `zh-CN/skills/` 安装到 `.claude/skills/` 或 `~/.claude/skills/`，见[可选安装](../docs/installation.md#optional-projectteam-and-claude-code-local-fallback)。默认调用账户全名 `/anthropic-skills:rd-*`，插件副本为 `/rd-*:rd-*`；明确采用本地 fallback 时才使用 `/rd-*`。同步缓存只作只读比较目标，不编辑、不打包为源。目录迁移没有上传账户或修改用户安装，也没有完成全部客户端验收。

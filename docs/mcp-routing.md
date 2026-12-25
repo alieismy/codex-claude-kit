@@ -17,7 +17,7 @@ Codex references its Tavily token through `bearer_token_env_var`; Claude referen
 
 | Need | Preferred route | Adoption criterion |
 |---|---|---|
-| Decision-critical evidence package or source validation | The responsible `rd-research` Skill plus the narrowest source tool | Codex `$rd-research`; Claude local `/rd-research` or account-synced `/anthropic-skills:rd-research`. A simple lookup stays within its owning workflow. |
+| Decision-critical evidence package or source validation | The responsible `rd-research` Skill plus the narrowest source tool | Codex `$rd-research`; Claude local `/rd-research`, or account-synced `/anthropic-skills:rd-research` (`/rd-research:rd-research` as an account plugin). A simple lookup stays within its owning workflow. |
 | Library, framework, or SDK documentation | [Context7](https://github.com/upstash/context7) or the official documentation directly | Useful for version-specific APIs and examples during detailed design or implementation. Confirm the requested version. |
 | OpenAI products, Codex, or OpenAI API | [OpenAI Docs MCP](https://developers.openai.com/learn/docs-mcp) | A documentation service can be used from either client; the service vendor does not restrict the model vendor. |
 | Windows, PowerShell, Azure, or .NET | [Microsoft Learn MCP](https://learn.microsoft.com/en-us/training/support/mcp) | Prefer official Microsoft material for relevant claims. |

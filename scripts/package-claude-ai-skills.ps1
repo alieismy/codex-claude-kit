@@ -156,23 +156,46 @@ function Test-SameManifest {
     return $true
 }
 
-function Resolve-SyncedRoot {
+# An upload syncs as an account Skill under skills/synced/<account>/ or, when claude.ai stores it as a plugin,
+# under plugins/synced/<account>/. Both trees use the same account directory name (observed 2026-12-25).
+function Resolve-SyncedRoots {
     $configDir = if ($env:CLAUDE_CONFIG_DIR) {
         $env:CLAUDE_CONFIG_DIR
     }
     else {
         Join-Path ([Environment]::GetFolderPath("UserProfile")) ".claude"
     }
-    $syncedParent = Join-Path $configDir "skills/synced"
-    $buckets = @(Get-ChildItem -LiteralPath $syncedParent -Directory -ErrorAction SilentlyContinue |
-        Where-Object { -not $_.Name.StartsWith(".") })
+    $syncedParents = @("skills/synced", "plugins/synced") | ForEach-Object { Join-Path $configDir $_ }
+    $buckets = @(foreach ($parent in $syncedParents) {
+            Get-ChildItem -LiteralPath $parent -Directory -ErrorAction SilentlyContinue |
+                Where-Object { -not $_.Name.StartsWith(".") }
+        })
     if ($buckets.Count -eq 0) {
-        throw "No claude.ai-synced Skills found under $syncedParent. Sign in to Claude Code with your Claude account and keep skill sync on, or omit -Changed to package every Skill."
+        throw "No claude.ai-synced Skills or plugins found under $($syncedParents -join ' or '). Sign in to Claude Code with your Claude account and keep skill sync on, or omit -Changed to package every Skill."
     }
-    if ($buckets.Count -gt 1) {
-        throw "Several synced Skill sets exist under $syncedParent; pass -SyncedRoot with the one for the target account: $($buckets.FullName -join ', ')"
+    if (@($buckets.Name | Sort-Object -Unique).Count -gt 1) {
+        throw "Synced copies for several accounts exist; pass -SyncedRoot with the directory for the target account: $($buckets.FullName -join ', ')"
     }
-    return $buckets[0].FullName
+    return $buckets.FullName
+}
+
+# A Skill copy is <root>/<name>/. A plugin copy keeps its Skill at <root>/<name>[~g<n>]/skills/<name>/.
+function Get-SyncedCopies {
+    param([string[]]$Roots, [string]$Name)
+    foreach ($root in $Roots) {
+        foreach ($entry in Get-ChildItem -LiteralPath $root -Directory -ErrorAction SilentlyContinue) {
+            if ($entry.Name -cne $Name -and $entry.Name -cnotmatch "^$([regex]::Escape($Name))~g\d+$") {
+                continue
+            }
+            $pluginSkill = Join-Path $entry.FullName "skills/$Name"
+            if (Test-Path -LiteralPath $pluginSkill -PathType Container) {
+                $pluginSkill
+            }
+            elseif ($entry.Name -ceq $Name) {
+                $entry.FullName
+            }
+        }
+    }
 }
 
 foreach ($name in $skillNames) {
@@ -201,12 +224,14 @@ if ($dirty.Count -gt 0 -and -not $AllowDirty) {
 
 $selected = [System.Collections.Generic.List[object]]::new()
 $retiredSkills = [ordered]@{ 'rd-review' = 'rd-doc-review'; 'rd-functional-test' = 'rd-test' }
-$syncedPath = $null
+$syncedPaths = @()
 if ($Changed) {
-    $syncedPath = if ($SyncedRoot) { (Resolve-Path -LiteralPath $SyncedRoot).Path } else { Resolve-SyncedRoot }
-    Assert-OutputSeparateFrom $syncedPath
+    $syncedPaths = @(if ($SyncedRoot) { (Resolve-Path -LiteralPath $SyncedRoot).Path } else { Resolve-SyncedRoots })
+    foreach ($path in $syncedPaths) {
+        Assert-OutputSeparateFrom $path
+    }
     foreach ($old in $retiredSkills.Keys) {
-        if (Test-Path -LiteralPath (Join-Path $syncedPath $old)) {
+        if (@(Get-SyncedCopies -Roots $syncedPaths -Name $old).Count -gt 0) {
             Write-Warning "Legacy $old found in the local sync. Verify $($retiredSkills[$old]) and retire the old Skill in the account separately. Never edit synced copies."
         }
     }
@@ -215,11 +240,14 @@ foreach ($name in $skillNames) {
     $payload = Get-PayloadManifest -Root (Join-Path $sourceRoot $name)
     $status = "packaged"
     if ($Changed) {
-        $syncedSkill = Join-Path $syncedPath $name
-        $status = if (-not (Test-Path -LiteralPath $syncedSkill -PathType Container)) {
+        $copies = @(Get-SyncedCopies -Roots $syncedPaths -Name $name)
+        if ($copies.Count -gt 1) {
+            Write-Warning "Several synced copies of $name exist; it counts as current only when every copy matches: $($copies -join ', ')"
+        }
+        $status = if ($copies.Count -eq 0) {
             "missing"
         }
-        elseif (Test-SameManifest -Expected $payload -Actual (Get-PayloadManifest -Root $syncedSkill)) {
+        elseif (@($copies | Where-Object { -not (Test-SameManifest -Expected $payload -Actual (Get-PayloadManifest -Root $_)) }).Count -eq 0) {
             "current"
         }
         else {

@@ -4,7 +4,7 @@
 >
 > Skills are matched through the `/rd-*` prefix. Choose the Skill that owns the requested deliverable. These templates cover requirements and design, implementation, independent review, and software testing. Deployment and release operations require their own workflow and authorization.
 >
-> The commands below use Claude Code local Skill names. For Claude Code account-synced Skills, replace each `/rd-*` invocation with `/anthropic-skills:rd-*` before pasting; do not install a second local copy just to preserve the shorter name.
+> The commands below use Claude Code local Skill names. For Claude Code account-synced Skills, replace each `/rd-*` invocation with `/anthropic-skills:rd-*`, or with `/rd-*:rd-*` when they sync as account plugins, before pasting; do not install a second local copy just to preserve the shorter name.
 
 ---
 

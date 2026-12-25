@@ -264,6 +264,8 @@ A prior installation probe inadvertently executed a user-level copy from a combi
 
 The user subsequently confirmed that no original backup exists and authorized the revised Chinese global template as the new baseline. The current personal file was backed up before updating `~/.claude/CLAUDE.md`, and its hash matches the revised template. This adopts a new baseline rather than restoring unknown original content; the probes above precede this update.
 
+On 2026-12-25, with CLI `2.1.358`, all sixteen RD Skills in the maintainer's account had synced as account plugins. Each sat under `~/.claude/plugins/synced/<account>/rd-*`, some with a `~g2` folder suffix, with its Skill at `skills/<name>/` and a `My Uploads` marketplace of kind `account_uploads`; the session listed them as `rd-*:rd-*`. `~/.claude/skills/synced/<account>/` held no RD Skill. How they were uploaded was not recorded, and the [plugin loading documentation](https://code.claude.com/docs/en/plugins/loading) does not say which uploads become plugins. Before the packager fix, `-Changed` reported all sixteen as missing. Afterwards it reported fifteen current and `rd-writing` changed, which matched source edits not yet uploaded. This is one account's local state, not a general rule for uploads.
+
 ## Cursor (retired support; historical evidence)
 
 This section preserves the earlier checked documentation contracts and layouts; it is not a current support or installation guide.

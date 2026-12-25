@@ -17,7 +17,7 @@ A user-level Skill can be available across projects. Its `SKILL.md` describes wh
 |---|---|---|
 | Codex CLI or IDE extension | Run `/skills` or type `$`. User Skills live in `$HOME/.agents/skills/`. Project copies can appear from the working directory up to the repository root. | `$rd-test` |
 | Claude Code, local | Look in `/skills` for a personal `~/.claude/skills/` or project `.claude/skills/` entry. Put the slash command first. | `/rd-test` |
-| Claude Code, synced from claude.ai | Check `/skills` for the account source. Use the full name when a local command shares the short name. Manage synced copies at the account source. | `/anthropic-skills:rd-test` |
+| Claude Code, synced from claude.ai | Check `/skills` for the account source. Use the full name when a local command shares the short name. Manage synced copies at the account source. | `/anthropic-skills:rd-test`; as an account plugin, `/rd-test:rd-test` |
 
 For the ChatGPT desktop app, check the Skills selector and use `@` where available. The examples below use Codex CLI notation. In Claude Code, replace the first token only after confirming the Skill is present there. A Codex installation alone gives no assurance about Claude Code, Cowork or a remote session. See [OpenAI invocation and discovery](https://learn.chatgpt.com/docs/build-skills) and [Claude Code locations and name collisions](https://code.claude.com/docs/en/skills).
 

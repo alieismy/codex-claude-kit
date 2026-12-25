@@ -4,7 +4,7 @@
 >
 > Skill 通过 `/rd-*` 前缀匹配。按所需交付物选择 Skill。模板覆盖需求与设计、代码实现、独立评审和软件测试。部署与发布各有自己的工作流和授权要求。
 >
-> 下方命令使用 Claude Code 本地 Skill 名称。Claude Code 使用账户同步 Skills 时，粘贴前请将每处 `/rd-*` 调用替换为 `/anthropic-skills:rd-*`；不要仅为保留较短名称再安装一份本地副本。
+> 下方命令使用 Claude Code 本地 Skill 名称。Claude Code 使用账户同步 Skills 时，粘贴前请将每处 `/rd-*` 调用替换为 `/anthropic-skills:rd-*`，以账户插件形式同步时替换为 `/rd-*:rd-*`；不要仅为保留较短名称再安装一份本地副本。
 
 ---
 
