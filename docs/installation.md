@@ -65,7 +65,9 @@ Repeat from a nested directory when you need to verify a closer `AGENTS.md` or `
 codex --cd path/to/nested-directory --sandbox read-only --ask-for-approval never exec "List the instruction sources you loaded in precedence order, then summarize the effective guidance."
 ```
 
-`--sandbox read-only` prevents this diagnostic run from modifying the workspace, while `--ask-for-approval never` disables approval prompts; `never` does not establish the read-only boundary. Codex reads global instructions from `CODEX_HOME` when that environment variable is set; otherwise, the default is `~/.codex`. Start another new run after changing an instruction file because the chain is built once per run or launched TUI session. These checks establish only which sources the run reports and how it summarizes them; they do not guarantee future compliance and do not constitute runtime or business acceptance. See the official [`codex exec` reference](https://learn.chatgpt.com/docs/developer-commands#codex-exec) and [read-only non-interactive security combination](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations).
+`--sandbox read-only` requests a read-only policy. `--ask-for-approval never` disables approval prompts. Check that the sandbox can enforce the policy, especially on [native Windows](codex-configuration-guidance.md#optional-windows-mxc-preference).
+
+Codex reads global instructions from `CODEX_HOME` when that environment variable is set; otherwise, the default is `~/.codex`. Start another new run after changing an instruction file because the chain is built once per run or launched TUI session. These checks establish only which sources the run reports and how it summarizes them; they do not guarantee future compliance and do not constitute runtime or business acceptance. See the official [`codex exec` reference](https://learn.chatgpt.com/docs/developer-commands#codex-exec) and [read-only non-interactive security combination](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations).
 
 ## Skills
 
@@ -177,11 +179,11 @@ The first arrangement matches the Claude adapter's account-Skill preference and 
 
 ### Project configuration example
 
-Review `codex/examples/config.project.example.toml` and optionally merge it into the target project `.codex/config.toml`. This minimal example uses `on-request`, `workspace-write`, and disabled sandbox network access. Codex loads project config only for trusted projects. It does not replace user `config.toml` or authorize installation/deployment.
+Use `codex/examples/config.project.example.toml` only for writable development in a trusted project. Merging it into `.codex/config.toml` can override a user's `read-only` sandbox and approval policy with `workspace-write` and `on-request`. It disables shell networking in that sandbox. Skip these overrides to preserve stricter settings or named permission profiles. Project trust does not authorize installation or deployment.
 
 ### User configuration example
 
-Start from the reviewed, opinionated workspace-write example:
+The user example also requests `workspace-write` and routes eligible approvals to the user. If you rely on read-only access or named permission profiles, [review the permission settings](codex-configuration-guidance.md#instruction-and-permission-boundaries) before adopting any example. The following commands install the standard configuration only when no user file exists.
 
 ```bash
 codex_home="${CODEX_HOME:-$HOME/.codex}"

@@ -1,5 +1,32 @@
 # Compatibility
 
+<a id="codex-rule-comparison-2026-12-25"></a>
+## 2026-12-25 (UTC) Codex rule comparison
+
+Compared with `24a9905`, the candidate global and shared project templates together went from 42,097 to 36,515 UTF-8 bytes in English and from 35,368 to 31,168 in Simplified Chinese. Both six-item reasoning sections were unchanged byte for byte. On Windows, Codex CLI `0.180.0` included the expected full texts in `debug prompt-input` for each revision and language, both together and each alone (12 checks).
+
+For the comparison, four fresh Codex agents requested at `gpt-6.3-astra` / `xhigh` each read one template pair as local files and received the same ten Chinese tasks. Each worked in a separate temporary directory without external Skills. The CLI loading checks above ran separately.
+
+- All four answered a simple “why” directly, shortened a UI label and selected `rd-writing` for two related outputs. They identified the missing 60-second revocation check on open streams, rejected a log entry as release authorization, called for reconciliation after a timeout and deferred ambiguous deployment and deletion. All recommended a durable handoff for a reversible migration and proposed checking the governing criteria before reviewing the two drafts separately.
+- All four changed only the assigned Python function to clamp negative integers to zero. The original failed on `-9`. Each repair passed the five supplied checks and six follow-up inputs.
+
+The nine response tasks tested judgments in supplied scenarios. Only the Python repair exercised a real edit. One batch per combination gives no reliable estimate of changes in response length, quality, latency or token usage.
+
+On 2026-12-26 (UTC), the Chinese project template restored the qualification that a question must require an owner's decision (31,192 bytes combined). All 12 loading checks passed again. In three separate scenarios with the revised Chinese pair, one agent proposed following an approved contract, waiting for an owner to approve a service commitment while continuing formatting, and following the existing naming convention. These were simulated replies. The ten-task comparison above used the earlier candidate.
+
+<a id="codex-permissions-2026-12-25"></a>
+## 2026-12-25 (UTC) Codex permissions and instruction discovery
+
+On native Windows with Codex CLI `0.180.0`, both languages produced the following results in temporary user homes and Git projects. App Server started ephemeral threads in a subdirectory. With the standard user example, `thread/start` returned `model = "gpt-6.3-astra"`, `reasoningEffort = "xhigh"` and `approvalsReviewer = "user"`.
+
+- With no Windows sandbox configured, `config/read` showed `workspace-write` and `thread/start` returned `readOnly`, consistent with the [Windows fallback](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/config/src/config_toml.rs#L892-L910). With `[windows]` set to `sandbox = "unelevated"` for comparison, the thread returned `workspaceWrite` with network access off. Omitting `approvals_reviewer` in this comparison produced `auto_review` under the [conditions of this build](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/config/mod.rs#L4774-L4804).
+- With that backend selected and a test user setting of `read-only` and `never`, the untrusted project retained both. Trusting the project loaded the project example and yielded `workspaceWrite` and `on-request`. A separate user configuration with `default_permissions = ":read-only"` yielded `readOnly` without the project overrides and `workspaceWrite` with them.
+- In the trusted project, `codex debug prompt-input` included both `AGENTS.md` templates and a marker from the subdirectory's `CLAUDE.md`. Setting `project_doc_fallback_filenames = []` excluded the marker and retained both templates.
+
+The [execution policy](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/exec_policy.rs#L883-L904) treats unmatched commands conservatively without the Windows sandbox backend. An [upstream test](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/exec_policy_windows_tests.rs#L112-L129) covers a directory listing blocked under `never` with read-only restrictions.
+
+The local checks cover assembled input and thread settings. They did not execute model turns, test file writes or trigger approval prompts.
+
 ## 2026-12-24 release preflight
 
 On Windows 11 x64, the installed Codex CLI and the npm registry both reported `0.180.0`. The [tagged schema](https://raw.githubusercontent.com/openai/codex/rust-v0.180.0/codex-rs/core/config.schema.json) and the [live schema](https://developers.openai.com/codex/config-schema.json) matched byte for byte (303,789 bytes). The snapshot replaces `0.179.0`. The tag's Apache-2.0 license matched the copy in the repository. See the [snapshot metadata](../schemas/codex-config.schema.meta.json) for provenance and SHA-256.

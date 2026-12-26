@@ -991,6 +991,41 @@ try {
         Set-LfText -Path $mcpPath -Content (($mcp | ConvertTo-Json -Depth 10) + "`n")
     }
 
+    # Mutate both languages identically so mirror comparison cannot catch the drift.
+    $permissionDiagnostics = foreach ($prefix in @("", "zh-CN/")) {
+        $file = "${prefix}codex/examples/config.example.toml"
+        foreach ($contract in @(
+            "approval_policy must be 'on-request'",
+            "approvals_reviewer must be 'user'",
+            "sandbox_mode must be 'workspace-write'",
+            "sandbox_workspace_write.network_access must be False",
+            "mcp_servers.playwright.enabled must be False",
+            "mcp_servers.chrome-devtools.enabled must be False",
+            "mcp_servers.fixture_new.enabled must be False"
+        )) {
+            [regex]::Escape(" - ${file}: required contract $contract")
+        }
+    }
+    Invoke-NegativeCase -Name "codex-standard-permissions" -ExpectedPattern $permissionDiagnostics -Mutate {
+        param($caseRoot)
+
+        foreach ($prefix in @("", "zh-CN/")) {
+            $path = Join-Path $caseRoot "${prefix}codex/examples/config.example.toml"
+            $content = Get-Content -LiteralPath $path -Raw
+            $content = $content.Replace('approval_policy = "on-request"', 'approval_policy = "never"')
+            $content = $content.Replace('approvals_reviewer = "user"', 'approvals_reviewer = "auto_review"')
+            $content = $content.Replace('sandbox_mode = "workspace-write"', 'sandbox_mode = "read-only"')
+            $content = $content.Replace('network_access = false', 'network_access = true')
+            $playwright = 'args = ["-y", "@playwright/mcp"]'
+            $devtools = 'args = ["-y", "chrome-devtools-mcp"]'
+            $content = $content.Replace("$playwright`nenabled = false", "$playwright`nenabled = true")
+            $content = $content.Replace("$devtools`nenabled = false", $devtools)
+            # A new server must also be disabled, even if it is absent from today's examples.
+            $content += "`n[mcp_servers.fixture_new]`ncommand = `"fixture-mcp`"`n"
+            Set-LfText -Path $path -Content $content
+        }
+    }
+
     Invoke-NegativeCase -Name "recommended-codex-models-and-mcp" -ExpectedPattern @(
         "required contract model must be 'gpt-6.3-astra'",
         "required contract model_reasoning_effort must be 'xhigh'",

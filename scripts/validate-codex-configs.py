@@ -194,6 +194,10 @@ def main() -> int:
         (("model",), "gpt-6.3-astra"),
         (("model_reasoning_effort",), "xhigh"),
         (("plan_mode_reasoning_effort",), "high"),
+        (("approval_policy",), "on-request"),
+        (("approvals_reviewer",), "user"),
+        (("sandbox_mode",), "workspace-write"),
+        (("sandbox_workspace_write", "network_access"), False),
         (("agents", "enabled"), True),
         (("agents", "max_concurrent_threads_per_session"), 2),
         (("agents", "default_subagent_model"), "gpt-6.2-sol"),
@@ -203,11 +207,9 @@ def main() -> int:
         (("shell_environment_policy", "ignore_default_excludes"), False),
         (("features", "memories"), True),
         (("mcp_servers", "deepwiki", "url"), "https://mcp.deepwiki.com/mcp"),
-        (("mcp_servers", "deepwiki", "enabled"), False),
         (("mcp_servers", "deepwiki", "enabled_tools"), ["read_wiki_structure", "read_wiki_contents", "ask_wiki_question"]),
         (("mcp_servers", "tavily", "url"), "https://mcp.tavily.com/mcp"),
         (("mcp_servers", "tavily", "bearer_token_env_var"), "TAVILY_API_KEY"),
-        (("mcp_servers", "tavily", "enabled"), False),
         (("mcp_servers", "tavily", "tool_timeout_sec"), 120),
         (("mcp_servers", "tavily", "enabled_tools"), ["tavily_search", "tavily_extract"]),
     )
@@ -215,7 +217,13 @@ def main() -> int:
         document = documents.get(relative_path)
         if document is None:
             continue
-        for key_path, expected in expected_contract:
+        # Every example server, including future additions, must opt out explicitly.
+        servers = document.get("mcp_servers")
+        server_contract = (
+            tuple((("mcp_servers", name, "enabled"), False) for name in servers)
+            if isinstance(servers, dict) else ()
+        )
+        for key_path, expected in expected_contract + server_contract:
             current: Any = document
             try:
                 for key in key_path:

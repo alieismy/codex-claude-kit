@@ -1,4 +1,6 @@
-# Optional project overrides. Merge into a trusted project's .codex/config.toml.
+# Optional settings for a trusted project's .codex/config.toml request workspace write access.
+# These can override user-level read-only and approval settings. Skip this
+# example to retain those settings or when using named permission profiles.
 # Preserve user-level model, provider, MCP, and Skill choices unless this project
 # has a reviewed reason to override them. This file does not install rules or Skills.
 approval_policy = "on-request"

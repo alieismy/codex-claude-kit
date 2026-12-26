@@ -1,4 +1,6 @@
-# 可选的项目覆盖配置；合并到可信项目的 .codex/config.toml。
+# 受信任项目的可选开发配置，合并到 .codex/config.toml 后请求工作区写权限。
+# 这些设置可能覆盖用户级只读限制和审批策略。若要保留这些设置或使用
+# 命名权限配置，请跳过此示例。
 # 除非项目有经过审查的覆盖理由，否则保留用户级模型、provider、MCP 和 Skill 选择。
 # 本文件不安装规则或 Skills。
 approval_policy = "on-request"

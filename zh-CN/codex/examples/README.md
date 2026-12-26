@@ -5,8 +5,8 @@
 | 源文件 | 类型 | 安装目标／用法 |
 |---|---|---|
 | [config.example.toml](config.example.toml) | 用户配置起点 | 审查后合并到 `$CODEX_HOME/config.toml`，默认 `~/.codex/config.toml` |
-| [config.project.example.toml](config.project.example.toml) | 最小项目覆盖 | 合并到受信任项目的 `.codex/config.toml`，保留用户模型与 MCP 选择 |
-| [config.full-access.example.toml](config.full-access.example.toml) | 可选权限 profile 片段 | 仅当目标不存在时复制到 `$CODEX_HOME/full-access.config.toml`，然后以 `codex --profile full-access` 选用 |
+| [config.project.example.toml](config.project.example.toml) | 可选的工作区可写开发配置 | 仅在受信任项目中按需合并到 `.codex/config.toml`。保留用户的模型与 MCP 选择，但可能覆盖用户级只读限制和审批策略 |
+| [config.full-access.example.toml](config.full-access.example.toml) | 可选配置档片段 | 仅当目标不存在时复制到 `$CODEX_HOME/full-access.config.toml`，然后以 `codex --profile full-access` 选用 |
 | [PROMPTS.md](PROMPTS.md) | 任务提示词 | 替换占位内容后粘贴到 Codex 会话 |
 
 已有目标文件应先备份再合并，不用示例覆盖正常工作的配置。full-access 片段不能替代用户主配置。Profile 使用独立的 `<name>.config.toml` 文件；项目配置与 CLI 覆盖可能优先，因此使用前需检查实际权限。停止选择 profile 即停止应用其覆盖，但不会撤销已经执行的操作。广泛文件系统访问只适用于明确受信任的工作区。参见[官方配置优先级](https://learn.chatgpt.com/docs/config-file/config-basic#configuration-precedence)。
@@ -15,7 +15,9 @@
 
 面向研究与设计任务，示例为主代理选择 `gpt-6.3-astra` 和 `xhigh` 推理强度，Plan 模式使用 `high`。子代理默认采用 `gpt-6.2-sol` 和 `high`，主线程之外最多同时打开两个子线程。使用前请确认[模型访问权限](https://learn.chatgpt.com/docs/models)。继承完整对话历史的子代理可能沿用父代理的模型和推理强度，详见[如何核对子代理的继承设置](../../docs/codex-configuration-guidance.md#核对子代理的继承设置)。
 
-普通配置保留 `on-request`、`workspace-write` 和关闭沙箱 shell 网络访问。内置实时检索与 MCP 是独立能力。角色描述是任务指导，子代理继承父任务当前轮次的权限；仅选择默认子代理模型无需新增角色文件。
+标准配置采用 `approval_policy = "on-request"`，通过 `approvals_reviewer = "user"` 将符合条件的请求交给用户审核。示例请求 `workspace-write`，并禁用该沙箱内的 shell 命令联网。内置实时检索与 MCP 是独立能力。使用前请[核对实际权限](../../docs/codex-configuration-guidance.md#指令与权限边界)，尤其是在 Windows 上或使用命名权限配置时。
+
+角色描述是任务指导，子代理继承父任务当前轮次的权限。仅选择默认子代理模型无需新增角色文件。
 
 Memories 继续启用。记忆模型、Windows MXC、服务层级和恢复方式在配置指导中作为可选项说明，不把个人环境全部复制进示例。
 
