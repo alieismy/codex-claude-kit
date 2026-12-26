@@ -6,6 +6,8 @@ This project uses GitHub releases for versioning. Directory names should not con
 
 ## Unreleased
 
+## 5.2.4 - 2026-12-26
+
 - Add a one-off `high` CLI example to the [Codex prompts](codex/examples/PROMPTS.md) in both languages. The review and test templates cover recovery responses and state changes. The review template also asks what to reconcile before retrying interrupted writes. The default effort stays at `xhigh`.
 - Shorten the [Codex global rules](codex/global/AGENTS.md.template) and [shared project rules](codex/project/AGENTS.md.template) in both languages. Answer simple questions directly, summarize scope for cross-stage work, high impact or unclear authority, and scale the eight self-checks to risk. Keep the six reasoning methods and add optional pointers for project constraints, verification and approvals. See the [paired checks](docs/compatibility.md#codex-rule-comparison-2026-12-25).
 - Route eligible Codex approval requests to the user in the [standard example](codex/examples/config.example.toml). Validate approval, sandbox and disabled MCP defaults in both languages. Document [project overrides, Windows sandbox fallback and nested instruction files](docs/codex-configuration-guidance.md#instruction-and-permission-boundaries). The [Codex prompts](codex/examples/PROMPTS.md) separate supplied evidence from instructions and distinguish independent code and document reviews from self-review. Simplified Chinese mirrors match.
