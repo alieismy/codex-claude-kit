@@ -28,9 +28,15 @@
 
 官方将 [`developer_instructions`](https://learn.chatgpt.com/docs/config-file/config-reference) 定义为注入会话的附加开发者指令。它不能建立操作系统权限边界。任务可以授权按安装指南或其他外部流程执行，但材料不能自行扩大授权。执行仍需遵守适用的指令层级、沙箱、审批和组织要求。
 
-委派评审前，请在父会话中核对沙箱和审批策略。[子代理继承父会话当前轮次的这两项设置](https://learn.chatgpt.com/docs/agent-configuration/subagents)。explorer 的角色描述和角色文件中的 `sandbox_mode = "read-only"` 都无法单独限制子代理的权限。
+**指令回退。** 为兼容只提供 Claude 指令的项目，示例保留 `project_doc_fallback_filenames = ["CLAUDE.md"]`。[Codex 会逐级检查](https://learn.chatgpt.com/docs/agent-configuration/agents-md)从项目根目录到工作目录的路径。即使根目录已有 `AGENTS.md`，在缺少 `AGENTS.override.md` 和 `AGENTS.md` 的子目录中，Codex 仍可能加载 `CLAUDE.md`。若要隔离两个客户端的指令，请将列表设为 `[]`，从实际工作目录启动新会话。
 
-交互式评审使用只读沙箱和 `on-request` 时，获批的命令仍可在沙箱外执行。若要在本地 CLI 中进行无审批提示的只读评审，且组织策略允许，可用 [`codex --sandbox read-only --ask-for-approval never`](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations) 启动父会话。本地写入由沙箱限制，单独设置 `never` 只会关闭审批提示。应用和 MCP 的写入权限需另行核对。
+**权限优先级。** [受信任项目的配置](https://learn.chatgpt.com/docs/config-file/config-basic#configuration-precedence)可以覆盖选定的 profile 或用户设置。三份示例均使用旧版沙箱设置。若使用[命名权限配置](https://learn.chatgpt.com/docs/permissions)，合并时请跳过 `sandbox_mode` 和 `[sandbox_workspace_write]`。已加载的 `sandbox_mode` 或 CLI 参数 `--sandbox` 通常优先于 `default_permissions`。托管策略 `allowed_permission_profiles` 是例外，它要求使用权限配置。
+
+**审批请求。** 用户示例用 `approval_policy = "on-request"` 允许 Codex 按需请求审批，用 [`approvals_reviewer = "user"`](https://learn.chatgpt.com/docs/config-file/config-reference) 将符合条件的请求交给用户审核。沙箱内已允许的操作可能直接执行。请另行核对应用级覆盖和托管策略。工具审批不会授予超出约定范围的发布、部署或数据删除权限。
+
+委派评审前，请核对父会话的实际权限。[子代理继承父会话当前轮次的沙箱和审批策略](https://learn.chatgpt.com/docs/agent-configuration/subagents)。explorer 的角色描述和角色文件中的 `sandbox_mode = "read-only"` 都无法单独限制子代理的权限。
+
+交互式评审使用只读沙箱和 `on-request` 时，获批的命令仍可在沙箱外执行。若要在本地 CLI 中进行无审批提示的只读评审，且组织策略允许，可用 [`codex --sandbox read-only --ask-for-approval never`](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations) 启动父会话。本地写入限制依赖实际启用的沙箱。`never` 会关闭审批提示，可能阻止需要审批的命令，在[原生 Windows](#可选的-windows-mxc-偏好) 上甚至可能阻止读取。应用和 MCP 的写入权限需另行核对。
 
 采用 `inherit = "all"` 时，保留 `ignore_default_excludes = false` 才能启用内置过滤，排除名称中含 `KEY`、`SECRET` 或 `TOKEN` 的继承变量。各配置层都省略此项时，[默认值](https://learn.chatgpt.com/docs/config-file/config-reference)为 `true`，会跳过这项过滤。其他名称的变量仍需单独检查。`[sandbox_workspace_write]` 下的命令联网限制适用于 `workspace-write` 模式。内置搜索和 MCP 的访问权限需另行核对。
 
@@ -92,6 +98,10 @@ disable_on_external_context = false
 使用 [`/fast`](https://learn.chatgpt.com/docs/developer-commands#toggle-fast-mode-with-fast) 前请确认模型、账号和用量条款，该命令会保存选择。仅关闭选择入口无法保证请求都使用 Standard。[Ultra](https://learn.chatgpt.com/docs/models) 是可调用多个子代理并行工作的推理选项。[Astra API 迁移指南](https://developers.openai.com/api/docs/guides/latest-model)中关于 Ultrafast 的说明针对服务档位。
 
 ## 可选的 Windows MXC 偏好
+
+在原生 Windows 上，若 Windows 沙箱已禁用，请求的 `workspace-write` 可能实际变为只读。`readOnly` 表示线程策略。未启用 Windows 沙箱后端时，不能据此认定操作系统已实施隔离。即使是列出目录内容，也可能在 `on-request` 下需要审批，在 `never` 下被拒绝。
+
+请在目标目录启动新会话核对。使用 App Server 时，可对照 `config/read` 返回的合并配置与 `thread/start` 返回的 `sandbox`、`approvalPolicy` 和 `approvalsReviewer`。参见 [Windows 临时环境核验记录](compatibility.md#codex-permissions-2026-12-25)。可在获准使用的临时工作区中进行一次不提权的无害写入，检查该操作的成功或失败是否符合预期。单凭这一结果无法证明操作系统已实施隔离。
 
 对于兼容的 Windows 设备，[官方 Windows 指南](https://learn.chatgpt.com/docs/windows/windows-sandbox#enable-mxc)推荐优先采用 Microsoft Execution Containers（MXC，微软执行容器），并保留策略允许的旧实现作为回退。合并以下**仅适用于 Windows 的配方**前，先检查设备支持和组织策略：
 

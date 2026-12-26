@@ -5,8 +5,8 @@ These are selectable source examples, not an installed `.codex` directory. Rules
 | Source | Kind | Destination / use |
 |---|---|---|
 | [config.example.toml](config.example.toml) | User configuration starting point | Review and merge into `$CODEX_HOME/config.toml` (default `~/.codex/config.toml`) |
-| [config.project.example.toml](config.project.example.toml) | Minimal project overrides | Merge into a trusted project's `.codex/config.toml`; preserves user model/MCP choices |
-| [config.full-access.example.toml](config.full-access.example.toml) | Optional permission profile fragment | Copy to `$CODEX_HOME/full-access.config.toml` only if absent, then select `codex --profile full-access` |
+| [config.project.example.toml](config.project.example.toml) | Optional writable development settings | Merge into a trusted project's `.codex/config.toml` only if intended. It can override user read-only and approval settings while preserving model and MCP choices |
+| [config.full-access.example.toml](config.full-access.example.toml) | Optional configuration profile fragment | Copy to `$CODEX_HOME/full-access.config.toml` only if absent, then select `codex --profile full-access` |
 | [PROMPTS.md](PROMPTS.md) | Task prompts | Replace placeholders and paste into a Codex session |
 
 Back up and merge existing destinations; copying an example must not replace a working configuration. The full-access fragment is not a replacement for the user configuration. Profiles use separate `<name>.config.toml` files. Project configuration and CLI overrides can take precedence, so inspect the effective permissions before use. Stop selecting the profile to stop applying its overrides; this does not undo actions already taken. Broad filesystem access is appropriate only for explicitly trusted workspaces. See [official configuration precedence](https://learn.chatgpt.com/docs/config-file/config-basic#configuration-precedence).
@@ -15,7 +15,9 @@ Back up and merge existing destinations; copying an example must not replace a w
 
 For research and design, the example starts with `gpt-6.3-astra` at `xhigh` and uses `high` in Plan mode. It sets `gpt-6.2-sol` at `high` as the subagent default and allows two open child threads in addition to the parent. Check [model access](https://learn.chatgpt.com/docs/models) before use. A child that inherits the full conversation may keep the parent's model and effort. See [how to check subagent settings](../../docs/codex-configuration-guidance.md#check-what-a-subagent-inherits).
 
-The standard configuration retains `on-request`, `workspace-write`, and disabled sandbox shell networking. Built-in live web search and MCP are separate capabilities. Role descriptions are task guidance; subagents inherit the parent turn's permissions. No separate role files are required to select the default subagent model.
+The standard configuration uses `approval_policy = "on-request"` and directs eligible requests to a person with `approvals_reviewer = "user"`. It requests `workspace-write` with sandbox shell networking disabled. Built-in live search and MCP are separate capabilities. [Check the effective permissions](../../docs/codex-configuration-guidance.md#instruction-and-permission-boundaries) before use, especially on Windows or when using named permission profiles.
+
+Role descriptions are task guidance. Subagents inherit the parent turn's permissions. No separate role files are required to select the default subagent model.
 
 Memories remain enabled. Optional memory-model choices, Windows MXC, service tiers, and recovery are documented in the configuration guide rather than copied from a personal environment into every example.
 

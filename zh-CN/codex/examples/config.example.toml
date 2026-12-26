@@ -8,13 +8,15 @@
 model = "gpt-6.3-astra"
 model_provider = "openai"
 
+# 按需请求审批，符合条件的请求交给用户审核。
 approval_policy = "on-request"
+approvals_reviewer = "user"
 sandbox_mode = "workspace-write"
 developer_instructions = "请用清晰、准确、可验证的方式回答；事实不确定时明确说明证据边界。"
 
-# Codex 仅在目录中没有 AGENTS.override.md 或 AGENTS.md 时才尝试读取 CLAUDE.md。
-# 在只使用 Claude 的项目中，该文件可能含有 @AGENTS.md 导入行或 Skill 工具说明等
-# Claude 专属内容；不适用时请删除此项。
+# Codex 在每个缺少 AGENTS.override.md 和 AGENTS.md 的目录中尝试读取 CLAUDE.md。
+# 根目录的 AGENTS.md 不会排除子目录的 CLAUDE.md。若要避免通过回退加载
+# @AGENTS.md 导入语句等 Claude 专属指令，请将下方列表设为 []。
 project_doc_fallback_filenames = ["CLAUDE.md"]
 project_doc_max_bytes = 65536
 # 限制单次工具输出存入历史的 token 数。上下文窗口由模型提供。

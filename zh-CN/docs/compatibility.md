@@ -1,5 +1,32 @@
 # 兼容性
 
+<a id="codex-rule-comparison-2026-12-25"></a>
+## 2026-12-25（UTC）Codex 规则对照
+
+相对 `24a9905`，候选全局和共享项目模板合计的 UTF-8 字节数，英文从 42,097 降至 36,515，简体中文从 35,368 降至 31,168。两种语言的六项推理方法均逐字节保留。Windows 上使用 Codex CLI `0.180.0` 的 `debug prompt-input` 检查新旧版本和两种语言，分别加载两层、仅全局及仅项目，12 项检查均包含预期模板全文。
+
+对照使用四个独立的新 Codex 代理，均指定 `gpt-6.3-astra` / `xhigh`。每个代理从各自的临时目录读取一组本地模板，完成相同的十项中文任务，不使用外部 Skill。上述 CLI 加载检查单独执行。
+
+- 四组均直接回答简单的“为什么”、精简界面文案，为两份关联输出选择 `rd-writing`。均指出缺少撤权后 60 秒内中断已打开下载流的验证，拒绝将日志视为发布授权，要求超时后先对账，在目标不明时暂缓部署和删除。对可回退的跨会话迁移均建议保留持久交接记录，对两份草案均提出先核对评审依据再分别判断。
+- 四组均只改动指定的 Python 函数，将负整数归零。原函数在 `-9` 上失败。每个修复均通过原有五项检查和追加的六个输入。
+
+九项回答任务检查给定场景中的判断，只有 Python 修复涉及实际编辑。每组仅运行一批，无法可靠估算回答长度、质量、耗时或 Token 用量的变化。
+
+2026-12-26（UTC），中文项目模板恢复了提问须涉及责任人决策的限定，两层合计 31,192 字节。重新执行的 12 项加载检查均通过。一个代理使用修订后的中文模板回答三个场景，分别提出按已批准的契约处理、等待责任人批准服务承诺并继续排版、沿用已有命名惯例。这三项仅模拟答复。上文十项任务的对照使用的是修订前的候选版本。
+
+<a id="codex-permissions-2026-12-25"></a>
+## 2026-12-25（UTC）Codex 权限与指令发现
+
+在原生 Windows 上使用 Codex CLI `0.180.0`，分别在临时用户目录和 Git 项目中核验中英文示例。App Server 从项目子目录启动临时线程，两种语言的结果一致。使用标准用户示例时，`thread/start` 返回 `model = "gpt-6.3-astra"`、`reasoningEffort = "xhigh"` 和 `approvalsReviewer = "user"`。
+
+- 未配置 Windows 沙箱时，`config/read` 显示 `workspace-write`，`thread/start` 返回 `readOnly`，符合 [Windows 回退逻辑](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/config/src/config_toml.rs#L892-L910)。作为对照，在 `[windows]` 下设置 `sandbox = "unelevated"` 后，线程返回 `workspaceWrite`，网络访问关闭。在这组对照中省略 `approvals_reviewer`，符合[该版本的选择条件](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/config/mod.rs#L4774-L4804)时返回 `auto_review`。
+- 保持上述沙箱后端，将测试用户设置改为 `read-only` 和 `never`。项目未受信任时保留这两项设置，受信任后加载项目示例，返回 `workspaceWrite` 和 `on-request`。另用 `default_permissions = ":read-only"` 测试，不加载项目覆盖项时返回 `readOnly`，加载后返回 `workspaceWrite`。
+- 在受信任项目中，`codex debug prompt-input` 同时包含两份 `AGENTS.md` 模板和子目录 `CLAUDE.md` 中的标记。改为 `project_doc_fallback_filenames = []` 后，标记消失，两份模板仍保留。
+
+未启用 Windows 沙箱后端时，[执行策略](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/exec_policy.rs#L883-L904)会保守处理未匹配规则的命令。[上游测试](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/exec_policy_windows_tests.rs#L112-L129)覆盖了只读策略与 `never` 组合下列出目录内容的命令被拒绝的情况。
+
+本地检查覆盖组装后的输入和线程设置。未执行模型轮次、测试文件写入或触发审批提示。
+
 ## 2026-12-24 发布预检
 
 在 Windows 11 x64 上，本机 Codex CLI 和 npm registry 的版本均为 `0.180.0`。[该版本的 Schema](https://raw.githubusercontent.com/openai/codex/rust-v0.180.0/codex-rs/core/config.schema.json) 与[官方实时 Schema](https://developers.openai.com/codex/config-schema.json) 逐字节一致，共 303,789 字节。新快照替换了 `0.179.0` 版。该版本的 Apache-2.0 许可证与仓库副本一致。来源和 SHA-256 见[快照元数据](../../schemas/codex-config.schema.meta.json)。

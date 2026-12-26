@@ -8,13 +8,15 @@
 model = "gpt-6.3-astra"
 model_provider = "openai"
 
+# Request approval when needed and route eligible requests to the user.
 approval_policy = "on-request"
+approvals_reviewer = "user"
 sandbox_mode = "workspace-write"
 developer_instructions = "Respond clearly, precisely, and with evidence when facts are uncertain."
 
-# Codex tries CLAUDE.md only in a directory without AGENTS.override.md or AGENTS.md.
-# In a Claude-only project, that file can carry Claude-specific text such as an
-# @AGENTS.md import line or Skill tool guidance; remove this entry if unsuitable.
+# Codex tries CLAUDE.md in each directory without AGENTS.override.md or AGENTS.md.
+# A root AGENTS.md does not exclude a nested CLAUDE.md. Use [] to keep
+# Claude-specific instructions (such as @AGENTS.md imports) out of this fallback.
 project_doc_fallback_filenames = ["CLAUDE.md"]
 project_doc_max_bytes = 65536
 # Limit each tool result stored in history. The model supplies its own context window.
