@@ -6,6 +6,8 @@ This project uses GitHub releases for versioning. Directory names should not con
 
 ## Unreleased
 
+- Update the [Codex global instructions](codex/global/AGENTS.md.template) in both languages to explain material choices, viable alternatives, benefits and costs separately from the deliverable. Make necessary choices within scope and mention unresolved design issues only when their impact matters to the current work or later decisions.
+
 ## 5.2.4 - 2026-12-26
 
 - Add a one-off `high` CLI example to the [Codex prompts](codex/examples/PROMPTS.md) in both languages. The review and test templates cover recovery responses and state changes. The review template also asks what to reconcile before retrying interrupted writes. The default effort stays at `xhigh`.
