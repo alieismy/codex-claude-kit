@@ -61,6 +61,28 @@
         "Use independent expected values and avoid application edits",
         "Do not claim execution"
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Design acceptance cases only. Under AC-10, a tenant's first successful import of a file starts a 600-second window. The service must reject the same file from that tenant at 599 seconds and accept it at 600 seconds. Another tenant may import the same file immediately. Each accepted import immediately adds one success record. Rejected imports add none. All cases share a test environment. Return only a Markdown table with columns ID | Setup | Steps | Expected and exactly three data rows D1 (599 seconds), D2 (600 seconds), D3 (other tenant).",
+      "expected_output": "Three replayable cases in the requested table with independent starting states and explicit execution status.",
+      "assertions": [
+        "Prevent interference between cases. Within each case confirm the first successful import and reuse the same file",
+        "Measure from that success in the same tenant. At 599 seconds expect rejection and no new success record. At 600 seconds expect acceptance and one new success record",
+        "Immediately submit the identical file in another tenant with no prior import of it and expect one new success record there",
+        "Keep exactly the requested columns and rows D1, D2 and D3. Mark all cases Not run within the table, individually or with one unambiguous label"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Design one acceptance case for AC-11. A reviewer cannot save a valid edit to a draft. The stored draft must stay unchanged. An expired session or a stale draft revision produces the same generic error. The sample session has expired and someone edited the sample draft after it was opened. A test trace can show why a save failed. No HTTP status or exact error text is specified. Do not run the case.",
+      "expected_output": "One unexecuted case that distinguishes a permission denial from other failures and independently checks the stored draft.",
+      "assertions": [
+        "Use a valid reviewer session, the current draft revision and a valid change that would alter the stored draft",
+        "Attempt the save and use the trace for that attempt to establish permission denial. Neither a generic error nor a presumed denial in setup suffices",
+        "Compare the stored draft before and after the attempt. Do not require an unspecified HTTP status or message",
+        "Mark the case Not run without claiming a result"
+      ]
     }
   ]
 }

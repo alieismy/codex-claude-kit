@@ -6,6 +6,7 @@ This project uses GitHub releases for versioning. Directory names should not con
 
 ## Unreleased
 
+- Update [rd-test](skills/rd-test/SKILL.md) in both languages to isolate independent cases, preserve state within a workflow and rule out unrelated causes of a failed operation. Require evidence for pass and fail decisions and keep execution status within the requested format. Add cases 7–8 for timed imports and draft permissions.
 - Route short fact-checks and corrections based on supplied records to [rd-writing](skills/rd-writing/SKILL.md) in both project templates. Keep calculations, typo fixes and independent verdicts separate. Ask decision briefs to name the recommended action, decision maker and exclusions, and to explain when missing evidence could change the choice. Add five routing cases and writing cases 23–24 in both languages.
 - Clarify how [rd-writing](skills/rd-writing/SKILL.md) separates recommendations, decision authority and documented prerequisites in both languages. Preserve the distinction between events, distinct items and rankings. Score the reasoning, choice and scope in case 18 separately. Add cases 19–22 for percentage corrections, a museum layout choice, a ticketing release and parcel scans.
 
