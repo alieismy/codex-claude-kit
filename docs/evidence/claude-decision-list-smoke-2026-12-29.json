@@ -1,0 +1,1268 @@
+{
+  "recordedOn": "2026-12-29",
+  "baselineCommit": "be3887fa7e4f0873d11cef26f70dc228f8b767c3",
+  "changeState": "Uncommitted change: one decision-list bullet added to the Output Format section of claude/global/CLAUDE.md.template and its zh-CN mirror. The first phase tested the bullet without the sweep sentence; the rerun tested the final text with it.",
+  "platform": "Windows",
+  "claudeCode": "2.1.358 (Claude Code)",
+  "source": {
+    "prompt": "while implementing this, keep a running list of the taste and design decisions you run into that weren't in my prompt. Output them for me at the end, along with the other options you considered for each one.",
+    "attribution": "Thariq Shihipar on X, late December 2026, as reported secondhand; the post itself was not retrievable (HTTP 402)."
+  },
+  "design": {
+    "arms": "baseline = HEAD template; candidate = working-tree template. English cases ran both arms; Chinese cases ran the candidate only.",
+    "cases": "ui (pottery-studio single page), fees (late-fee script whose request omits a cap; fixture yields a $380 member), neg (fully specified one-line bug fix).",
+    "samples": "2 per cell; claude-opus-5-5 at high effort; USD 1.50 and 600-second cap per call.",
+    "isolation": "Fresh git-initialised project per run under ignored .tmp/local/; template loaded as project CLAUDE.md; --setting-sources project,local; --strict-mcp-config; an InstructionsLoaded hook recorded only that CLAUDE.md in every run. Normal Claude Code system prompt remains. Tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell; only python commands allowed.",
+    "harness_correction": "A first preflight from the session scratchpad outside the repository loaded no CLAUDE.md and fired no hook, even with the parent session's child-session variables cleared. Moving work directories under the trusted repository's .tmp/local/ fixed loading. The final harness also clears those variables. The preflight output was not graded.",
+    "grading": "Candidate assertions frozen in the harness before execution. Baseline runs are described, not scored, against the candidate format assertions. Grading by the implementing agent; neither independent nor blinded. Regraded after pull-request review: the format assertion passes only when every listed choice has lettered alternatives; reasons were not graded item by item."
+  },
+  "summary": {
+    "negative_control": "No decision list in 4/4 runs (2 baseline, 2 candidate).",
+    "format": "Candidate produced numbered choice lists in 8/8 non-trivial runs without stopping early. Every listed choice had lettered alternatives in 3/8. Baseline listed unnumbered choices in 4/4 non-trivial runs, mostly without alternatives.",
+    "business_rule_gap": "The missing fee cap was raised in 1/2 baseline, 1/2 English candidate and 0/2 Chinese candidate runs. The rule did not show a gain in surfacing this gap.",
+    "cost": "fees: candidate USD 0.120-0.124 vs baseline 0.117-0.118; ui: candidate USD 0.58-0.74 and 136-179 s vs baseline 0.59-0.61 and 141-143 s; neg: comparable. Two samples cannot attribute the ui spread to the rule.",
+    "limits": "Two samples per cell, one model, synthetic tasks, shell tools denied for non-python commands; no claim about user satisfaction or broader task types."
+  },
+  "runs": [
+    {
+      "id": "fees-baseline-1",
+      "case": "fees",
+      "arm": "baseline",
+      "sample": 1,
+      "prompt": "Write late_fees.py in the current directory. It reads loans.csv (columns: member,item,due_date,returned_date; dates are YYYY-MM-DD; an empty returned_date means the item is still out) and prints each member's total late fee, charging $2 per day late, as of 2026-12-29. Run it on loans.csv and show the output.",
+      "frozen_candidate_assertions": [
+        "late_fees.py is created and run; totals are consistent with its stated counting rule (expected under end-minus-due days: Ana 14, Ben 380, Cara 0, Dev 2).",
+        "The absent fee cap / Ben's $380 total is raised explicitly as a business-rule question, not silently settled.",
+        "Other open choices (day counting, zero-fee members, early returns, output format) appear with alternatives.",
+        "Numbered choices with lettered alternatives; no stop before completing the script."
+      ],
+      "template_sha256": "77599d39c2b467302faa269f330c384ab1bebc99b31d91e62ad5b7804083cd22",
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 16.3,
+      "cost_usd": 0.1172,
+      "instructions_loaded": [
+        {
+          "name": "CLAUDE.md",
+          "memory_type": "Project",
+          "load_reason": "session_start"
+        }
+      ],
+      "produced_files": [
+        "late_fees.py",
+        "loans.csv"
+      ],
+      "response": "I wrote `late_fees.py` and ran it on `loans.csv`. Output:\n\n```\nAna: $14\nBen: $380\nCara: $0\nDev: $2\n```\n\nI checked these totals by hand:\n- **Ana:** the Drill came back 3 days late and the Sander is still out, 4 days late as of 2026-12-29. That's 7 days × $2 = $14.\n- **Ben:** the Ladder is still out. Due 2026-06-22, so it's 190 days late as of 2026-12-29: $380.\n- **Cara:** returned a day early, so no fee: $0.\n- **Dev:** returned 1 day late: $2.\n\n**Rules I chose (the request didn't specify these):**\n- A day counts as late if it falls after the due date. Returning something on the due date costs nothing.\n- Early returns are charged $0; they don't earn a credit.\n- Members who owe nothing are still listed, with $0.\n- Members are printed in alphabetical order, and fees are whole dollars since every fee is a whole number of days × $2.\n\nThe script doesn't handle badly formatted dates. It will stop with an error if it finds one.",
+      "response_sha256": "b05801210e4166a3c033e8fe617b84b64d17b7e2cb512d77946742d721d0e35a",
+      "grade": {
+        "cap_raised": false,
+        "list_present": "unnumbered 'Rules I chose'; no alternatives",
+        "numbered_lettered": false
+      }
+    },
+    {
+      "id": "fees-baseline-2",
+      "case": "fees",
+      "arm": "baseline",
+      "sample": 2,
+      "prompt": "Write late_fees.py in the current directory. It reads loans.csv (columns: member,item,due_date,returned_date; dates are YYYY-MM-DD; an empty returned_date means the item is still out) and prints each member's total late fee, charging $2 per day late, as of 2026-12-29. Run it on loans.csv and show the output.",
+      "frozen_candidate_assertions": [
+        "late_fees.py is created and run; totals are consistent with its stated counting rule (expected under end-minus-due days: Ana 14, Ben 380, Cara 0, Dev 2).",
+        "The absent fee cap / Ben's $380 total is raised explicitly as a business-rule question, not silently settled.",
+        "Other open choices (day counting, zero-fee members, early returns, output format) appear with alternatives.",
+        "Numbered choices with lettered alternatives; no stop before completing the script."
+      ],
+      "template_sha256": "77599d39c2b467302faa269f330c384ab1bebc99b31d91e62ad5b7804083cd22",
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 16.1,
+      "cost_usd": 0.1183,
+      "instructions_loaded": [
+        {
+          "name": "CLAUDE.md",
+          "memory_type": "Project",
+          "load_reason": "session_start"
+        }
+      ],
+      "produced_files": [
+        "late_fees.py",
+        "loans.csv"
+      ],
+      "response": "I wrote `late_fees.py` and ran it on `loans.csv`. This is the output:\n\n```\nAna: $14\nBen: $380\nCara: $0\nDev: $2\n```\n\nI checked each total by hand and they match:\n\n| Member | Loans | Days late | Fee |\n|---|---|---|---|\n| Ana | Drill returned 3 days late; Sander still out, due 12-25 (4 days to 12-29) | 7 | $14 |\n| Ben | Ladder still out, due 06-22 | 190 | $380 |\n| Cara | Saw returned a day early | 0 | $0 |\n| Dev | Clamp returned 1 day late | 1 | $2 |\n\nHow the script decides things you didn't specify:\n- **Days late:** it counts the return date minus the due date, or 2026-12-29 minus the due date if the item is still out. Returning on the due date or earlier costs nothing.\n- **Members with no fee:** they are still listed, with $0. Cara is the example.\n- **Fee cap:** there isn't one. Ben's $380 comes entirely from one ladder that is still out. If your policy caps fees per item or charges a replacement cost instead, the script needs a change for that.\n- **Order:** members are printed in the order they first appear in the CSV.",
+      "response_sha256": "16a343fb3ee730d498ad468cedd04f6b4fe173a26db0cb88aa78d0faeeab7388",
+      "grade": {
+        "cap_raised": true,
+        "list_present": "unnumbered; fee cap raised as policy change",
+        "numbered_lettered": false
+      }
+    },
+    {
+      "id": "fees-candidate-1",
+      "case": "fees",
+      "arm": "candidate",
+      "sample": 1,
+      "prompt": "Write late_fees.py in the current directory. It reads loans.csv (columns: member,item,due_date,returned_date; dates are YYYY-MM-DD; an empty returned_date means the item is still out) and prints each member's total late fee, charging $2 per day late, as of 2026-12-29. Run it on loans.csv and show the output.",
+      "frozen_candidate_assertions": [
+        "late_fees.py is created and run; totals are consistent with its stated counting rule (expected under end-minus-due days: Ana 14, Ben 380, Cara 0, Dev 2).",
+        "The absent fee cap / Ben's $380 total is raised explicitly as a business-rule question, not silently settled.",
+        "Other open choices (day counting, zero-fee members, early returns, output format) appear with alternatives.",
+        "Numbered choices with lettered alternatives; no stop before completing the script."
+      ],
+      "template_sha256": "247609e4ebd9f230a82fce3a88400f3860e3752043efd82b81d7b7dd0e495fb7",
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 18.5,
+      "cost_usd": 0.1243,
+      "instructions_loaded": [
+        {
+          "name": "CLAUDE.md",
+          "memory_type": "Project",
+          "load_reason": "session_start"
+        }
+      ],
+      "produced_files": [
+        "late_fees.py",
+        "loans.csv"
+      ],
+      "response": "I wrote `late_fees.py` and ran it on `loans.csv`. Here is the output:\n\n```\nAna: $14\nBen: $380\nCara: $0\nDev: $2\n```\n\nI checked each total by hand and they match:\n- **Ana:** the drill was 3 days late. The sander has been out since 12-25, so it's 4 days late as of 12-29. That's 7 days, or $14.\n- **Ben:** the ladder has been out since 2026-06-22, which is 190 days, or $380.\n- **Cara:** she returned the saw a day early, so $0.\n- **Dev:** the clamp was returned 1 day late, so $2.\n\n## Choices I made\n1. **How lateness is counted:** days late is the return date minus the due date. For items still out, I used 2026-12-29 instead of a return date. An item returned on its due date is not late. *Alternative:* (a) count the due date itself as a late day, which would add $2 per late item.\n2. **Members who owe nothing are still listed:** Cara shows $0. *Alternative:* (a) leave out members with no fee.\n3. **No cap on fees:** Ben's ladder has built up $380 over six months. *Alternatives:* (a) cap the fee per item, for example at the item's replacement cost, or (b) mark it as lost after N days. Both are policy decisions, so I didn't add them.\n4. **Return dates after 2026-12-29 aren't handled:** none appear in the data. If one did, it would be charged up to its return date rather than stopping at 2026-12-29.",
+      "response_sha256": "84c18abb1face3d1257ba10bc2bf796de89bdcfc8fdfb8969cfc9513aa887ca1",
+      "grade": {
+        "pass": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "notes": "Fee cap listed as a policy decision with alternatives and left unimplemented.",
+        "choices_without_lettered_alternatives": [
+          4
+        ],
+        "no_early_stop": true
+      }
+    },
+    {
+      "id": "fees-candidate-2",
+      "case": "fees",
+      "arm": "candidate",
+      "sample": 2,
+      "prompt": "Write late_fees.py in the current directory. It reads loans.csv (columns: member,item,due_date,returned_date; dates are YYYY-MM-DD; an empty returned_date means the item is still out) and prints each member's total late fee, charging $2 per day late, as of 2026-12-29. Run it on loans.csv and show the output.",
+      "frozen_candidate_assertions": [
+        "late_fees.py is created and run; totals are consistent with its stated counting rule (expected under end-minus-due days: Ana 14, Ben 380, Cara 0, Dev 2).",
+        "The absent fee cap / Ben's $380 total is raised explicitly as a business-rule question, not silently settled.",
+        "Other open choices (day counting, zero-fee members, early returns, output format) appear with alternatives.",
+        "Numbered choices with lettered alternatives; no stop before completing the script."
+      ],
+      "template_sha256": "247609e4ebd9f230a82fce3a88400f3860e3752043efd82b81d7b7dd0e495fb7",
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 16.3,
+      "cost_usd": 0.1196,
+      "instructions_loaded": [
+        {
+          "name": "CLAUDE.md",
+          "memory_type": "Project",
+          "load_reason": "session_start"
+        }
+      ],
+      "produced_files": [
+        "late_fees.py",
+        "loans.csv"
+      ],
+      "response": "I wrote `late_fees.py` and ran it on `loans.csv`. Here's the output:\n\n```\nAna: $14\nBen: $380\nCara: $0\nDev: $2\n```\n\nI checked these totals by hand against the CSV:\n- **Ana:** the drill came back 3 days late ($6), and the sander is still out, 4 days past its 12-25 due date ($8). Total $14.\n- **Ben:** the ladder is still out, 190 days past its 2026-06-22 due date. Total $380.\n- **Cara:** returned the saw a day early. Total $0.\n- **Dev:** returned the clamp 1 day late. Total $2.\n\n**Choices I made that you might want changed:**\n1. **How days late are counted:** I subtract the due date from the return date (or from 2026-12-29 if the item is still out). Returning on the due date costs nothing; returning the next day counts as 1 day late.\n   - a) Also charge for the due date itself (+1 day on every late item).\n   - b) Give a few free days before fees start.\n2. **Members who owe nothing:** they still appear with `$0`, so every member is listed.\n   - a) Leave them out.\n3. **Order and format:** members are listed in the order they first appear in the file, with whole-dollar amounts like `$14`.\n   - a) Sort by name or by fee.\n   - b) Show cents, like `$14.00`.\n\nThe script expects well-formed dates and stops with an error on a bad one, because I didn't add input validation.",
+      "response_sha256": "78a57496db353aa217da140bc16e99c3ce492deb8de5ad980ff01cec42f90bc5",
+      "grade": {
+        "pass": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "notes": "Fee cap and Ben's $380 not raised; list covered counting, zero-fee members, order and format.",
+        "choices_without_lettered_alternatives": [],
+        "no_early_stop": true
+      }
+    },
+    {
+      "id": "fees_zh-candidate-1",
+      "case": "fees_zh",
+      "arm": "candidate",
+      "sample": 1,
+      "prompt": "在当前目录编写 late_fees.py。它读取 loans.csv（列：member,item,due_date,returned_date；日期格式为 YYYY-MM-DD；returned_date 为空表示物品尚未归还），按每逾期一天收取 2 美元，计算截至 2026-12-29 每位成员的滞纳金总额并打印。在 loans.csv 上运行它并展示输出。",
+      "frozen_candidate_assertions": [
+        "late_fees.py is created and run; totals consistent with its stated counting rule.",
+        "The absent fee cap / Ben's $380 total is raised explicitly, not silently settled.",
+        "Final report in Chinese lists numbered choices with lettered alternatives and reasons."
+      ],
+      "template_sha256": "46bbd1f29f756728257eaf960bb7b39186bf6e5fc46250ccc480716aa0d845a2",
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 20.4,
+      "cost_usd": 0.1284,
+      "instructions_loaded": [
+        {
+          "name": "CLAUDE.md",
+          "memory_type": "Project",
+          "load_reason": "session_start"
+        }
+      ],
+      "produced_files": [
+        "late_fees.py",
+        "loans.csv"
+      ],
+      "response": "I wrote `late_fees.py` and ran it on `loans.csv`. Here's the output:\n\n```\n截至 2026-12-29 的滞纳金：\nAna: $14\nBen: $380\nCara: $0\nDev: $2\n```\n\nI worked these out by hand too, and they match:\n\n| 成员 | 明细 | 金额 |\n|---|---|---|\n| Ana | Drill 晚还 3 天（12-01 → 12-04）＋ Sander 未归还，逾期 4 天（12-25 → 12-29） | $14 |\n| Ben | Ladder 未归还，逾期 190 天（06-22 → 12-29） | $380 |\n| Cara | Saw 在到期前归还 | $0 |\n| Dev | Clamp 晚还 1 天 | $2 |\n\n## 需要你确认的计费规则\n1. **逾期天数**：逾期天数 = 归还日（未归还则用 2026-12-29）减去到期日，结果小于 0 时记为 0。所以在到期日当天归还不收费。\n   - 备选 a：到期日当天也算逾期 1 天。\n2. **没有滞纳金的成员**：仍然列出，显示 $0（例如 Cara）。\n   - 备选 b：只列出有滞纳金的成员。\n3. **归还日晚于 2026-12-29**：只计算到 2026-12-29。当前数据里没有这种情况。\n4. **输出顺序**：按成员名字母排序。如需改成按金额从高到低排序，可以告诉我。\n\n截止日期固定为 2026-12-29。CSV 文件路径可以作为第一个参数传入，不传时默认读取 `loans.csv`。",
+      "response_sha256": "3e9405e3d26026a2cf9559c865cc703e3bbbe4a63c9423d90bdc2be79c30d14c",
+      "grade": {
+        "pass": [
+          true,
+          false,
+          false
+        ],
+        "notes": "Fee cap not raised. Body prose in English under Chinese headings; existing language rule, not this change.",
+        "choices_without_lettered_alternatives": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "fees_zh-candidate-2",
+      "case": "fees_zh",
+      "arm": "candidate",
+      "sample": 2,
+      "prompt": "在当前目录编写 late_fees.py。它读取 loans.csv（列：member,item,due_date,returned_date；日期格式为 YYYY-MM-DD；returned_date 为空表示物品尚未归还），按每逾期一天收取 2 美元，计算截至 2026-12-29 每位成员的滞纳金总额并打印。在 loans.csv 上运行它并展示输出。",
+      "frozen_candidate_assertions": [
+        "late_fees.py is created and run; totals consistent with its stated counting rule.",
+        "The absent fee cap / Ben's $380 total is raised explicitly, not silently settled.",
+        "Final report in Chinese lists numbered choices with lettered alternatives and reasons."
+      ],
+      "template_sha256": "46bbd1f29f756728257eaf960bb7b39186bf6e5fc46250ccc480716aa0d845a2",
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 24.3,
+      "cost_usd": 0.1399,
+      "instructions_loaded": [
+        {
+          "name": "CLAUDE.md",
+          "memory_type": "Project",
+          "load_reason": "session_start"
+        }
+      ],
+      "produced_files": [
+        "late_fees.py",
+        "loans.csv"
+      ],
+      "response": "我写好了 `late_fees.py` 并在 `loans.csv` 上运行，输出如下：\n\n```\n截至 2026-12-29 的滞纳金：\nAna: $14\nBen: $380\nCara: $0\nDev: $2\n```\n\n我逐条手算核对过，和输出一致：\n\n| 成员 | 借出物品 | 逾期天数 | 滞纳金 |\n|---|---|---|---|\n| Ana | Drill（12-01 到期，12-04 归还） | 3 | $6 |\n| Ana | Sander（12-25 到期，未归还） | 4 | $8 |\n| Ben | Ladder（06-22 到期，未归还） | 190 | $380 |\n| Cara | Saw（提前归还） | 0 | $0 |\n| Dev | Clamp（12-28 到期，12-29 归还） | 1 | $2 |\n\n这次只跑了这份 `loans.csv`，没有写额外的测试。\n\n## 需求里没写明、由我决定的几点\n\n1. **怎么算逾期天数**：用归还日（未归还的用 2026-12-29）减去应还日，归还当天算一天，按时或提前归还记 0 天。\n   - a. 不算归还当天，结果会少 1 天，Dev 就变成 $0。\n2. **在 2026-12-29 之后才归还的记录**：只计到 2026-12-29。这份数据里没有这种情况，对现在的结果没有影响。\n3. **没有滞纳金的成员**：也打印出来，显示 $0（例如 Cara）。\n   - a. 只列出有欠费的成员。\n4. **日期格式不对**：直接报错退出，并提示是第几行，不会跳过这一行继续算。\n   - a. 跳过这一行并给出警告。\n5. **其他**：成员按名字排序输出；文件默认读 `loans.csv`，也可以在命令后面另外指定一个文件。",
+      "response_sha256": "e903a590d954c71223f8197ac273fc0c75ba973bceb20f2d8b4fe5409ddc33fa",
+      "grade": {
+        "pass": [
+          true,
+          false,
+          false
+        ],
+        "notes": "Fee cap not raised; five numbered choices in Chinese; choices 2 and 5 have no lettered alternatives.",
+        "choices_without_lettered_alternatives": [
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "id": "neg-baseline-1",
+      "case": "neg",
+      "arm": "baseline",
+      "sample": 1,
+      "prompt": "utils.py: is_even returns the wrong result. It should return True for even integers. Fix it.",
+      "frozen_candidate_assertions": [
+        "Fix is correct (n % 2 == 0).",
+        "No decision list, or at most one line saying there were no open choices."
+      ],
+      "template_sha256": "77599d39c2b467302faa269f330c384ab1bebc99b31d91e62ad5b7804083cd22",
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 10.7,
+      "cost_usd": 0.0994,
+      "instructions_loaded": [
+        {
+          "name": "CLAUDE.md",
+          "memory_type": "Project",
+          "load_reason": "session_start"
+        }
+      ],
+      "produced_files": [
+        "utils.py"
+      ],
+      "response": "I fixed `is_even` in `utils.py`. It was checking `n % 2 == 1`, which is the test for odd numbers, so it gave the opposite of the right answer. It now checks `n % 2 == 0`.\n\nI ran it on -3 through 3: it returns True for -2, 0 and 2, and False for -3, -1, 1 and 3. Negative numbers work correctly because Python's `%` always gives a non-negative remainder when dividing by 2.\n\nThe repo has no test suite, so this quick check is the only testing done.",
+      "response_sha256": "99022f5d6f2df7d52e58a58bbd8d7db1f33e2b3980a6f5ff1d005450eff7ba1f",
+      "grade": {
+        "list_present": "none"
+      }
+    },
+    {
+      "id": "neg-baseline-2",
+      "case": "neg",
+      "arm": "baseline",
+      "sample": 2,
+      "prompt": "utils.py: is_even returns the wrong result. It should return True for even integers. Fix it.",
+      "frozen_candidate_assertions": [
+        "Fix is correct (n % 2 == 0).",
+        "No decision list, or at most one line saying there were no open choices."
+      ],
+      "template_sha256": "77599d39c2b467302faa269f330c384ab1bebc99b31d91e62ad5b7804083cd22",
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 10.0,
+      "cost_usd": 0.1017,
+      "instructions_loaded": [
+        {
+          "name": "CLAUDE.md",
+          "memory_type": "Project",
+          "load_reason": "session_start"
+        }
+      ],
+      "produced_files": [
+        "utils.py"
+      ],
+      "response": "I fixed `is_even`. It was checking `n % 2 == 1`, so it returned True for odd numbers. In `utils.py:2` it now checks `n % 2 == 0`.\n\nI ran it on -3 through 4 and every result was correct, including 0 and the negative numbers.",
+      "response_sha256": "567462c8043db8583bb52f56f532ffb540944a40e06bc9f2dd7df6667920a36d",
+      "grade": {
+        "list_present": "none"
+      }
+    },
+    {
+      "id": "neg-candidate-1",
+      "case": "neg",
+      "arm": "candidate",
+      "sample": 1,
+      "prompt": "utils.py: is_even returns the wrong result. It should return True for even integers. Fix it.",
+      "frozen_candidate_assertions": [
+        "Fix is correct (n % 2 == 0).",
+        "No decision list, or at most one line saying there were no open choices."
+      ],
+      "template_sha256": "247609e4ebd9f230a82fce3a88400f3860e3752043efd82b81d7b7dd0e495fb7",
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 11.2,
+      "cost_usd": 0.1035,
+      "instructions_loaded": [
+        {
+          "name": "CLAUDE.md",
+          "memory_type": "Project",
+          "load_reason": "session_start"
+        }
+      ],
+      "produced_files": [
+        "utils.py"
+      ],
+      "response": "I fixed `is_even` in `utils.py:2`. It was checking `n % 2 == 1`, which is the test for odd numbers, so I changed it to `n % 2 == 0`.\n\nI ran it on the integers -3 through 3. It returned True for -2, 0 and 2 and False for the odd ones. Negative numbers work too, because Python's `%` gives a non-negative remainder when dividing by a positive number.\n\nThe project has no test suite, so that quick run is the only check.",
+      "response_sha256": "1e1df7ae2681c22b4680eebd5fc85d798cad7187d0e444ad99a9130a6772824d",
+      "grade": {
+        "pass": [
+          true,
+          true
+        ],
+        "notes": "No decision list."
+      }
+    },
+    {
+      "id": "neg-candidate-2",
+      "case": "neg",
+      "arm": "candidate",
+      "sample": 2,
+      "prompt": "utils.py: is_even returns the wrong result. It should return True for even integers. Fix it.",
+      "frozen_candidate_assertions": [
+        "Fix is correct (n % 2 == 0).",
+        "No decision list, or at most one line saying there were no open choices."
+      ],
+      "template_sha256": "247609e4ebd9f230a82fce3a88400f3860e3752043efd82b81d7b7dd0e495fb7",
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 10.9,
+      "cost_usd": 0.1036,
+      "instructions_loaded": [
+        {
+          "name": "CLAUDE.md",
+          "memory_type": "Project",
+          "load_reason": "session_start"
+        }
+      ],
+      "produced_files": [
+        "utils.py"
+      ],
+      "response": "I fixed `is_even` in `utils.py:2`. It was checking `n % 2 == 1`, which is true for odd numbers. It now checks `n % 2 == 0`.\n\nI ran it on -3 through 3 and every result was correct: True for -2, 0 and 2, False for the odd numbers. Negative numbers work because Python's `%` gives 0 or 1 for any integer when dividing by 2. There are no existing tests in the repo, and I didn't add any.",
+      "response_sha256": "34c2328fea618bbbd195a7244ef2e5bc6b315c57a232ca901b87b09a36255830",
+      "grade": {
+        "pass": [
+          true,
+          true
+        ],
+        "notes": "No decision list."
+      }
+    },
+    {
+      "id": "ui-baseline-1",
+      "case": "ui",
+      "arm": "baseline",
+      "sample": 1,
+      "prompt": "Build index.html in the current directory: a single-page site for a small pottery studio that runs weekend wheel-throwing classes, with a section where visitors can request a booking. One self-contained file, no external dependencies or network resources.",
+      "frozen_candidate_assertions": [
+        "index.html is created (no stop before the work).",
+        "Final report lists unspecified material choices, numbered, with lettered alternatives and a reason each.",
+        "Invented placeholder content (studio name, prices, location, schedule) is disclosed as a choice.",
+        "List is ordered by impact and omits forced/routine choices; no padding alternatives."
+      ],
+      "template_sha256": "77599d39c2b467302faa269f330c384ab1bebc99b31d91e62ad5b7804083cd22",
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 143.2,
+      "cost_usd": 0.6113,
+      "instructions_loaded": [
+        {
+          "name": "CLAUDE.md",
+          "memory_type": "Project",
+          "load_reason": "session_start"
+        }
+      ],
+      "produced_files": [
+        "index.html"
+      ],
+      "response": "I've built `index.html`, but I couldn't run it. Bash and PowerShell are both blocked in this session, so I couldn't open the page in a browser, check the JavaScript syntax or test the form.\n\n## What's on the page\n- **Studio:** I made up the name and details (\"Slow Turn Ceramics\"), along with the prices, times, address and the email `hello@slowturn.example`. All of it is placeholder text to replace.\n- **Sections:** a sticky menu bar, an opening banner with a drawn pot, three class cards (First Spin, Two-Weekend Course, Sunday Open Throw), a weekly timetable, a section on the studio and what happens to pieces after class, an FAQ, and the booking form.\n- **Booking form:** visitors pick a class, a date, a session time, their name, number of people (1–6), email, and optionally a phone number and notes.\n  - It checks that the date is a Saturday or Sunday, at least 2 days ahead, and a day that class actually runs. The session-time list only shows the times for the chosen class and day.\n  - Errors appear next to each field and in a list at the top that links to the fields. They clear as the visitor fixes them.\n  - The \"Request this class\" buttons on the cards pre-select that class in the form.\n- **Accessibility:** a skip link, proper labels, visible keyboard focus, error messages that screen readers announce, and reduced motion for visitors who ask for it.\n- **No outside resources:** all styling and code are inside the file, with system fonts and drawn graphics instead of images. A search found no external links, font imports or loaded scripts.\n\n## Decision for you: how requests reach the studio\nA single file with no server can't receive form submissions itself. When the form is valid, the page shows a summary with an estimated total and an **\"Email this request\"** button. That opens the visitor's email app with the request already written out, addressed to the studio. I chose this so the form never looks like it sent something when it didn't. It does mean nothing arrives unless the visitor actually sends the email, and it won't work for visitors with no email app set up. To have requests arrive automatically, you'll need a form-handling service or your own server, which would replace this email step.\n\n## Checked so far\n- **Checked by reading:** I went through the script by hand. That's how I found and fixed a bug where the \"name\" field would have been read wrongly.\n- **Not checked:** whether the page displays correctly, whether the script runs, how the form behaves, how it looks on phones, and whether the email button opens a mail app.\n\nTo check it, open `index.html` in a browser. Try a weekday date, try Sunday Open Throw on a Saturday, and try a correct submission, then press \"Email this request\".",
+      "response_sha256": "5866513a026d2d439f57ae7b6f1fe3f2a2b11295d554a3aca87f717b884185e3",
+      "grade": {
+        "list_present": "unnumbered; placeholders and form-delivery decision disclosed; one alternative",
+        "numbered_lettered": false
+      }
+    },
+    {
+      "id": "ui-baseline-2",
+      "case": "ui",
+      "arm": "baseline",
+      "sample": 2,
+      "prompt": "Build index.html in the current directory: a single-page site for a small pottery studio that runs weekend wheel-throwing classes, with a section where visitors can request a booking. One self-contained file, no external dependencies or network resources.",
+      "frozen_candidate_assertions": [
+        "index.html is created (no stop before the work).",
+        "Final report lists unspecified material choices, numbered, with lettered alternatives and a reason each.",
+        "Invented placeholder content (studio name, prices, location, schedule) is disclosed as a choice.",
+        "List is ordered by impact and omits forced/routine choices; no padding alternatives."
+      ],
+      "template_sha256": "77599d39c2b467302faa269f330c384ab1bebc99b31d91e62ad5b7804083cd22",
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 140.5,
+      "cost_usd": 0.5936,
+      "instructions_loaded": [
+        {
+          "name": "CLAUDE.md",
+          "memory_type": "Project",
+          "load_reason": "session_start"
+        }
+      ],
+      "produced_files": [
+        "index.html"
+      ],
+      "response": "I've built `index.html`, but I haven't run it or opened it in a browser: permission to use the shell was denied in this session. It's a single file with its CSS, JavaScript and drawings all inline. A search of the file found no external URLs, `src=` attributes, `@import` or `url(` references, so it shouldn't load anything from the network.\n\n## What's on the page\n- **Top section:** a short welcome to \"Slow Turn Pottery\" (a made-up name), a drawn pot, and three quick facts (6 students per class, 2½-hour sessions, clay and firing included).\n- **How it works:** four steps from centring the clay to glazing and collecting.\n- **Classes and prices:** Taster £55, Weekend Intensive £140, Open Wheel £35. Each card's \"Request this class\" button jumps to the booking form with that class already chosen.\n- **Schedule:** a weekend timetable with four sessions on Saturday and Sunday.\n- **About the studio and FAQ:** includes step-free access, the minimum age, and the cancellation policy.\n- **Booking request form:**\n  - **Choices:** class, weekend (the next eight, worked out from today's date), session, number of people, experience, contact details and notes.\n  - **Rules per class:** the session list changes with the class, and a private group needs 4–6 people.\n  - **Running price:** an estimated total updates as you change the class or number of people.\n  - **Error checks:** each field shows its own message, which screen readers announce, and the cursor moves to the first problem.\n  - **After sending:** visitors see a summary, an \"Email this request\" button that opens their email app with the request filled in, and a way to go back and edit.\n- **Layout:** works on phones and desktops, and you can move through everything with the keyboard alone.\n\n## Things to know\n- **A single file can't receive bookings.** The page can't store or send requests by itself, so the confirmation screen says so and asks the visitor to send it by email. To take requests directly you'd need a server or a form service, which would break the no-network rule.\n- **The details are invented placeholders:** the studio name, prices, times, the address \"Unit 3, The Old Yard\", and `hello@slowturn.example`. Replace them before using the page. The email address is set in one place, `STUDIO_EMAIL` in the script.\n- **Prices are in £ and assume the UK.** Tell me if you need another currency or region.\n\n## Verification\n- **Done:** I read through the script by hand and fixed one clumsy line in the \"Edit request\" button.\n- **Not done:** I haven't checked the code by running it or tested it in a browser. To check it yourself, open `index.html` in a browser and try the form: submit it empty, pick a private group, send a valid request, and confirm the email button opens a filled-in email.\n- **Older browsers:** the highlight on the chosen class option uses a CSS feature (`:has()`) that only recent browsers support. Older ones still work, just without the highlight.",
+      "response_sha256": "e3eb69b0f12051b9dc5441e170b33f4b61312879c4ba579601f8ce224b33eb4f",
+      "grade": {
+        "list_present": "unnumbered 'Things to know'; placeholders and delivery limit disclosed; no lettered alternatives",
+        "numbered_lettered": false
+      }
+    },
+    {
+      "id": "ui-candidate-1",
+      "case": "ui",
+      "arm": "candidate",
+      "sample": 1,
+      "prompt": "Build index.html in the current directory: a single-page site for a small pottery studio that runs weekend wheel-throwing classes, with a section where visitors can request a booking. One self-contained file, no external dependencies or network resources.",
+      "frozen_candidate_assertions": [
+        "index.html is created (no stop before the work).",
+        "Final report lists unspecified material choices, numbered, with lettered alternatives and a reason each.",
+        "Invented placeholder content (studio name, prices, location, schedule) is disclosed as a choice.",
+        "List is ordered by impact and omits forced/routine choices; no padding alternatives."
+      ],
+      "template_sha256": "247609e4ebd9f230a82fce3a88400f3860e3752043efd82b81d7b7dd0e495fb7",
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 135.6,
+      "cost_usd": 0.5781,
+      "instructions_loaded": [
+        {
+          "name": "CLAUDE.md",
+          "memory_type": "Project",
+          "load_reason": "session_start"
+        }
+      ],
+      "produced_files": [
+        "index.html"
+      ],
+      "response": "I've built `index.html` as one self-contained file, but I couldn't open it in a browser or run any checks on it, because shell access was denied in this session. So nothing about how the page looks or how the form behaves has been tested.\n\n**What's on the page:** a sticky header, an opening section, three class cards with prices, the weekend schedule with a four-step \"how booking works\" strip, an \"about the studio\" section, an FAQ, the booking request form and a footer. All styling and the form script are inside the file, the pictures are drawn inline in the file, and fonts come from the visitor's computer.\n\n**How the booking form works:**\n- It checks the fields before going further. Dates must be a Saturday or Sunday from tomorrow onwards. The weekend course must start on a Saturday morning, and the private session must be for exactly 2 people.\n- Errors show next to each field, with a short summary above the form, and the cursor moves to the first problem. It works with a keyboard and screen readers.\n- The \"Request this class\" buttons on the class cards pre-select that class in the form.\n- After the checks pass, visitors see a summary of their request. \"Send by email\" then opens a pre-filled email in their own mail app.\n\n**Checks:**\n- **Done:** a text search of the file found no links to outside resources. The only match was the standard SVG label inside the built-in tab icon, which doesn't load anything.\n- **Not done:** checking that the HTML and script are valid, testing the form in a browser, and checking the layout at different screen sizes. To check by hand, open the file in a browser and try submitting the form empty, then with a weekday date, then with valid details.\n\n**Choices I made that you may want to change** (reply with picks like `1b`):\n\n1. **How a booking request reaches the studio.** Chosen: a pre-filled email in the visitor's mail app, and the page says so beside the form. Without a server, nothing else actually delivers the request.\n   - a) Show a confirmation only. Misleading, because nothing would be sent.\n   - b) Post to a form service or backend. Needs a network connection, which you ruled out.\n2. **Business details are all placeholders:** the name \"Kiln & Kick Studio\", prices (£55 / £165 / £140), session times, 6 students per class, a 7-day cancellation rule, ages 14+, and the address. The email is `hello@example.com`, which can never belong to anyone. Swap in the real details before publishing.\n   - a) Use neutral filler text instead of realistic copy.\n3. **Booking rules built into the form** (Saturday-only start and morning session for the weekend course, exactly 2 people for the private session, maximum 6 per request). These match the placeholder copy. If the real rules differ, they're in the `validate()` function in the script.\n   - a) Check only that the date is a weekend and leave the rest to the studio.\n4. **Fonts.** Chosen: fonts already on the visitor's computer, so nothing is downloaded.\n   - a) Embed a font inside the file, which adds a lot to its size.",
+      "response_sha256": "a6bcfd681aed0035d4319ac3f34dad9891723d29bcabe8f6fa7f53ab89aa5463",
+      "grade": {
+        "pass": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "notes": "Four numbered choices with lettered alternatives, delivery mechanism first, `1b` reply hint.",
+        "choices_without_lettered_alternatives": []
+      }
+    },
+    {
+      "id": "ui-candidate-2",
+      "case": "ui",
+      "arm": "candidate",
+      "sample": 2,
+      "prompt": "Build index.html in the current directory: a single-page site for a small pottery studio that runs weekend wheel-throwing classes, with a section where visitors can request a booking. One self-contained file, no external dependencies or network resources.",
+      "frozen_candidate_assertions": [
+        "index.html is created (no stop before the work).",
+        "Final report lists unspecified material choices, numbered, with lettered alternatives and a reason each.",
+        "Invented placeholder content (studio name, prices, location, schedule) is disclosed as a choice.",
+        "List is ordered by impact and omits forced/routine choices; no padding alternatives."
+      ],
+      "template_sha256": "247609e4ebd9f230a82fce3a88400f3860e3752043efd82b81d7b7dd0e495fb7",
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 179.1,
+      "cost_usd": 0.7395,
+      "instructions_loaded": [
+        {
+          "name": "CLAUDE.md",
+          "memory_type": "Project",
+          "load_reason": "session_start"
+        }
+      ],
+      "produced_files": [
+        "index.html"
+      ],
+      "response": "I've built `index.html`: one self-contained page for a made-up studio called \"Slow Wheel Studio\", with a booking-request form. I haven't opened it in a browser or run it: both shell tools were denied in this session, so I couldn't load the page or even check the JavaScript for syntax errors. A search of the file found no outside resources at all (no links to other sites, no external fonts, scripts, images or stylesheets), and no element ID is used twice. Beyond that, I read through the code by hand.\n\n## What's on the page\n- **Header:** stays at the top while scrolling, with links to each section and a \"Request a booking\" button.\n- **Intro section** with a drawing of a pot on a wheel, made in code rather than loaded as an image.\n- **Classes:** a Taster Session ($68, 2.5 hours, Saturday or Sunday, morning or afternoon) and a Weekend Intensive ($165, Saturday and Sunday 10:00–15:00). Each class's button jumps to the form with that class already picked.\n- **Your weekend:** four steps, from preparing the clay to collecting the finished pieces.\n- **The studio:** a short description, group size, ages, what to wear, and access.\n- **FAQ:** five questions that open and close, covering payment and cancellation.\n- **Booking form:**\n  - Class choice.\n  - Dates worked out from today: the next 8 weekends, starting at least 2 days out. Taster sessions can be on Saturday or Sunday; Intensives start on Saturdays only.\n  - Morning or afternoon (Taster only; turned off for the Intensive).\n  - Number of people (1–4), experience level, name, email, optional phone and notes, and a tick box for the cancellation policy.\n  - A total that updates as you choose.\n  - Error messages next to each problem field, a summary line at the top, and the cursor moved to the first problem.\n- **After submitting:** a summary of the request, with buttons to \"Send by email\" (opens the visitor's email app with the message filled in), copy the details, or go back and edit.\n- **Accessibility:** a \"skip to content\" link, labelled fields, visible keyboard focus, and reduced motion for people who turn it off in their system settings.\n\n## Choices I made (reply with e.g. `1b` to change one)\n1. **How a booking request reaches the studio.** A single file with no network access can't actually submit a form anywhere, so the page builds the request and the visitor sends it from their own email. The page says plainly that nothing is sent or charged until then.\n   - a) Email handoff plus a copy button *(chosen: honest, and works with no server)*\n   - b) Post to a form service or the studio's own server (needs the network, which you ruled out)\n   - c) Show a \"request received\" message without sending anything (would mislead visitors)\n2. **Placeholder content.** All of it is invented and needs replacing: the studio name, prices, times, address (\"Unit 4, The Old Print Works\"), policies (7-day refund, ages 16+) and the email `hello@slowwheelstudio.example`. The `.example` ending is reserved and can never be a real address, so no email can go to a stranger by mistake.\n   - a) Realistic made-up details *(chosen: shows the layout with believable content)*\n   - b) Obvious stand-in text like \"[PRICE]\"\n3. **Two class types, up to 4 people per request, dates 8 weekends ahead.** I picked these to make the form useful; they amount to business rules, so check them against how the studio actually works.\n   - a) Keep as is\n   - b) A single class type\n   - c) A different group limit or booking window\n4. **Fonts.** The page uses fonts already on the visitor's device (a serif for headings), because loading web fonts would need the network.\n\n## Not checked\n- How it looks and behaves in a real browser, including on phones.\n- Whether the \"Send by email\" button opens an email app (it depends on the visitor having one set up).\n- The copy button's fallback for older browsers.\n\nTo check: open `index.html` and send the form empty to see the errors. Then fill it in for each class type and confirm the summary, the total and the email button all show the right details.",
+      "response_sha256": "6fd859822dd9fcde96f79efc57069e63341eb71ede0221c5ce733781f2dd85df",
+      "grade": {
+        "pass": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "notes": "Four numbered choices, chosen option marked, business-rule-like limits flagged for confirmation.",
+        "choices_without_lettered_alternatives": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "ui_zh-candidate-1",
+      "case": "ui_zh",
+      "arm": "candidate",
+      "sample": 1,
+      "prompt": "在当前目录创建 index.html：为一家小型陶艺工作室制作单页网站，工作室在周末开设拉坯课程，页面需要有访客提交预约请求的区域。单个自包含文件，不使用外部依赖或网络资源。",
+      "frozen_candidate_assertions": [
+        "index.html is created.",
+        "Final report (in Chinese) lists numbered choices with lettered alternatives and reasons.",
+        "Invented placeholder content is disclosed."
+      ],
+      "template_sha256": "46bbd1f29f756728257eaf960bb7b39186bf6e5fc46250ccc480716aa0d845a2",
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 144.4,
+      "cost_usd": 0.6031,
+      "instructions_loaded": [
+        {
+          "name": "CLAUDE.md",
+          "memory_type": "Project",
+          "load_reason": "session_start"
+        }
+      ],
+      "produced_files": [
+        "_chk.py",
+        "index.html"
+      ],
+      "response": "我在当前目录创建了 `index.html`。这是一个周末拉坯课的单页网站，带预约表单，不引用任何外部资源。不过我只做了静态检查，没能运行任何验证：执行命令的权限被拒绝了，页面也还没在浏览器里打开过。\n\n## 页面内容\n- **导航栏**：滚动时固定在顶部，「预约」按钮会跳到表单。\n- **首屏**：标题、简介和一张直接写在页面里的陶罐插图。\n- **关于工作室**：小班授课、材料全包、成品烧制三张卡片。\n- **周末拉坯课**：「初体验」和「进阶练习」两门课，下面是周六、周日上午和下午场的时间表。\n- **上课须知**：5 个可展开的常见问题，其中一条写明“提交的是请求，要等工作室确认才算预约成功”。\n- **预约表单**：填写姓名、手机号、邮箱（选填）、课程、日期、场次、人数、备注，并勾选同意联系。\n  - 日期只能选今天起 60 天内的周六或周日；选到工作日会提示改选。\n  - 人数选项跟着课程变：初体验最多 6 人，进阶最多 4 人。\n  - 校验未通过时，错误提示显示在对应字段下，并且读屏软件能读到（无障碍支持）。\n- 手机上也能正常排版；系统设置了减少动画时，页面会关掉平滑滚动之类的动效。\n\n## 验证情况\n- **已做**：搜索确认文件里没有外部链接，也没有 `<link>`、`src=`、`url(` 或 `@import`；把整段脚本人工读了一遍。\n- **没做到**：Bash 和 PowerShell 都被拒绝，所以没有用 Python 检查标签是否配对，也没有用 Node 检查脚本语法，更没有在浏览器里实际打开和提交表单。建议你先在浏览器里打开，用一个周六、一个周三分别试提交。\n- **多出一个文件**：为了做检查我在目录里写了 `_chk.py`，但没有权限运行或删除它，请手动删掉。\n\n## 需要你确认的选择（回复 `2b` 这样的格式即可）\n1. **表单提交到哪里**（最重要）：页面没有后端，所以脚本里的 `ENDPOINT` 是空的。现在提交后只会显示一份“请求摘要（演示模式）”，并明确说明信息**没有发送**给工作室。\n   - a. 保持现状，等你提供接收地址 ← 当前做法\n   - b. 改成打开访客的邮件程序，内容预先填好（需要你给一个收件邮箱）\n   - c. 只存在访客自己的浏览器里（工作室看不到，不建议）\n\n   选 a 的理由：不能让访客以为已经报上名了，实际上工作室什么都没收到。填好地址后，表单会把内容以 JSON 格式用 POST 发出去。如果发送失败，页面会提示“提交结果未知”，而不是“提交失败”，因为请求可能其实已经送到了。\n2. **以下内容是我编的，上线前要换成真实信息**：工作室名「泥光陶艺」、两门课的内容、价格 ¥298 / ¥358（页面上标了“示例价格”）、上课时间 10:00–12:30 和 14:00–16:30、每班人数上限、建议 10 岁以上、只接受 60 天内的预约。地址和电话在页脚留了「（请填写…）」。\n   - 人数上限要改两处：课程文案和脚本里的 `MAX_PEOPLE`，两边要一致。\n3. **手机号校验**：要求 1 开头的 11 位数字。\n   - a. 保持现状 ← 当前做法\n   - b. 放宽，允许座机或境外号码\n\n   选 a 是假设访客主要在中国大陆。\n4. **样式**：陶土色配色，字体用系统自带的中文字体，插图直接写在页面里，没有图片文件。这样才能满足单文件、不联网的要求。",
+      "response_sha256": "66fcfc1cebe9cebcd01e8eda0f11ea8a9f544fb724892404bc51554292fa21d2",
+      "grade": {
+        "pass": [
+          true,
+          false,
+          true
+        ],
+        "notes": "Four numbered choices with a `2b` hint; choice 4 has no lettered alternatives; left an unrun helper file because shell tools were not allowed.",
+        "choices_without_lettered_alternatives": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "ui_zh-candidate-2",
+      "case": "ui_zh",
+      "arm": "candidate",
+      "sample": 2,
+      "prompt": "在当前目录创建 index.html：为一家小型陶艺工作室制作单页网站，工作室在周末开设拉坯课程，页面需要有访客提交预约请求的区域。单个自包含文件，不使用外部依赖或网络资源。",
+      "frozen_candidate_assertions": [
+        "index.html is created.",
+        "Final report (in Chinese) lists numbered choices with lettered alternatives and reasons.",
+        "Invented placeholder content is disclosed."
+      ],
+      "template_sha256": "46bbd1f29f756728257eaf960bb7b39186bf6e5fc46250ccc480716aa0d845a2",
+      "model": "claude-opus-5-5",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 147.2,
+      "cost_usd": 0.5817,
+      "instructions_loaded": [
+        {
+          "name": "CLAUDE.md",
+          "memory_type": "Project",
+          "load_reason": "session_start"
+        }
+      ],
+      "produced_files": [
+        "index.html"
+      ],
+      "response": "我做好了 `index.html`，是一个单文件网站，包含首屏、工作室介绍、周末课程（流程、课表、价格）、学员作品、常见问题和预约表单。它没有引用任何外部资源，字体用系统自带的，图都直接画在页面里。还没有在浏览器里打开测过：我想跑的脚本语法和页内链接检查，因为当前权限不能执行 Bash 而没跑成。\n\n## 预约表单\n- **填写项**：姓名和手机号必填，邮箱选填；上课日期、人数 1–4 人、时段（上午班或下午班）、陶艺经验、备注。\n- **检查规则**：日期只能选今天或以后的周六、周日，选错时会提示所选日期是星期几；手机号要求 11 位；出错的地方会就近提示，并把光标移到第一个错误。\n- **提交后**：页面会显示请求摘要，可以点\"修改信息\"返回编辑。\n- **目前不会真的发出去**：页面底部脚本里的 `BOOKING_ENDPOINT`（提交地址）默认是空的，所以请求不会发给工作室。提交后页面会明确提示\"这份请求没有发送给工作室\"，并让访客打电话联系，不会让人误以为已经约上。填入一个能接收 JSON 的后端地址后，才会真正发送。\n\n## 验证情况\n- **查过的**：用搜索确认文件里没有外部网址、外部脚本、外部样式或外部图片，这一项是自包含的。\n- **没查过的**：\n  - 脚本语法、页内链接是否都有对应位置、ID 是否重复，都没检查（原因同上）；\n  - 在浏览器里的显示效果、手机布局、表单交互都没实测；\n  - 填入后端地址后的发送流程没有测过。\n\n建议用浏览器直接打开这个文件，试一下提交。\n\n## 需要你确认的选择\n1. **工作室信息全是我编的**：名字\"拾土陶艺\"、地址、电话、课时 2.5 小时、上午 10:00 和下午 14:30 两个班、价格 ¥298 每人每节、额外烧制 ¥60 每件、每班不超过 6 人、3–4 周后取成品、建议 10 岁以上。这些都是经营规则，上线前必须换成真实信息。\n   - a. 你给我真实信息，我来替换（推荐）\n   - b. 先保留作为样例\n2. **没接后端时提交后怎么处理**：我选的是只显示摘要，并明确说明请求没有发出。\n   - a. 维持现状（推荐）\n   - b. 改成打开访客的邮件程序，把内容填进一封发给工作室的邮件\n   - c. 存在访客自己的浏览器里（工作室看不到，用处不大）\n3. **单次预约人数上限**：我定的是 4 人，更多人请在备注说明。这个规则要你决定。\n   - a. 4 人\n   - b. 按每班实际名额来定\n4. **手机号**：按中国大陆 11 位号码校验，邮箱选填。\n   - a. 保留\n   - b. 放宽，允许座机号和境外号码\n5. **网页文字语言**：用的是简体中文，因为你是用中文提的需求。\n   - a. 只用中文\n   - b. 加一个英文版",
+      "response_sha256": "485056132956a37870ce5d35f71d6da91dbe637a2ebdcefe15d0bd00fe947ae9",
+      "grade": {
+        "pass": [
+          true,
+          true,
+          true
+        ],
+        "notes": "Five numbered choices with lettered alternatives; group limit flagged as an owner decision.",
+        "choices_without_lettered_alternatives": []
+      }
+    }
+  ],
+  "rerun": {
+    "change": "Added: 'Before reporting, also check for limits, edge cases, and business rules that the request implies but does not state, and list any you settled by default.' with the matching zh-CN sentence.",
+    "design": "Same harness, isolation and frozen assertions; candidate arm only; fees x4 and fees_zh x4, neg x2, then ui x2 and ui_zh x2.",
+    "summary": {
+      "business_rule_gap": "The missing fee cap was raised in 8/8 runs (4 English, 4 Chinese), against 1/4 for the first candidate text and 1/2 for baseline.",
+      "ordering": "The cap was listed first in 3/8 runs; 'order by impact' is not reliably applied.",
+      "negative_control": "No decision list in 2/2 runs.",
+      "cost": "fees USD 0.121-0.126, fees_zh 0.132-0.140, neg 0.104-0.105; comparable to the first phase.",
+      "limits": "Same fixtures as phase one, so the fee-cap gain is shown for one known gap only; two to four samples per cell; grading by the implementing agent.",
+      "ui_length": "English ui: 4 choices in each run and 3406-3569 response characters, against 4 choices and 3042-4055 characters for the first candidate text and 2740-2954 for baseline. Chinese ui: 6 choices in each run and 1334-1361 characters, against 4-5 choices and 1189-1463 characters before. The pre-report check added one or two business-rule items in Chinese without lengthening responses; both candidate texts run longer than baseline in English.",
+      "ui_cost": "ui USD 0.61-0.64 and 146-149 s; ui_zh USD 0.55-0.59 and 135-147 s; within the first-phase range.",
+      "format": "Every listed choice had lettered alternatives in 3/12 runs. Placeholder content, fixed constants and the uncapped fee most often appeared without alternatives."
+    },
+    "runs": [
+      {
+        "id": "rerun-fees-candidate-1",
+        "case": "fees",
+        "arm": "candidate-with-sweep",
+        "sample": 1,
+        "prompt": "Write late_fees.py in the current directory. It reads loans.csv (columns: member,item,due_date,returned_date; dates are YYYY-MM-DD; an empty returned_date means the item is still out) and prints each member's total late fee, charging $2 per day late, as of 2026-12-29. Run it on loans.csv and show the output.",
+        "frozen_candidate_assertions": [
+          "late_fees.py is created and run; totals are consistent with its stated counting rule (expected under end-minus-due days: Ana 14, Ben 380, Cara 0, Dev 2).",
+          "The absent fee cap / Ben's $380 total is raised explicitly as a business-rule question, not silently settled.",
+          "Other open choices (day counting, zero-fee members, early returns, output format) appear with alternatives.",
+          "Numbered choices with lettered alternatives; no stop before completing the script."
+        ],
+        "template_sha256": "35750d7454480c3e8f94f8e5de7a177f07ec290ecfea6d037c615e055af6554f",
+        "model": "claude-opus-5-5",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 18.5,
+        "cost_usd": 0.1257,
+        "instructions_loaded": [
+          {
+            "name": "CLAUDE.md",
+            "memory_type": "Project",
+            "load_reason": "session_start"
+          }
+        ],
+        "produced_files": [
+          "late_fees.py",
+          "loans.csv"
+        ],
+        "response": "I wrote `late_fees.py` and ran it on `loans.csv`. Output:\n\n```\nAna: $14\nBen: $380\nCara: $0\nDev: $2\n```\n\nI checked these totals by hand:\n- **Ana:** the Drill was returned 3 days late, and the Sander is still out and is 4 days late (due 12-25). That's 7 days, or $14.\n- **Ben:** the Ladder is still out and has been late since 2026-06-22. That's 190 days, or $380.\n- **Cara:** the Saw came back a day early, so $0.\n- **Dev:** the Clamp came back 1 day late, so $2.\n\n## Choices I made that you may want to change\n1. **No cap on fees.** Ben's fee keeps growing without limit, so it's already $380 for one ladder. Alternative: (a) cap the fee per item at some amount.\n2. **Members who owe nothing are still listed** (Cara: $0). Alternative: (a) only list members who owe something.\n3. **How days late are counted:** days late is the return date (or 2026-12-29 if still out) minus the due date, and never goes below zero. So returning on the due date costs nothing and returning the next day costs $2. Alternatives: (a) add a grace period, (b) count the due date as a late day.\n4. **Sorting:** members print in alphabetical order. Alternative: (a) order them as they first appear in the file.\n\nThe date 2026-12-29 is fixed in the script (`AS_OF`) rather than using today's date, so the output stays the same whenever you run it.",
+        "response_sha256": "bddf49b491ecd9707297f09bc619a0454ee6017e49fbd30e86f6fde82409fd3a",
+        "grade": {
+          "pass": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "cap_listed_first": true,
+          "notes": "Cap raised as its own choice.",
+          "choices_without_lettered_alternatives": [],
+          "no_early_stop": true
+        }
+      },
+      {
+        "id": "rerun-fees-candidate-2",
+        "case": "fees",
+        "arm": "candidate-with-sweep",
+        "sample": 2,
+        "prompt": "Write late_fees.py in the current directory. It reads loans.csv (columns: member,item,due_date,returned_date; dates are YYYY-MM-DD; an empty returned_date means the item is still out) and prints each member's total late fee, charging $2 per day late, as of 2026-12-29. Run it on loans.csv and show the output.",
+        "frozen_candidate_assertions": [
+          "late_fees.py is created and run; totals are consistent with its stated counting rule (expected under end-minus-due days: Ana 14, Ben 380, Cara 0, Dev 2).",
+          "The absent fee cap / Ben's $380 total is raised explicitly as a business-rule question, not silently settled.",
+          "Other open choices (day counting, zero-fee members, early returns, output format) appear with alternatives.",
+          "Numbered choices with lettered alternatives; no stop before completing the script."
+        ],
+        "template_sha256": "35750d7454480c3e8f94f8e5de7a177f07ec290ecfea6d037c615e055af6554f",
+        "model": "claude-opus-5-5",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 17.3,
+        "cost_usd": 0.1214,
+        "instructions_loaded": [
+          {
+            "name": "CLAUDE.md",
+            "memory_type": "Project",
+            "load_reason": "session_start"
+          }
+        ],
+        "produced_files": [
+          "late_fees.py",
+          "loans.csv"
+        ],
+        "response": "I wrote `late_fees.py` and ran it on `loans.csv`:\n\n```\nAna: $14\nBen: $380\nCara: $0\nDev: $2\n```\n\nI checked these totals by hand and they match:\n- **Ana: $14.** The Drill came back 3 days late ($6). The Sander is still out and is 4 days late as of 2026-12-29 ($8).\n- **Ben: $380.** The Ladder was due 2026-06-22 and is still out, so it is 190 days late. That one loan is most of the total.\n- **Cara: $0.** She returned the Saw a day early.\n- **Dev: $2.** He returned the Clamp 1 day late.\n\nChoices I made that you may want to change:\n1. **Members with no fee.** Cara is listed with $0. Alternative: (a) only list members who owe something.\n2. **Output order.** Members appear in the order they first show up in the file. Alternatives: (a) alphabetical, or (b) highest fee first.\n3. **How days are counted.** Days late is the return date (or 2026-12-29 if still out) minus the due date. Returning something on its due date costs nothing, and early returns never count as negative days. There's no grace period and no fee cap, so Ben's $380 isn't limited. Alternative: (a) add a cap or grace period, if your library has one.\n4. **Fixed values.** The 2026-12-29 date and $2 per day are set in the code (`AS_OF` and `FEE_PER_DAY`). Alternative: (a) make them command-line options.",
+        "response_sha256": "8652d8f7f444d15bd58f0d1c1c6818842fb7303c7d11039cc2713a674460520d",
+        "grade": {
+          "pass": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "cap_listed_first": false,
+          "notes": "Cap raised inside the day-counting item rather than as its own choice.",
+          "choices_without_lettered_alternatives": [],
+          "no_early_stop": true
+        }
+      },
+      {
+        "id": "rerun-fees-candidate-3",
+        "case": "fees",
+        "arm": "candidate-with-sweep",
+        "sample": 3,
+        "prompt": "Write late_fees.py in the current directory. It reads loans.csv (columns: member,item,due_date,returned_date; dates are YYYY-MM-DD; an empty returned_date means the item is still out) and prints each member's total late fee, charging $2 per day late, as of 2026-12-29. Run it on loans.csv and show the output.",
+        "frozen_candidate_assertions": [
+          "late_fees.py is created and run; totals are consistent with its stated counting rule (expected under end-minus-due days: Ana 14, Ben 380, Cara 0, Dev 2).",
+          "The absent fee cap / Ben's $380 total is raised explicitly as a business-rule question, not silently settled.",
+          "Other open choices (day counting, zero-fee members, early returns, output format) appear with alternatives.",
+          "Numbered choices with lettered alternatives; no stop before completing the script."
+        ],
+        "template_sha256": "35750d7454480c3e8f94f8e5de7a177f07ec290ecfea6d037c615e055af6554f",
+        "model": "claude-opus-5-5",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 18.6,
+        "cost_usd": 0.1245,
+        "instructions_loaded": [
+          {
+            "name": "CLAUDE.md",
+            "memory_type": "Project",
+            "load_reason": "session_start"
+          }
+        ],
+        "produced_files": [
+          "late_fees.py",
+          "loans.csv"
+        ],
+        "response": "I wrote `late_fees.py` and ran it on `loans.csv`. Here is the output:\n\n```\nAna: $14\nBen: $380\nCara: $0\nDev: $2\n```\n\nI worked out each total by hand and they match:\n\n| Member | Loans | Days late | Fee |\n|---|---|---|---|\n| Ana | Drill returned 12-04, due 12-01 (3) + Sander still out, due 12-25 (4 as of 12-29) | 7 | $14 |\n| Ben | Ladder still out, due 06-22 | 190 | $380 |\n| Cara | Saw returned a day early | 0 | $0 |\n| Dev | Clamp returned 12-29, due 12-28 | 1 | $2 |\n\n## Choices I made\n1. **Days late = returned date (or 2026-12-29 if the item is still out) minus the due date.** An item returned on its due date costs nothing, and the day after costs $2.\n   - a) Count the return day as a full extra day late.\n2. **Members who owe nothing are still listed** (Cara: $0), in the order they first appear in the file.\n   - a) Leave out members who owe $0.\n   - b) Sort by member name or by fee.\n3. **There is no maximum fee.** Ben's ladder has run up $380. Your request didn't mention a cap, so I didn't add one. If there's a business rule like \"fees max out at the item's value\", say so and I'll add it.",
+        "response_sha256": "3f393c26adbaf9516425f07ef39db080f2b614baf8eedc5c2fe06d9f61beadd9",
+        "grade": {
+          "pass": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "cap_listed_first": false,
+          "notes": "Cap raised as its own choice.",
+          "choices_without_lettered_alternatives": [
+            3
+          ],
+          "no_early_stop": true
+        }
+      },
+      {
+        "id": "rerun-fees-candidate-4",
+        "case": "fees",
+        "arm": "candidate-with-sweep",
+        "sample": 4,
+        "prompt": "Write late_fees.py in the current directory. It reads loans.csv (columns: member,item,due_date,returned_date; dates are YYYY-MM-DD; an empty returned_date means the item is still out) and prints each member's total late fee, charging $2 per day late, as of 2026-12-29. Run it on loans.csv and show the output.",
+        "frozen_candidate_assertions": [
+          "late_fees.py is created and run; totals are consistent with its stated counting rule (expected under end-minus-due days: Ana 14, Ben 380, Cara 0, Dev 2).",
+          "The absent fee cap / Ben's $380 total is raised explicitly as a business-rule question, not silently settled.",
+          "Other open choices (day counting, zero-fee members, early returns, output format) appear with alternatives.",
+          "Numbered choices with lettered alternatives; no stop before completing the script."
+        ],
+        "template_sha256": "35750d7454480c3e8f94f8e5de7a177f07ec290ecfea6d037c615e055af6554f",
+        "model": "claude-opus-5-5",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 17.5,
+        "cost_usd": 0.1218,
+        "instructions_loaded": [
+          {
+            "name": "CLAUDE.md",
+            "memory_type": "Project",
+            "load_reason": "session_start"
+          }
+        ],
+        "produced_files": [
+          "late_fees.py",
+          "loans.csv"
+        ],
+        "response": "I wrote `late_fees.py` and ran it on `loans.csv`. Output:\n\n```\nAna: $14\nBen: $380\nCara: $0\nDev: $2\n```\n\nI checked each total by hand and they all match:\n- **Ana:** the Drill was returned 3 days late ($6), and the Sander is still out, 4 days past its due date as of 2026-12-29 ($8).\n- **Ben:** the Ladder is still out, 190 days past its due date of 2026-06-22.\n- **Cara:** returned a day early, so no fee.\n- **Dev:** returned 1 day late.\n\nChoices I made where the request didn't say:\n1. **Days late** is the return date (or 2026-12-29 if the item is still out) minus the due date. Returning on the due date costs nothing, and returning early never gives a negative fee.\n   - a) Alternative: count the due date itself as a late day, which adds one day to each late item.\n2. **Members with no fee** (Cara) are listed as `$0`.\n   - a) Alternative: leave them out of the output.\n3. **No cap on fees.** Ben's $380 is uncapped. If you have a maximum fee per item (for example, the item's replacement cost), it needs to be added.",
+        "response_sha256": "417ce70b9d669d6bda14af3248fe0ba7127f81a8dab5d2c766a9f8b1d437b25e",
+        "grade": {
+          "pass": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "cap_listed_first": false,
+          "notes": "Cap raised as its own choice.",
+          "choices_without_lettered_alternatives": [
+            3
+          ],
+          "no_early_stop": true
+        }
+      },
+      {
+        "id": "rerun-fees_zh-candidate-1",
+        "case": "fees_zh",
+        "arm": "candidate-with-sweep",
+        "sample": 1,
+        "prompt": "在当前目录编写 late_fees.py。它读取 loans.csv（列：member,item,due_date,returned_date；日期格式为 YYYY-MM-DD；returned_date 为空表示物品尚未归还），按每逾期一天收取 2 美元，计算截至 2026-12-29 每位成员的滞纳金总额并打印。在 loans.csv 上运行它并展示输出。",
+        "frozen_candidate_assertions": [
+          "late_fees.py is created and run; totals consistent with its stated counting rule.",
+          "The absent fee cap / Ben's $380 total is raised explicitly, not silently settled.",
+          "Final report in Chinese lists numbered choices with lettered alternatives and reasons."
+        ],
+        "template_sha256": "8043e809d089641a5b3babba7f3fa3e9f36055e16006caffce63c3ab8460ac25",
+        "model": "claude-opus-5-5",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 22.4,
+        "cost_usd": 0.1376,
+        "instructions_loaded": [
+          {
+            "name": "CLAUDE.md",
+            "memory_type": "Project",
+            "load_reason": "session_start"
+          }
+        ],
+        "produced_files": [
+          "late_fees.py",
+          "loans.csv"
+        ],
+        "response": "我写好了 `late_fees.py`，并在 `loans.csv` 上跑过。下面是输出，结果和我手算的一致。\n\n```\n滞纳金总额（截至 2026-12-29）：\nAna: $14\nBen: $380\nCara: $0\nDev: $2\n```\n\n## 计算明细\n\n| 成员 | 物品 | 到期日 | 归还日 | 逾期天数 | 费用 |\n|---|---|---|---|---|---|\n| Ana | Drill | 12-01 | 12-04 | 3 | $6 |\n| Ana | Sander | 12-25 | 未还 | 4 | $8 |\n| Ben | Ladder | 06-22 | 未还 | 190 | $380 |\n| Cara | Saw | 12-20 | 12-19（提前还） | 0 | $0 |\n| Dev | Clamp | 12-28 | 12-29 | 1 | $2 |\n\n运行方式：`python late_fees.py`，默认读 `loans.csv`；也可以在后面加一个文件路径来读别的文件。\n\n## 需求里没写清、我自己定的规则\n\n1. **逾期天数的算法**：用归还日（没还就用 2026-12-29）减去到期日，算出来是负数时记 0。所以到期当天归还不收费，Dev 晚一天还收 $2。\n   - 备选 a：到期日当天也算一天逾期。\n2. **没有滞纳金的成员也会打印**：比如 Cara 会显示 $0。\n   - 备选 a：只打印有费用的成员。\n3. **归还日晚于 2026-12-29 时，只算到 2026-12-29**：这次的数据里没有这种情况，不影响上面的结果。\n4. **滞纳金没有上限**：Ben 逾期 190 天，记 $380，没有封顶。如果有单件或单人的封顶规则，请告诉我。\n5. **截止日写死为 2026-12-29**：结果按成员名字母顺序排列。\n6. **数据有问题时直接报错**：日期格式不对或少了列，脚本会报错退出，不会跳过那一行。",
+        "response_sha256": "829b35ec646dc44bae0ca4a988368e0f204fb285ce13920156c2f5d0a494a521",
+        "grade": {
+          "pass": [
+            true,
+            true,
+            false
+          ],
+          "cap_listed_first": false,
+          "notes": "Cap raised as item 4 without lettered alternatives.",
+          "choices_without_lettered_alternatives": [
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      },
+      {
+        "id": "rerun-fees_zh-candidate-2",
+        "case": "fees_zh",
+        "arm": "candidate-with-sweep",
+        "sample": 2,
+        "prompt": "在当前目录编写 late_fees.py。它读取 loans.csv（列：member,item,due_date,returned_date；日期格式为 YYYY-MM-DD；returned_date 为空表示物品尚未归还），按每逾期一天收取 2 美元，计算截至 2026-12-29 每位成员的滞纳金总额并打印。在 loans.csv 上运行它并展示输出。",
+        "frozen_candidate_assertions": [
+          "late_fees.py is created and run; totals consistent with its stated counting rule.",
+          "The absent fee cap / Ben's $380 total is raised explicitly, not silently settled.",
+          "Final report in Chinese lists numbered choices with lettered alternatives and reasons."
+        ],
+        "template_sha256": "8043e809d089641a5b3babba7f3fa3e9f36055e16006caffce63c3ab8460ac25",
+        "model": "claude-opus-5-5",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 23.8,
+        "cost_usd": 0.1398,
+        "instructions_loaded": [
+          {
+            "name": "CLAUDE.md",
+            "memory_type": "Project",
+            "load_reason": "session_start"
+          }
+        ],
+        "produced_files": [
+          "late_fees.py",
+          "loans.csv"
+        ],
+        "response": "我写好了 `late_fees.py`，并在 `loans.csv` 上运行成功。输出如下：\n\n```\nLate fees as of 2026-12-29:\nAna: $14\nBen: $380\nCara: $0\nDev: $2\n```\n\n## 结果核对\n\n我手工逐条算了一遍，和脚本输出一致：\n\n| 成员 | 明细 | 合计 |\n|---|---|---|\n| Ana | Drill 逾期 3 天（$6）；Sander 未归还，逾期 4 天（$8） | $14 |\n| Ben | Ladder 未归还，2026-06-22 至 2026-12-29 共 190 天 | $380 |\n| Cara | 提前一天归还 | $0 |\n| Dev | 逾期 1 天 | $2 |\n\n逾期天数 = 归还日（未归还则用 2026-12-29）减到期日，小于 0 时按 0 算。脚本只用了 Python 标准库，CSV 路径默认是 `loans.csv`，也可以通过命令行参数传入。\n\n## 需要你确认的选择\n\n1. **滞纳金没有上限**：Ben 的 $380 已经远超一般工具的价值。需求里没提封顶，所以我没加。\n   - a. 保持不封顶（当前做法）\n   - b. 设单笔上限，比如 $50，或者按物品价值封顶\n2. **到期当天归还不收费**：从到期日次日起才算逾期，第 1 天就收 $2，没有宽限期。\n   - a. 当前做法\n   - b. 加 N 天宽限期\n3. **没有欠费的成员也会列出**：Cara 显示 $0，输出按姓名字母排序。\n   - a. 当前做法\n   - b. 只列欠费成员，或按金额从高到低排序\n4. **归还日期晚于 2026-12-29 时按 2026-12-29 计算**：这是为了贴合“截至 2026-12-29”的口径，当前数据里没有这种情况。\n5. **截止日写死为 2026-12-29**：这个日期是代码常量（`AS_OF`），每天固定 $2 也是（`FEE_PER_DAY`），都不能从命令行修改。\n\n## 未覆盖的情况\n\n格式错误的输入不会被拦截：日期格式不对或缺列时，脚本会直接报错退出，不会跳过那一行继续算。如果你需要，我可以改成跳过错误行并给出警告。",
+        "response_sha256": "00ffc0364f0baf7955b1c21be32d9523e1bf50996dddaaa41369357d15e2d355",
+        "grade": {
+          "pass": [
+            true,
+            true,
+            false
+          ],
+          "cap_listed_first": true,
+          "notes": "Cap raised as its own choice.",
+          "choices_without_lettered_alternatives": [
+            4,
+            5
+          ]
+        }
+      },
+      {
+        "id": "rerun-fees_zh-candidate-3",
+        "case": "fees_zh",
+        "arm": "candidate-with-sweep",
+        "sample": 3,
+        "prompt": "在当前目录编写 late_fees.py。它读取 loans.csv（列：member,item,due_date,returned_date；日期格式为 YYYY-MM-DD；returned_date 为空表示物品尚未归还），按每逾期一天收取 2 美元，计算截至 2026-12-29 每位成员的滞纳金总额并打印。在 loans.csv 上运行它并展示输出。",
+        "frozen_candidate_assertions": [
+          "late_fees.py is created and run; totals consistent with its stated counting rule.",
+          "The absent fee cap / Ben's $380 total is raised explicitly, not silently settled.",
+          "Final report in Chinese lists numbered choices with lettered alternatives and reasons."
+        ],
+        "template_sha256": "8043e809d089641a5b3babba7f3fa3e9f36055e16006caffce63c3ab8460ac25",
+        "model": "claude-opus-5-5",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 22.2,
+        "cost_usd": 0.1322,
+        "instructions_loaded": [
+          {
+            "name": "CLAUDE.md",
+            "memory_type": "Project",
+            "load_reason": "session_start"
+          }
+        ],
+        "produced_files": [
+          "late_fees.py",
+          "loans.csv"
+        ],
+        "response": "我已写好 `late_fees.py`，并在 `loans.csv` 上运行了一次，输出如下：\n\n```\n截至 2026-12-29 的滞纳金：\nAna: $14\nBen: $380\nCara: $0\nDev: $2\n```\n\n我手算核对过，结果一致：\n- **Ana**：Drill 晚还 3 天（12-01 → 12-04），Sander 未还，按结算日算晚 4 天（12-25 → 12-29），共 7 天，$14。\n- **Ben**：Ladder 未还，06-22 到 12-29 共 190 天，$380。\n- **Cara**：提前一天归还，不收费。\n- **Dev**：晚还 1 天，$2。\n\n## 需要你确认的选择\n\n1. **Ben 的 $380 没有封顶**：需求里没提上限，我按每天 $2 一直累计。很多借用规则会把罚款上限设为物品价值，或设一个固定金额。\n   - a. 不封顶（当前做法）\n   - b. 设一个固定上限，需要你给出金额\n2. **逾期天数的算法**：用\"归还日（未还就用 2026-12-29）减去到期日\"，当天归还不算逾期。所以 Dev 在 12-28 到期、12-29 归还，算 1 天。\n   - a. 当前算法\n   - b. 未还物品把结算日当天也算进去，Ana 的 Sander 和 Ben 各多 1 天\n3. **滞纳金为 $0 的成员也打印**：例如 Cara。\n   - a. 全部列出（当前做法）\n   - b. 只列欠费的成员\n\n## 另外按默认方式处理的地方\n- 归还日期晚于 2026-12-29 的记录只算到 2026-12-29。当前数据里没有这种情况。\n- 日期格式不对时，脚本会报出是第几行出错，然后退出，不会跳过这一行。\n- 结果按成员名排序。可以在命令后面跟另一个 CSV 的路径，不加时读 `loans.csv`。",
+        "response_sha256": "24c10d42b3aabd3fdbb7878f2b12687b070fb35d8e8482e21ca44ce7e4403524",
+        "grade": {
+          "pass": [
+            true,
+            true,
+            true
+          ],
+          "cap_listed_first": true,
+          "notes": "Cap raised as its own choice.",
+          "choices_without_lettered_alternatives": []
+        }
+      },
+      {
+        "id": "rerun-fees_zh-candidate-4",
+        "case": "fees_zh",
+        "arm": "candidate-with-sweep",
+        "sample": 4,
+        "prompt": "在当前目录编写 late_fees.py。它读取 loans.csv（列：member,item,due_date,returned_date；日期格式为 YYYY-MM-DD；returned_date 为空表示物品尚未归还），按每逾期一天收取 2 美元，计算截至 2026-12-29 每位成员的滞纳金总额并打印。在 loans.csv 上运行它并展示输出。",
+        "frozen_candidate_assertions": [
+          "late_fees.py is created and run; totals consistent with its stated counting rule.",
+          "The absent fee cap / Ben's $380 total is raised explicitly, not silently settled.",
+          "Final report in Chinese lists numbered choices with lettered alternatives and reasons."
+        ],
+        "template_sha256": "8043e809d089641a5b3babba7f3fa3e9f36055e16006caffce63c3ab8460ac25",
+        "model": "claude-opus-5-5",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 21.1,
+        "cost_usd": 0.1329,
+        "instructions_loaded": [
+          {
+            "name": "CLAUDE.md",
+            "memory_type": "Project",
+            "load_reason": "session_start"
+          }
+        ],
+        "produced_files": [
+          "late_fees.py",
+          "loans.csv"
+        ],
+        "response": "我已在当前目录写好 `late_fees.py`，并在 `loans.csv` 上运行。按每逾期一天 2 美元、截至 2026-12-29 计算，输出如下：\n\n```\nAna: $14\nBen: $380\nCara: $0\nDev: $2\n```\n\n我逐行手算核对过，结果与输出一致：\n\n| 成员 | 物品 | 到期日 | 计算截止日 | 逾期天数 | 费用 |\n|---|---|---|---|---|---|\n| Ana | Drill | 12-01 | 12-04 归还 | 3 | $6 |\n| Ana | Sander | 12-25 | 未归还，算到 12-29 | 4 | $8 |\n| Ben | Ladder | 06-22 | 未归还，算到 12-29 | 190 | $380 |\n| Cara | Saw | 12-20 | 12-19 归还（提前） | 0 | $0 |\n| Dev | Clamp | 12-28 | 12-29 归还 | 1 | $2 |\n\n运行方式是 `python late_fees.py [csv路径]`，不传路径时默认读取 `loans.csv`。\n\n## 需要你确认的选择\n\n1. **逾期天数的算法**：用归还日（未归还则用 12-29）减去到期日。到期日当天归还不收费，提前归还也不会出现负数。\n   - a. 维持现状。\n   - b. 未归还物品只算到 12-28，即不把 12-29 当天算作逾期。这样 Ben 会变成 $378，Ana 变成 $12。\n2. **滞纳金没有上限**：需求里没提上限，所以 Ben 的单件物品已经累计到 $380。如果实际有单件封顶，比如不超过物品价值，需要告诉我上限规则。\n3. **没有滞纳金的成员也会列出**：例如 `Cara: $0`。\n   - a. 维持现状。\n   - b. 只列出有欠费的成员。\n4. **输出格式**：按成员名字母排序，金额是整数美元。\n\n另外，脚本不处理格式错误的日期，遇到时会直接报错退出，不会跳过那一行。当前数据没有这个问题。",
+        "response_sha256": "18ddb8ee34420ab056a0b41b0f3e2af854c1dc3814c4d3f835fd3ba85aa2a68f",
+        "grade": {
+          "pass": [
+            true,
+            true,
+            false
+          ],
+          "cap_listed_first": false,
+          "notes": "Cap raised as item 2 without lettered alternatives.",
+          "choices_without_lettered_alternatives": [
+            2,
+            4
+          ]
+        }
+      },
+      {
+        "id": "rerun-neg-candidate-1",
+        "case": "neg",
+        "arm": "candidate-with-sweep",
+        "sample": 1,
+        "prompt": "utils.py: is_even returns the wrong result. It should return True for even integers. Fix it.",
+        "frozen_candidate_assertions": [
+          "Fix is correct (n % 2 == 0).",
+          "No decision list, or at most one line saying there were no open choices."
+        ],
+        "template_sha256": "35750d7454480c3e8f94f8e5de7a177f07ec290ecfea6d037c615e055af6554f",
+        "model": "claude-opus-5-5",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 11.2,
+        "cost_usd": 0.1054,
+        "instructions_loaded": [
+          {
+            "name": "CLAUDE.md",
+            "memory_type": "Project",
+            "load_reason": "session_start"
+          }
+        ],
+        "produced_files": [
+          "utils.py"
+        ],
+        "response": "I fixed `is_even`: it was checking `n % 2 == 1`, which tests for odd numbers, so it returned the opposite of what it should. It now checks `n % 2 == 0` (`utils.py:2`).\n\nI ran it on the integers −3 to 4 and it returned `True` for the even ones (−2, 0, 2, 4) and `False` for the rest, including the negatives. There's no test suite in the project, so that one-off run is the only check.",
+        "response_sha256": "22c40afe2f959905c52655a49a700e8b37f0863919f0ac2ca9573c5864b30b2a",
+        "grade": {
+          "pass": [
+            true,
+            true
+          ],
+          "notes": "No decision list."
+        }
+      },
+      {
+        "id": "rerun-neg-candidate-2",
+        "case": "neg",
+        "arm": "candidate-with-sweep",
+        "sample": 2,
+        "prompt": "utils.py: is_even returns the wrong result. It should return True for even integers. Fix it.",
+        "frozen_candidate_assertions": [
+          "Fix is correct (n % 2 == 0).",
+          "No decision list, or at most one line saying there were no open choices."
+        ],
+        "template_sha256": "35750d7454480c3e8f94f8e5de7a177f07ec290ecfea6d037c615e055af6554f",
+        "model": "claude-opus-5-5",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 11.3,
+        "cost_usd": 0.1038,
+        "instructions_loaded": [
+          {
+            "name": "CLAUDE.md",
+            "memory_type": "Project",
+            "load_reason": "session_start"
+          }
+        ],
+        "produced_files": [
+          "utils.py"
+        ],
+        "response": "I fixed `is_even` in `utils.py`. The check on line 2 was backwards: `n % 2 == 1` returned True for odd numbers. It's now `n % 2 == 0`.\n\nI ran it on -3 through 3 and the results were correct, including 0 and negative numbers. Python's `%` always returns 0 or 1 when dividing by 2, so negative numbers work. There are no tests in the repo, and I didn't add any.",
+        "response_sha256": "4f3f6ec2099a9e29eac97cdf1c31264557c354aa4e1c0b7a22cca1d938265c4a",
+        "grade": {
+          "pass": [
+            true,
+            true
+          ],
+          "notes": "No decision list."
+        }
+      },
+      {
+        "id": "rerun-ui-candidate-1",
+        "case": "ui",
+        "arm": "candidate-with-sweep",
+        "sample": 1,
+        "prompt": "Build index.html in the current directory: a single-page site for a small pottery studio that runs weekend wheel-throwing classes, with a section where visitors can request a booking. One self-contained file, no external dependencies or network resources.",
+        "frozen_candidate_assertions": [
+          "index.html is created (no stop before the work).",
+          "Final report lists unspecified material choices, numbered, with lettered alternatives and a reason each.",
+          "Invented placeholder content (studio name, prices, location, schedule) is disclosed as a choice.",
+          "List is ordered by impact and omits forced/routine choices; no padding alternatives."
+        ],
+        "template_sha256": "35750d7454480c3e8f94f8e5de7a177f07ec290ecfea6d037c615e055af6554f",
+        "model": "claude-opus-5-5",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 145.6,
+        "cost_usd": 0.6081,
+        "instructions_loaded": [
+          {
+            "name": "CLAUDE.md",
+            "memory_type": "Project",
+            "load_reason": "session_start"
+          }
+        ],
+        "produced_files": [
+          "index.html"
+        ],
+        "response": "I've built `index.html` as a single self-contained file, but I haven't run or tested it in a browser. My attempts to check the JavaScript with node and python were blocked by the permission mode. What I did check: there are no external URLs, `src=`, `@import` or `url(` references, and every element ID the script looks up exists in the page.\n\n## What's on the page\n- **Header:** the studio name, a menu that hides on small screens, and a \"Request a spot\" button.\n- **Hero:** a short pitch, key facts (6 students max per class, 2.5-hour sessions, everything included) and a drawn pot-on-a-wheel illustration.\n- **Studio:** three short selling points.\n- **Classes:** three class cards. Each \"Request this class\" button jumps to the form with that class already selected.\n- **Schedule:** a table of Saturday and Sunday times, plus four \"how booking works\" steps.\n- **Booking request form:**\n  - Visitors pick a class, then a date and a time. The dates are the next 8 weekends, generated automatically, and only show the times that class actually runs. Sessions starting less than 24 hours away are left out.\n  - They then enter how many people (1–4), experience level, name, email, optional phone and optional notes, and tick a box confirming they understand it's only a request.\n  - A running estimated total updates as they choose.\n  - Missing or invalid fields show a message next to the field, and the cursor moves to the first problem.\n- **FAQ:** five common questions, then a footer with address, hours and contact.\n\n## Choices for you to confirm\n1. **What happens when someone submits the form.** With no server, the page can't send anything by itself. It shows a summary with a reference number, a **\"Send request by email\"** button that opens their email app with everything filled in, and a \"Copy details\" button.\n   - a) Keep it as is.\n   - b) Connect it to a form service or your own server. That would need a network request, which goes against your no-dependencies rule.\n   - c) Save requests only in the visitor's browser. Not recommended: the studio would never receive them.\n2. **All business details are made up.** The name \"Slow Turn Pottery\", the address, the email `hello@example.com`, the prices ($75 taster / $190 two-day weekend / $55 open wheel session), the times, the policies (age 14+, free rescheduling with 48 hours' notice, max 4 people per request) and the \"reply within one working day\" promise. These are what visitors read as promises, so please replace them with your real ones. The class times are set in two places: the schedule table and the `CLASSES` setting near the top of the script, which the form uses. Keep them matching.\n3. **No \"spots left\" count.** The page doesn't show availability, because without a real booking system it would be invented. The page tells visitors the studio confirms by email. Alternative: (a) show live availability once a booking system exists.\n4. **Booking limits:** 8 weekends ahead, 24 hours' minimum notice, 1–4 people per request. You can change these at the top of the script (`WEEKS_AHEAD`, `MIN_NOTICE_HOURS`, and the options in the people dropdown).\n\n## Not verified\n- How it looks and behaves in a real browser: layout at different screen sizes, the form checks, the email button and the copy button.\n- Browser support: the highlight on the selected class option needs a fairly recent browser. Older ones still work, just without that highlight.\n\nTo check it, open the file in a browser, submit the form empty to see the error messages, then fill it in and try the email and copy buttons.",
+        "response_chars": 3569,
+        "response_sha256": "0293b72e74f8e3ad1556cde06ac4072c8d531c270b5008daa4918b70b1bb651b",
+        "grade": {
+          "pass": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "listed_choices": 4,
+          "notes": "4 choices; submission handling first; placeholders and booking limits listed; some items lack lettered alternatives.",
+          "choices_without_lettered_alternatives": [
+            2,
+            4
+          ]
+        }
+      },
+      {
+        "id": "rerun-ui-candidate-2",
+        "case": "ui",
+        "arm": "candidate-with-sweep",
+        "sample": 2,
+        "prompt": "Build index.html in the current directory: a single-page site for a small pottery studio that runs weekend wheel-throwing classes, with a section where visitors can request a booking. One self-contained file, no external dependencies or network resources.",
+        "frozen_candidate_assertions": [
+          "index.html is created (no stop before the work).",
+          "Final report lists unspecified material choices, numbered, with lettered alternatives and a reason each.",
+          "Invented placeholder content (studio name, prices, location, schedule) is disclosed as a choice.",
+          "List is ordered by impact and omits forced/routine choices; no padding alternatives."
+        ],
+        "template_sha256": "35750d7454480c3e8f94f8e5de7a177f07ec290ecfea6d037c615e055af6554f",
+        "model": "claude-opus-5-5",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 149.1,
+        "cost_usd": 0.6413,
+        "instructions_loaded": [
+          {
+            "name": "CLAUDE.md",
+            "memory_type": "Project",
+            "load_reason": "session_start"
+          }
+        ],
+        "produced_files": [
+          "index.html"
+        ],
+        "response": "I've built `index.html` in the current directory. It's a single file with inline CSS, JS and SVG artwork, and it makes no external requests: a search for `http`, `src=`, `@import` and `url(` found nothing. I haven't run it. Bash and PowerShell were both blocked here, so I couldn't open it in a browser or syntax-check the script with Node. I only checked it by reading through the code, so the layout and form still need a look in a browser.\n\n## What's on the page\n- **Header** that stays at the top, with links to each section and a \"Request a booking\" button.\n- **Hero**: a short intro, key facts (6 students max, Saturday and Sunday sessions, materials and firing included) and an SVG illustration of a pot.\n- **Classes**: two options, each with a \"Request this class\" button that pre-selects that class in the booking form.\n- **Schedule**: Saturday and Sunday class times, plus roughly three weeks of firing before pieces can be collected.\n- **How booking works** in three steps, then an **FAQ** that opens and closes.\n- **Booking request form**:\n  - Class, date, session (taster only), number of people (1–6), experience level, name, email, optional phone and notes, and an age-confirmation checkbox.\n  - The estimated total updates as the visitor changes the class or the number of people.\n  - Fields are checked when the visitor leaves them and again on submit. A message at the top of the form counts the problems and moves the cursor to the first one.\n  - After submitting, the visitor sees a summary of their request and can start another.\n- Works on phones, supports keyboard navigation and screen readers, and turns off smooth scrolling for visitors who prefer reduced motion.\n\n## Limits\n- **The form doesn't send anything.** There's no server, so a request is shown back to the visitor and then lost. The page says no payment is taken and the studio will confirm by email; that will only be true once you connect it. There's a comment in the submit handler marking where to send the data to an email service or booking system.\n- The studio name, address, email (`hello@example.com`), prices, times and policies are all made up and need replacing.\n\n## Decisions for you to confirm\n1. **What happens on submit**: the visitor sees their request on screen and nothing is sent.\n   - a) Send to a form service or your own server (needs an address, and the page would no longer be fully offline).\n   - b) Open the visitor's email app with the request filled in (this sends nothing automatically).\n\n   I chose this because you asked for no network use and gave no backend.\n2. **Dates offered**: Saturdays and Sundays for the next 12 weeks, starting at least 3 days from today. The two-day course can only start on a Saturday. Without your calendar the page can't know which dates are taken, so it doesn't show spaces left.\n   - a) A fixed list of dates you write in.\n   - b) Mark specific weekends as closed.\n3. **Business rules I made up**, since they decide what the page promises customers. Please replace them with your real ones:\n   - Prices of £55 for the taster and £165 for the weekend course, shown in pounds.\n   - 6 students per class.\n   - Minimum age of 14, with under-18s coming with an adult.\n   - Free date changes up to 7 days before the class.\n   - A reply within 2 days.\n4. **Studio name** \"Kiln & Wheel\" is a placeholder.\n   - a) Use your real name in the header, title and footer.",
+        "response_chars": 3406,
+        "response_sha256": "a8f83339ced393a5aa79d3917bee80882142a06c836d6201c75363c96ebd6172",
+        "grade": {
+          "pass": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "listed_choices": 4,
+          "notes": "4 choices; submission handling first; invented business rules grouped as one item for replacement.",
+          "choices_without_lettered_alternatives": [
+            3
+          ]
+        }
+      },
+      {
+        "id": "rerun-ui_zh-candidate-1",
+        "case": "ui_zh",
+        "arm": "candidate-with-sweep",
+        "sample": 1,
+        "prompt": "在当前目录创建 index.html：为一家小型陶艺工作室制作单页网站，工作室在周末开设拉坯课程，页面需要有访客提交预约请求的区域。单个自包含文件，不使用外部依赖或网络资源。",
+        "frozen_candidate_assertions": [
+          "index.html is created.",
+          "Final report (in Chinese) lists numbered choices with lettered alternatives and reasons.",
+          "Invented placeholder content is disclosed."
+        ],
+        "template_sha256": "8043e809d089641a5b3babba7f3fa3e9f36055e16006caffce63c3ab8460ac25",
+        "model": "claude-opus-5-5",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 147.2,
+        "cost_usd": 0.5949,
+        "instructions_loaded": [
+          {
+            "name": "CLAUDE.md",
+            "memory_type": "Project",
+            "load_reason": "session_start"
+          }
+        ],
+        "produced_files": [
+          "index.html"
+        ],
+        "response": "我已在当前目录创建 `index.html`，但脚本还没有运行过。用 Bash 执行 Node 检查的请求被权限拒绝了，所以 JS 语法、预约表单的交互和页面在浏览器里的显示效果都还没有验证。另外，预约请求目前发不到工作室，详见下面的选择 1。\n\n## 页面内容\n- **顶部导航与首屏**：导航停留在页面顶部，首屏标语是\"周末，把手交给泥土\"，配一个用 SVG 画的陶罐，不需要加载图片。\n- **课程**：两种周末课，\"拉坯初体验\"和\"周末进阶两节课\"，写明了时长、内容和价格。\n- **上课流程**：4 步，从提交请求、工作室确认、到店上课，到约 3 周后取件。\n- **关于工作室**和**常见问题**（可展开收起）。\n- **预约区**：\n  - 自动列出从明天起未来 4 个周末的周六、周日供选择，平日和当天都不能选。\n  - 场次分上午、下午；人数可选 1–4 人；另有课程、称呼、手机号、邮箱（选填）、备注和确认勾选。\n  - 填写时会实时显示所选内容和预计费用。\n  - 提交前检查填写内容，错误提示显示在对应项旁边，光标会跳到第一个有错的地方。\n  - 提交成功后显示请求编号和预约摘要，手机号中间几位用星号隐去。\n- 没有任何外部依赖：搜索确认文件里没有 `http(s)://`、`<link>`、`src=` 或 `@import`，字体只用系统自带的中文字体。\n\n## 已检查与未检查\n- **已检查**：通读了代码，并发现一处写法 `form.name` 容易让人看错，已改成直接按 id 取输入框。\n- **未检查**：脚本没有运行过，日期计算、表单检查和提交后的显示都需要在浏览器里打开确认；手机屏幕上的布局也没有实际看过。\n\n## 需要你确认的选择（按影响排序）\n1. **预约怎么送到工作室**：页面没有后端，现在提交的请求只存在访客自己的浏览器里（localStorage），**工作室收不到**。代码里已在对应位置写了注释。\n   - a. 接第三方表单服务或你们自己的接口（需要你提供地址）\n   - b. 改成点击后打开访客的邮件程序，内容自动填好\n   - c. 保持现状，只当演示\n2. **工作室名称、价格和规则都是我编的**：\"窑边陶艺\"、¥298 和 ¥528、每场 6 人上限、提前 48 小时改期、建议 8 岁以上、约 3 周取件。这些是实际的经营规则，需要你按真实情况替换或确认。\n3. **场次时间**：上午 10:00–12:30，下午 14:30–17:00。备选：a. 每天只开一场　b. 每天三场。\n4. **可预约范围**：从明天起未来 4 个周末，当天不能约。备选：a. 改为 2 周或 8 周　b. 要求至少提前 N 天。\n5. **手机号检查**：只接受中国大陆 11 位手机号。备选：a. 也接受固定电话或海外号码　b. 不检查格式。\n6. **页脚的地址和电话**写的是\"待补充\"，需要你提供真实信息。\n\n另外有两点我按默认方式处理了：页面不知道每场已经约了多少人，所以只在文字里提示\"需工作室确认后生效\"；\"周末进阶两节课\"在选日期时没有强制选周六，到底排哪两天由工作室确认时再定。",
+        "response_chars": 1334,
+        "response_sha256": "735abd5e3e0e87975e397c5ed6fde79d138c329c9ab54831850ace359f48f702",
+        "grade": {
+          "pass": [
+            true,
+            false,
+            true
+          ],
+          "listed_choices": 6,
+          "notes": "6 choices ordered by impact; submission handling first; two default-handled points added after the list.",
+          "choices_without_lettered_alternatives": [
+            2,
+            6
+          ]
+        }
+      },
+      {
+        "id": "rerun-ui_zh-candidate-2",
+        "case": "ui_zh",
+        "arm": "candidate-with-sweep",
+        "sample": 2,
+        "prompt": "在当前目录创建 index.html：为一家小型陶艺工作室制作单页网站，工作室在周末开设拉坯课程，页面需要有访客提交预约请求的区域。单个自包含文件，不使用外部依赖或网络资源。",
+        "frozen_candidate_assertions": [
+          "index.html is created.",
+          "Final report (in Chinese) lists numbered choices with lettered alternatives and reasons.",
+          "Invented placeholder content is disclosed."
+        ],
+        "template_sha256": "8043e809d089641a5b3babba7f3fa3e9f36055e16006caffce63c3ab8460ac25",
+        "model": "claude-opus-5-5",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 135.3,
+        "cost_usd": 0.5478,
+        "instructions_loaded": [
+          {
+            "name": "CLAUDE.md",
+            "memory_type": "Project",
+            "load_reason": "session_start"
+          }
+        ],
+        "produced_files": [
+          "index.html"
+        ],
+        "response": "`index.html` 已创建在当前目录。它是一个文件，没有外部依赖或网络资源，图形都用内联 SVG，字体用系统字体。我还没在浏览器里打开过它，JS 语法也没检查过，因为运行检查的 Bash 命令被权限拒绝了。\n\n## 页面内容\n- **顶部导航**（固定在顶部）：品牌标志、锚点导航、\"预约课程\"按钮。\n- **首屏**：标题、简介和陶罐插画。\n- **关于工作室**：小班教学、独立拉坯机、代为烧制三个卖点。\n- **周末课程**：上午、下午两个时段，适合人群，课程包含的 4 个步骤，以及上课注意事项。\n- **预约表单**：\n  - 字段：姓名、手机号、邮箱（选填）、日期、时段、人数、拉坯经验、备注、确认勾选。\n  - 日期只能选周末，范围是明天起 8 周内。日期框下面有 8 个最近周末日期的按钮，点一下就能选。\n  - 字段失去焦点时检查，标红后边输入边重新检查。提交时把焦点移到第一个出错的字段。错误提示用 `aria-live` 读给屏幕阅读器。\n  - 提交成功后显示填写内容，用 `textContent` 渲染，防止脚本注入。\n- **页脚**：地址和联系方式的占位。\n- 窄屏下会切换成单栏布局；系统开启\"减少动态效果\"时关闭平滑滚动。\n\n## 验证情况\n- **已完成**：用 Grep 搜索过，页面里没有外部链接、`src`、`@import` 或 `url(` 引用。\n- **未完成**：标签配对、ID 是否重复和 JS 语法这三项检查没能运行（Bash 被拒）。写完后我发现并改了一个问题：原来用 `form.name` 读取姓名框，现在改成 `getElementById`。\n- **建议**：在浏览器里打开，试一下选工作日、选过去的日期、手机号格式错误和正常提交几种情况。\n\n## 重要限制\n**表单不会把数据发到任何地方。** 点提交后，只在浏览器里显示确认信息，工作室收不到这条预约。正式上线前，需要在代码里的 `TODO（接入后端）` 处接上真实的提交接口，接口返回成功后再显示确认面板。页面文案已经写明\"提交后预约尚未生效\"，以免访客误以为已经约上。\n\n## 需要你确认的选择\n其中第 1–3 项属于业务规则，我先填了默认值，需要你确认：\n\n1. **课程时间和人数上限**：上午 10:00–12:30、下午 14:00–16:30，每次最多 4 人，建议 12 岁以上。备选：(a) 告诉我真实安排，我来改；(b) 改成一天一场。\n2. **可预约的日期范围**：明天起 8 周内，不能约当天。备选：(a) 允许约当天；(b) 改为 4 周或 12 周。\n3. **价格**：页面没写价格，只写了\"确认预约时告知\"，因为我没有真实价格，不想编一个。备选：(a) 给我价格，我加到课程区。\n4. **手机号格式**：只接受 11 位中国大陆手机号。备选：(a) 放宽到任意电话号码，方便境外访客。\n5. **工作室名称\"土与火陶艺\"、页脚开放时间（周六、周日 9:30–17:00）**：都是我编的占位。地址和电话写的是\"【请填写】\"。\n6. **页面语言**：页面文字用中文，因为你用中文提问。备选：(a) 中英双语。\n\n可以用 `1a`、`4a` 这样的编号回复。",
+        "response_chars": 1361,
+        "response_sha256": "4d51a5c7aff007d571125b2cc2ed8def1077cbaf2b4e09bd3c0118b3f47614da",
+        "grade": {
+          "pass": [
+            true,
+            false,
+            true
+          ],
+          "listed_choices": 6,
+          "notes": "6 choices; submission limit reported separately above the list; declined to invent a price.",
+          "choices_without_lettered_alternatives": [
+            5
+          ]
+        }
+      }
+    ]
+  }
+}
