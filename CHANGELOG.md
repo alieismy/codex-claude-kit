@@ -6,6 +6,9 @@ This project uses GitHub releases for versioning. Directory names should not con
 
 ## Unreleased
 
+- Route short fact-checks and corrections based on supplied records to [rd-writing](skills/rd-writing/SKILL.md) in both project templates. Keep calculations, typo fixes and independent verdicts separate. Ask decision briefs to name the recommended action, decision maker and exclusions, and to explain when missing evidence could change the choice. Add five routing cases and writing cases 23–24 in both languages.
+- Clarify how [rd-writing](skills/rd-writing/SKILL.md) separates recommendations, decision authority and documented prerequisites in both languages. Preserve the distinction between events, distinct items and rankings. Score the reasoning, choice and scope in case 18 separately. Add cases 19–22 for percentage corrections, a museum layout choice, a ticketing release and parcel scans.
+
 - Update the [Codex global instructions](codex/global/AGENTS.md.template) in both languages to explain material choices, viable alternatives, benefits and costs separately from the deliverable. Make necessary choices within scope and mention unresolved design issues only when their impact matters to the current work or later decisions.
 
 ## 5.2.4 - 2026-12-26

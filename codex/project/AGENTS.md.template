@@ -43,7 +43,7 @@ Use the narrowest matching workflow and load its Skill when available. Research 
 | Select an architecture or technical approach | `rd-solution` | Recommended solution and decision rationale |
 | Specify implementation-ready behavior | `rd-design` | Interfaces, models, flows, controls, recovery |
 | Establish normative rules | `rd-specification` | Standards, specifications, guidelines, conformance criteria |
-| Explain evidence, established behavior or decisions | `rd-writing` | Article, white paper, report, brief, or engineering documentation |
+| Draft or revise prose explaining evidence, established behavior or decisions | `rd-writing` | Article, white paper, report, brief, or engineering documentation |
 | Independently assess a document, including one submitted as a PR | `rd-doc-review` | Findings and document verdict |
 | Design user interactions or visual structure | `rd-ui-ux` | Journey, screens, states, accessible behavior |
 | Implement a feature or fix | `rd-implement` | Code and developer verification |
@@ -53,6 +53,8 @@ Use the narrowest matching workflow and load its Skill when available. Research 
 | Break down development work only | `rd-dev-plan` | Tasks, dependencies and checks without execution |
 | Investigate a fault or regression | `rd-diagnose` | Reproduction evidence and cause or remaining hypotheses. Fixes require their own scope. |
 | Orchestrate an explicitly requested multi-stage delivery | `rd-delivery` | Stage plan, controlled handoffs, final integration |
+
+For a fact-check written from supplied records or a correction to a factual or numerical claim in a draft, load `rd-writing` before writing, even for one sentence. A calculation, typo fix, search for evidence or independent verdict alone does not call for it.
 
 Use `rd-delivery` only for explicitly requested multi-stage or multi-document orchestration, phase gates or durable cross-session handoff. The request need not name it. Complexity or multiple outputs alone do not qualify.
 

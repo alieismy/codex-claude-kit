@@ -315,6 +315,8 @@ $rd-writing 依据所附已核验的测试报告，为运维负责人写一页�
 
 逐项核对数字和适用范围。简报可以解释用例失败的影响，原因尚未查清时保留不确定性。若关键事实仍有争议，可用 [rd-research](#rd-research) 补证后再定稿。
 
+即使只纠正一句话里的事实或数字，也请提供原文和所依据的记录。[共享项目模板](../codex/project/AGENTS.md.template)将这类修订交给 `rd-writing`。如果只安装了 Skill，需要它处理这类修订时，可以在 Codex 中点名 `$rd-writing`。
+
 编写[研发文档](../skills/rd-writing/references/engineering-documentation.md)时，提供既有行为或决策的依据。例如，请它在 README 中说明请求超时后如何查询状态、何时停止。团队还需要制定重试契约时，使用 [rd-design](#rd-design)。另装了中文技术写作工具时，[按交付物和动作选择入口](#chinese-editing)。
 
 <a id="rd-delivery"></a>

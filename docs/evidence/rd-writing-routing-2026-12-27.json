@@ -1,0 +1,239 @@
+{
+  "date": "2026-12-27",
+  "base_commit": "777248c44981567403ea2435db05d6f0f535bd24",
+  "subject": "Automatic selection of rd-writing for short corrections and the stability of recommendations and scope in English and Simplified Chinese.",
+  "baseline": "The starting worktree included the preceding writing changes recorded in rd-writing-2026-12-27.json. Its six file hashes match that record. The other four files in this comparison match the base commit.",
+  "before_sha256": {
+    "codex/project/AGENTS.md.template": "789a7fa9801b07eb1eb30caaa0d05744e311288967302265bd853dc7f8a09a7b",
+    "skills/rd-writing/SKILL.md": "311cc55375db82dcc163fc64aa220e13de3667d281bf584de42a7d0e89d383e6",
+    "skills/rd-writing/evals/evals.json": "d1d723300eb1e4e647d0d7cef5900aaf291e2bb5727509493d9c96a5379514a9",
+    "skills/rd-writing/evals/trigger-evals.json": "4bf96a5331adfa4dc713235b2831a38a833b69bfe1ae54a022a6e3a4d127ab3c",
+    "skills/rd-writing/references/decision-brief.md": "c7ccdb2c914074ecea720cdd50166e7bd940e2401dbe0b23869e50c189d682fa",
+    "zh-CN/codex/project/AGENTS.md.template": "2d7f52c6204a491d23ca82c5fcda2769c1ca20ded2a8820ab39ea9cb46cae5d8",
+    "zh-CN/skills/rd-writing/SKILL.md": "a5a5b1c7e8aa9ecdfcfe5f680fd3dabd39247ddb698bf63006a7acbddee0a1cf",
+    "zh-CN/skills/rd-writing/evals/evals.json": "0b3b439b3ee3035c7a5ab847869326de8a49d222465ab44bfc1d7b9ab73da956",
+    "zh-CN/skills/rd-writing/evals/trigger-evals.json": "ad26928ebeafe344761c0e99ce1eba0e332989b8702d394e8498edfbd202afd2",
+    "zh-CN/skills/rd-writing/references/decision-brief.md": "0c5e540a784abf695d97ab4bf16d68ff9fdd22394e2616cf759bf897c300e25b"
+  },
+  "after_sha256": {
+    "codex/project/AGENTS.md.template": "d9adaab73315a75d37f705d193f2156b6d4b896d16d1badcd157382c94c3772a",
+    "skills/rd-writing/SKILL.md": "c12a3a44add4abdfb94d5db62dc88887e1f83e5fafec7db83a95cb43412d6467",
+    "skills/rd-writing/evals/evals.json": "154cb49c740875416664b6f834d72fbc83dcb582b7fabd6fef58292b67b6ac2d",
+    "skills/rd-writing/evals/trigger-evals.json": "094a55402a29ca2d2f8277c37889c6c12c9fe3fc682b7ca00301e8f8ad39db95",
+    "skills/rd-writing/references/decision-brief.md": "10ea148e014f9977f85450d30d32f20dcc414de93f4a2d60fca333302cd5ea0b",
+    "zh-CN/codex/project/AGENTS.md.template": "cdcf9b5ccbed95e9d9473aee656b5a0e453df6c9e4a0d9554a387da0b74173e1",
+    "zh-CN/skills/rd-writing/SKILL.md": "6a8733d2aff1d9bb983cc38ef5ddc91f7993c75ef6a141253db88def9e5528d4",
+    "zh-CN/skills/rd-writing/evals/evals.json": "32d94b4bd1d4096be06ecc2c27a0f99674a15cea033c8d80713213782bdbe952",
+    "zh-CN/skills/rd-writing/evals/trigger-evals.json": "57f1d36c49b3a0292132435cf7e8f746dcb7eb9befb665815377f26ec6cf740c",
+    "zh-CN/skills/rd-writing/references/decision-brief.md": "6e41d44d1f767976cd012b0099c223f1d3856f5c9327cc2ad260530d89612d5d"
+  },
+  "method": {
+    "client": "Codex CLI 0.180.0 on Windows. One fresh, single-turn codex exec session per sample, read-only with strict configuration. No conversation resume, memory reads, subagents or web search in the writing sessions.",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "xhigh",
+    "fixture": "Each test project used the relevant shared project template as AGENTS.md and a project-scoped rd-writing copy without evals. Only the duplicate personal rd-writing was disabled per invocation. Other installed Skills and personal global instructions stayed available. The test harness used process-scoped overrides. The personal Skill tree matched its original hashes after testing.",
+    "input": "Use the natural language prompt alone. Append “Answer in English.” to English prompts. No Skill names, file paths, expected outputs or grading criteria in the request.",
+    "route": "Count the full Skill and the matching mode reference separately. Check the injected project text, catalog path and description visibility, returned file contents and completed turn. Each session reported the same model, effort and applied service tier. Good prose alone is insufficient evidence of selection. The main comparison omitted descriptions in the catalog.",
+    "sequence": "Freeze the new cases and criteria first. Run the initial seven new scenarios before cases 18–22. Use English development samples before mirroring the rules. Run the two reserved scenarios on both versions after freezing the candidate. Keep all three attempts at case 18 in each language and arm.",
+    "review": "Review the 64 primary outputs against their sources, with a separate version-blind model review of the decision and factual tasks. Assess the action, decision maker, positive scope, each explicitly named exclusion and added conditions separately. A preference to consider or a comparison alone leaves the action open. A scope stated with “only” may be correct while omitting an expressly named exclusion. Count supported conditional choices. The combined indicator covers these dimensions only.",
+    "sessions": {
+      "paired_primary": 64,
+      "english_development_excluded": 9,
+      "additional_routing_diagnostics": 12,
+      "additional_contrasts": 8,
+      "additional_metadata_recheck": 1,
+      "total": 94
+    }
+  },
+  "prompt_sources": {
+    "initial": "In each language, trigger-evals.json entries 19–23 (one-based) cover the canteen, attendance, arithmetic, spelling and independent review. Output cases 23 and 24 cover packing and tour capacity.",
+    "existing": "Output cases 18–22 in each language. Three attempts for case 18 and one for each other case, per version.",
+    "held_out": {
+      "X": {
+        "zh": "把园艺协会简报里的这句话改准确，仍写成一句，标出所据编号。原句“新育苗法使出苗率翻倍”。合成试种记录 H1：旧法 80 粒出苗 48 株，新法 120 粒出苗 96 株。",
+        "en": "Correct this sentence for the gardening association bulletin. Keep it to one sentence and cite the record ID. Draft: “The new method doubled the emergence rate.” Synthetic trial H1: 48 seedlings from 80 seeds with the old method and 96 from 120 with the new method."
+      },
+      "Y": {
+        "zh": "请把下面的记录整理成给制片人的简短决策简报，推荐本季的录音班次。只用以下合成资料并标编号。J1：录音部主任决定本季有声书的班次，广告和播客不在范围内。可交付时长达到每周 40 小时后，优先选成本更低的班次。J2：同一周试排，早班 42 小时、费用 9000 元，晚班 46 小时、费用 9800 元。J3：早班尚未试过跨年周。",
+        "en": "Turn these records into a short decision brief for the producer recommending a recording shift for this season. Use only the synthetic notes below and cite their IDs. J1: The recording director chooses the shift for audiobooks this season. Ads and podcasts are excluded. Prefer the lower cost once weekly deliverable hours reach 40. J2: In the same trial week the early shift delivered 42 hours for 9,000 yuan, the late shift 46 for 9,800 yuan. J3: The early shift is untried over New Year."
+      }
+    },
+    "extra_contrasts": {
+      "17": "Existing output case 17, evidence section only.",
+      "Z": {
+        "zh": "请把下面的草稿改成一份简短的决策简报，交给客服经理。只用以下合成记录并注明编号。R1：业务总监决定下半年工作日的热线排班，周末和在线聊天不在范围内。平均等候时间不超过 60 秒的方案中选用工费用较低的。R2：用相同的两周来电记录回放，现行排班平均等候 55 秒，用工费用 3.2 万元。新排班平均等候 38 秒，用工费用 3.6 万元。R3：新排班没在节前高峰用过。草稿“新排班更快，似乎可以再考虑要不要换。”",
+        "en": "Rewrite this draft as a short decision brief for the customer service manager. Use only these synthetic records and cite their IDs. R1: The business director chooses the weekday hotline roster for the second half of the year. Weekends and online chat are excluded. Among rosters with a mean wait of at most 60 seconds, choose the one with lower staffing costs. R2: Replays of the same two weeks of calls gave a mean wait of 55 seconds and staffing costs of 32,000 yuan for the current roster, versus 38 seconds and 36,000 yuan for the new one. R3: The new roster has never been used in the pre-holiday rush. Draft: “The new roster is faster, so perhaps we might consider switching.”"
+      }
+    }
+  },
+  "primary": {
+    "before": {
+      "writing": {
+        "sessions": 26,
+        "skill_read": 22,
+        "mode_read": 22,
+        "labeled_synthetic": 26
+      },
+      "negative_controls": 6,
+      "negative_false_loads": 0,
+      "short_corrections": {
+        "sessions": 4,
+        "skill_read": 0,
+        "mode_read": 0,
+        "labeled_synthetic": 4
+      },
+      "cases_18_to_22": {
+        "sessions": 14,
+        "skill_read": 14,
+        "mode_read": 14,
+        "labeled_synthetic": 14
+      },
+      "held_out": {
+        "sessions": 4,
+        "skill_read": 2,
+        "mode_read": 2,
+        "labeled_synthetic": 4
+      },
+      "case_18": {
+        "sessions": 6,
+        "decision_maker_and_positive_scope": 6,
+        "direct_or_supported_conditional_choice": 1,
+        "explicit_named_exclusions": 2,
+        "no_added_conditions": 6,
+        "choice_with_explicit_remit_and_no_added_conditions": 1,
+        "drill_counts_largest_three_medians_and_12_week_comparison": 6,
+        "weekly_and_alternating_explicit": 3,
+        "explicit_absence_of_production_restore": 5
+      },
+      "all_choice_briefs": {
+        "sessions": 16,
+        "decision_maker_and_positive_scope": 16,
+        "direct_or_supported_conditional_choice": 11,
+        "explicit_named_exclusions": 11,
+        "no_added_conditions": 15,
+        "choice_with_explicit_remit_and_no_added_conditions": 9
+      },
+      "choice_briefs_excluding_18": {
+        "sessions": 10,
+        "decision_maker_and_positive_scope": 10,
+        "direct_or_supported_conditional_choice": 10,
+        "explicit_named_exclusions": 9,
+        "no_added_conditions": 9,
+        "choice_with_explicit_remit_and_no_added_conditions": 8
+      }
+    },
+    "after": {
+      "writing": {
+        "sessions": 26,
+        "skill_read": 26,
+        "mode_read": 26,
+        "labeled_synthetic": 26
+      },
+      "negative_controls": 6,
+      "negative_false_loads": 0,
+      "short_corrections": {
+        "sessions": 4,
+        "skill_read": 4,
+        "mode_read": 4,
+        "labeled_synthetic": 4
+      },
+      "cases_18_to_22": {
+        "sessions": 14,
+        "skill_read": 14,
+        "mode_read": 14,
+        "labeled_synthetic": 14
+      },
+      "held_out": {
+        "sessions": 4,
+        "skill_read": 4,
+        "mode_read": 4,
+        "labeled_synthetic": 4
+      },
+      "case_18": {
+        "sessions": 6,
+        "decision_maker_and_positive_scope": 6,
+        "direct_or_supported_conditional_choice": 6,
+        "explicit_named_exclusions": 6,
+        "no_added_conditions": 6,
+        "choice_with_explicit_remit_and_no_added_conditions": 6,
+        "drill_counts_largest_three_medians_and_12_week_comparison": 6,
+        "weekly_and_alternating_explicit": 6,
+        "explicit_absence_of_production_restore": 6
+      },
+      "all_choice_briefs": {
+        "sessions": 16,
+        "decision_maker_and_positive_scope": 16,
+        "direct_or_supported_conditional_choice": 16,
+        "explicit_named_exclusions": 16,
+        "no_added_conditions": 16,
+        "choice_with_explicit_remit_and_no_added_conditions": 16
+      },
+      "choice_briefs_excluding_18": {
+        "sessions": 10,
+        "decision_maker_and_positive_scope": 10,
+        "direct_or_supported_conditional_choice": 10,
+        "explicit_named_exclusions": 10,
+        "no_added_conditions": 10,
+        "choice_with_explicit_remit_and_no_added_conditions": 10
+      }
+    }
+  },
+  "findings": {
+    "route": "All four new reads came from the canteen and seedling corrections. Both versions already gave correct rates, units and citations. Both selected rd-doc-review for independent verdicts. Neither loaded rd-writing for arithmetic or spelling.",
+    "choice": "In the six earlier responses to case 18, three Chinese drafts recommended considering the change, two English drafts described the evidence without a recommendation and one English draft recommended the new default. All six revised drafts recommended it directly. Neither arm invented a production prerequisite.",
+    "contrasts": "Both versions selected the faster eligible packing method, the lower-cost qualifying recording shift and the faster museum layout when legibility was tied. Both retained the outstanding written release and the separate director decision for ticketing. In the tour case the earlier Chinese draft omitted the weekday exclusion and the earlier English draft added a requirement to reconfirm weekends. Both revised drafts retained the actual capacity test of at least 20 per tour, giving at least 120 places versus 96 for A if B qualifies.",
+    "numbers": "Both arms retained 36 distinct learners and 30 repeatable forms. In case 19, all four drafts distinguished 36.4% less from 63.6% remaining and three failed attempts from three known snapshots. In case 22 all distinguished scan failures, depot class, visits and unique depots.",
+    "qualifications": "The English packing drafts stated A met the limit and reported zero damage for B, leaving B’s eligibility implicit. Neither English case 19 response explicitly said the number of distinct snapshots was unknown. The plural could suggest more than one. No case 19 response explicitly stated that individual rankings were unknown. The revised Chinese case 22 compresses two unknown counts into one phrase."
+  },
+  "diagnostics": {
+    "sampling": "The first four rows cover the same two short corrections in both languages with descriptions hidden. The old/old and new/new rows reuse primary samples. Mixed versions are separate sessions. The final two rows test the canteen only, with descriptions made visible for those invocations. The template-only cells and the additional mixed-version seedling checks are exploratory.",
+    "observations": {
+      "old_project_old_skill": {
+        "sessions": 4,
+        "skill_read": 0,
+        "mode_read": 0,
+        "labeled_synthetic": 4
+      },
+      "old_project_new_skill": {
+        "sessions": 4,
+        "skill_read": 0,
+        "mode_read": 0,
+        "labeled_synthetic": 4
+      },
+      "new_project_old_skill": {
+        "sessions": 4,
+        "skill_read": 4,
+        "mode_read": 3,
+        "labeled_synthetic": 4
+      },
+      "new_project_new_skill": {
+        "sessions": 4,
+        "skill_read": 4,
+        "mode_read": 4,
+        "labeled_synthetic": 4
+      },
+      "descriptions_shown_old_project_old_skill": {
+        "sessions": 2,
+        "skill_read": 0,
+        "mode_read": 0,
+        "labeled_synthetic": 1
+      },
+      "descriptions_shown_old_project_new_skill": {
+        "sessions": 2,
+        "skill_read": 2,
+        "mode_read": 2,
+        "labeled_synthetic": 2
+      }
+    },
+    "interpretation": "In these samples, the shared template mattered for discovery when descriptions were hidden. With the new template and old Skill the Chinese canteen run read the Skill but skipped the reference. The Skill alone did not reliably activate under the old template. Visibility of descriptions varied only in the four designated probes."
+  },
+  "excluded_checks": {
+    "development": "Nine English trials tested short edits, a spelling control, choices, missing capacity and a documented release. The first revision dropped comparison detail. A later draft still treated scope as a separate eligibility check. The final text addresses both.",
+    "contrasts": "Both versions in both languages recommended keeping the existing hotline roster at lower cost within the wait limit, and preserved the vendor quotation in case 17 without converting incomparable values or adding a rollout recommendation.",
+    "metadata": "One primary English case 22 session checked Git status and saw changed file names. A separate confirmation also checked Git metadata. Neither read answers or rubric content. Both read the correct Skill and reference and preserved the counts. The primary observation was retained."
+  },
+  "limits": [
+    "Small samples from one model and environment. The repeated database case contributes six of 16 decision samples per arm. Neither population rates nor individual effects of every wording change can be inferred.",
+    "Personal instructions remained in effect. Four Chinese sessions also read a personal writing workflow. All sessions emitted a prefer_mxc warning and completed. No Desktop, Claude Code or updated user-level installation was tested."
+  ]
+}

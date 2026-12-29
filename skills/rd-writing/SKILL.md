@@ -3,9 +3,12 @@ name: rd-writing
 description: >-
   Draft or substantively revise source-backed technical articles, white papers, research or
   fact-check reports, decision briefs and other professional explanations.
+  This includes a short fact-check from supplied records or correcting what a draft claims
+  about a fact or figure, even in one sentence.
   Use for engineering documentation based on established behavior or decisions,
   including READMEs, API and operations guides, and architecture notes.
-  Exclude evidence collection alone, wording checks alone and prose polishing of a verified final article.
+  Exclude standalone calculations, evidence collection alone, proofreading, wording checks
+  and prose polishing of a verified final article.
   Route PRDs, architecture selection, contract or standards definition, detailed
   design, active diagnosis and independent review to their owning workflows.
 ---
@@ -29,7 +32,7 @@ Choose by what the reader needs to do. Read the relevant reference for each requ
 | Mode | Target | Reference |
 |------|--------|-----------|
 | Technical article | technical article, explanatory article, technical white paper | [technical-article.md](references/technical-article.md) |
-| Evidence report | research synthesis, fact-check report, evidence review | [evidence-report.md](references/evidence-report.md) |
+| Evidence report | research synthesis, fact-check, evidence review or a standalone correction of a factual or numerical claim | [evidence-report.md](references/evidence-report.md) |
 | Decision brief | decision memo, position paper, executive technical brief | [decision-brief.md](references/decision-brief.md) |
 | Engineering documentation | README, API or operations guide, release notes, incident record, explanation of an existing decision or standard | [engineering-documentation.md](references/engineering-documentation.md) |
 
@@ -82,6 +85,7 @@ Choose by what the reader needs to do. Read the relevant reference for each requ
 - Keep each limit beside the claim or action it governs and state it once in continuous prose. Read each standalone excerpt, table row or troubleshooting entry without its shared heading or preamble. Retain the scope, version, source status and warnings needed to interpret or act on that fragment alone. Include a limit you inferred yourself only if it would change the reader's decision
 - Match the actor, action, object, environment and stage to the source. Use first person only for work the author's own notes describe, not for a result they merely comment on. If the operator is unknown and responsibility matters, say what changed without naming one. Permission for one role or action neither extends to others nor excludes them. Keep readiness, permission, approval, execution and verified results distinct. A design goal is not a verified outcome
 - Trace every number to this assignment's sources or recompute it from them, with matching units and denominators. State whether it is a final value or a change, in percentage points or relative terms. Prefer endpoints or an explicit `final / baseline` ratio. Never infer a missing baseline, calculate a multiple or relative change from zero, or match items across totals from different stages
+- Check what each number counts. Multiple events can involve the same person or item. Keep documented counts of distinct items and their rankings. Never infer either from an event total or a category label
 - Flag ambiguous multiples such as “times less” separately from missing or incomparable data. Keep quotations verbatim and assess them outside the quotation. When limited to wording edits, flag doubts below the draft without recalculating
 - Keep the source's wording about missing evidence. “Not recorded”, “never measured” and “measured zero” are different claims. A missing record leaves the event open
 - Keep the direction and strength of each condition. “Only if” states a prerequisite, which alone does not establish permission. “If” does not rule out other triggers. Preserve permission versus obligation, exceptions and equality at the threshold
