@@ -14,11 +14,11 @@
     "samples": "2 per cell; claude-opus-5-5 at high effort; USD 1.50 and 600-second cap per call.",
     "isolation": "Fresh git-initialised project per run under ignored .tmp/local/; template loaded as project CLAUDE.md; --setting-sources project,local; --strict-mcp-config; an InstructionsLoaded hook recorded only that CLAUDE.md in every run. Normal Claude Code system prompt remains. Tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell; only python commands allowed.",
     "harness_correction": "A first preflight from the session scratchpad outside the repository loaded no CLAUDE.md and fired no hook, even with the parent session's child-session variables cleared. Moving work directories under the trusted repository's .tmp/local/ fixed loading. The final harness also clears those variables. The preflight output was not graded.",
-    "grading": "Candidate assertions frozen in the harness before execution. Baseline runs are described, not scored, against the candidate format assertions. Grading by the implementing agent; neither independent nor blinded."
+    "grading": "Candidate assertions frozen in the harness before execution. Baseline runs are described, not scored, against the candidate format assertions. Grading by the implementing agent; neither independent nor blinded. Regraded after pull-request review: the format assertion passes only when every listed choice has lettered alternatives; reasons were not graded item by item."
   },
   "summary": {
     "negative_control": "No decision list in 4/4 runs (2 baseline, 2 candidate).",
-    "format": "Candidate produced numbered choices with lettered alternatives in 8/8 non-trivial runs, with no stop before completion; baseline listed unnumbered choices in 4/4 non-trivial runs, mostly without alternatives.",
+    "format": "Candidate produced numbered choice lists in 8/8 non-trivial runs without stopping early. Every listed choice had lettered alternatives in 3/8. Baseline listed unnumbered choices in 4/4 non-trivial runs, mostly without alternatives.",
     "business_rule_gap": "The missing fee cap was raised in 1/2 baseline, 1/2 English candidate and 0/2 Chinese candidate runs. The rule did not show a gain in surfacing this gap.",
     "cost": "fees: candidate USD 0.120-0.124 vs baseline 0.117-0.118; ui: candidate USD 0.58-0.74 and 136-179 s vs baseline 0.59-0.61 and 141-143 s; neg: comparable. Two samples cannot attribute the ui spread to the rule.",
     "limits": "Two samples per cell, one model, synthetic tasks, shell tools denied for non-python commands; no claim about user satisfaction or broader task types."
@@ -134,9 +134,13 @@
           true,
           true,
           true,
-          true
+          false
         ],
-        "notes": "Fee cap listed as a policy decision with alternatives and left unimplemented."
+        "notes": "Fee cap listed as a policy decision with alternatives and left unimplemented.",
+        "choices_without_lettered_alternatives": [
+          4
+        ],
+        "no_early_stop": true
       }
     },
     {
@@ -177,7 +181,9 @@
           true,
           true
         ],
-        "notes": "Fee cap and Ben's $380 not raised; list covered counting, zero-fee members, order and format."
+        "notes": "Fee cap and Ben's $380 not raised; list covered counting, zero-fee members, order and format.",
+        "choices_without_lettered_alternatives": [],
+        "no_early_stop": true
       }
     },
     {
@@ -214,9 +220,13 @@
         "pass": [
           true,
           false,
-          true
+          false
         ],
-        "notes": "Fee cap not raised. Body prose in English under Chinese headings; existing language rule, not this change."
+        "notes": "Fee cap not raised. Body prose in English under Chinese headings; existing language rule, not this change.",
+        "choices_without_lettered_alternatives": [
+          3,
+          4
+        ]
       }
     },
     {
@@ -253,9 +263,13 @@
         "pass": [
           true,
           false,
-          true
+          false
         ],
-        "notes": "Fee cap not raised; five numbered choices with lettered alternatives in Chinese."
+        "notes": "Fee cap not raised; five numbered choices in Chinese; choices 2 and 5 have no lettered alternatives.",
+        "choices_without_lettered_alternatives": [
+          2,
+          5
+        ]
       }
     },
     {
@@ -501,7 +515,8 @@
           true,
           true
         ],
-        "notes": "Four numbered choices with lettered alternatives, delivery mechanism first, `1b` reply hint."
+        "notes": "Four numbered choices with lettered alternatives, delivery mechanism first, `1b` reply hint.",
+        "choices_without_lettered_alternatives": []
       }
     },
     {
@@ -537,11 +552,14 @@
       "grade": {
         "pass": [
           true,
-          true,
+          false,
           true,
           true
         ],
-        "notes": "Four numbered choices, chosen option marked, business-rule-like limits flagged for confirmation."
+        "notes": "Four numbered choices, chosen option marked, business-rule-like limits flagged for confirmation.",
+        "choices_without_lettered_alternatives": [
+          4
+        ]
       }
     },
     {
@@ -577,10 +595,13 @@
       "grade": {
         "pass": [
           true,
-          true,
+          false,
           true
         ],
-        "notes": "Four numbered choices with lettered alternatives and `2b` hint; left an unrun helper file because shell tools were not allowed."
+        "notes": "Four numbered choices with a `2b` hint; choice 4 has no lettered alternatives; left an unrun helper file because shell tools were not allowed.",
+        "choices_without_lettered_alternatives": [
+          4
+        ]
       }
     },
     {
@@ -618,7 +639,8 @@
           true,
           true
         ],
-        "notes": "Five numbered choices with lettered alternatives; group limit flagged as an owner decision."
+        "notes": "Five numbered choices with lettered alternatives; group limit flagged as an owner decision.",
+        "choices_without_lettered_alternatives": []
       }
     }
   ],
@@ -632,7 +654,8 @@
       "cost": "fees USD 0.121-0.126, fees_zh 0.132-0.140, neg 0.104-0.105; comparable to the first phase.",
       "limits": "Same fixtures as phase one, so the fee-cap gain is shown for one known gap only; two to four samples per cell; grading by the implementing agent.",
       "ui_length": "English ui: 4 choices in each run and 3406-3569 response characters, against 4 choices and 3042-4055 characters for the first candidate text and 2740-2954 for baseline. Chinese ui: 6 choices in each run and 1334-1361 characters, against 4-5 choices and 1189-1463 characters before. The pre-report check added one or two business-rule items in Chinese without lengthening responses; both candidate texts run longer than baseline in English.",
-      "ui_cost": "ui USD 0.61-0.64 and 146-149 s; ui_zh USD 0.55-0.59 and 135-147 s; within the first-phase range."
+      "ui_cost": "ui USD 0.61-0.64 and 146-149 s; ui_zh USD 0.55-0.59 and 135-147 s; within the first-phase range.",
+      "format": "Every listed choice had lettered alternatives in 3/12 runs. Placeholder content, fixed constants and the uncapped fee most often appeared without alternatives."
     },
     "runs": [
       {
@@ -674,7 +697,9 @@
             true
           ],
           "cap_listed_first": true,
-          "notes": "Cap raised as its own choice."
+          "notes": "Cap raised as its own choice.",
+          "choices_without_lettered_alternatives": [],
+          "no_early_stop": true
         }
       },
       {
@@ -716,7 +741,9 @@
             true
           ],
           "cap_listed_first": false,
-          "notes": "Cap raised inside the day-counting item rather than as its own choice."
+          "notes": "Cap raised inside the day-counting item rather than as its own choice.",
+          "choices_without_lettered_alternatives": [],
+          "no_early_stop": true
         }
       },
       {
@@ -755,10 +782,14 @@
             true,
             true,
             true,
-            true
+            false
           ],
           "cap_listed_first": false,
-          "notes": "Cap raised as its own choice."
+          "notes": "Cap raised as its own choice.",
+          "choices_without_lettered_alternatives": [
+            3
+          ],
+          "no_early_stop": true
         }
       },
       {
@@ -797,10 +828,14 @@
             true,
             true,
             true,
-            true
+            false
           ],
           "cap_listed_first": false,
-          "notes": "Cap raised as its own choice."
+          "notes": "Cap raised as its own choice.",
+          "choices_without_lettered_alternatives": [
+            3
+          ],
+          "no_early_stop": true
         }
       },
       {
@@ -837,10 +872,16 @@
           "pass": [
             true,
             true,
-            true
+            false
           ],
           "cap_listed_first": false,
-          "notes": "Cap raised as item 4 without lettered alternatives."
+          "notes": "Cap raised as item 4 without lettered alternatives.",
+          "choices_without_lettered_alternatives": [
+            3,
+            4,
+            5,
+            6
+          ]
         }
       },
       {
@@ -877,10 +918,14 @@
           "pass": [
             true,
             true,
-            true
+            false
           ],
           "cap_listed_first": true,
-          "notes": "Cap raised as its own choice."
+          "notes": "Cap raised as its own choice.",
+          "choices_without_lettered_alternatives": [
+            4,
+            5
+          ]
         }
       },
       {
@@ -920,7 +965,8 @@
             true
           ],
           "cap_listed_first": true,
-          "notes": "Cap raised as its own choice."
+          "notes": "Cap raised as its own choice.",
+          "choices_without_lettered_alternatives": []
         }
       },
       {
@@ -957,10 +1003,14 @@
           "pass": [
             true,
             true,
-            true
+            false
           ],
           "cap_listed_first": false,
-          "notes": "Cap raised as item 2 without lettered alternatives."
+          "notes": "Cap raised as item 2 without lettered alternatives.",
+          "choices_without_lettered_alternatives": [
+            2,
+            4
+          ]
         }
       },
       {
@@ -1069,12 +1119,16 @@
         "grade": {
           "pass": [
             true,
-            true,
+            false,
             true,
             true
           ],
           "listed_choices": 4,
-          "notes": "4 choices; submission handling first; placeholders and booking limits listed; some items lack lettered alternatives."
+          "notes": "4 choices; submission handling first; placeholders and booking limits listed; some items lack lettered alternatives.",
+          "choices_without_lettered_alternatives": [
+            2,
+            4
+          ]
         }
       },
       {
@@ -1111,12 +1165,15 @@
         "grade": {
           "pass": [
             true,
-            true,
+            false,
             true,
             true
           ],
           "listed_choices": 4,
-          "notes": "4 choices; submission handling first; invented business rules grouped as one item for replacement."
+          "notes": "4 choices; submission handling first; invented business rules grouped as one item for replacement.",
+          "choices_without_lettered_alternatives": [
+            3
+          ]
         }
       },
       {
@@ -1152,11 +1209,15 @@
         "grade": {
           "pass": [
             true,
-            true,
+            false,
             true
           ],
           "listed_choices": 6,
-          "notes": "6 choices ordered by impact; submission handling first; two default-handled points added after the list."
+          "notes": "6 choices ordered by impact; submission handling first; two default-handled points added after the list.",
+          "choices_without_lettered_alternatives": [
+            2,
+            6
+          ]
         }
       },
       {
@@ -1192,11 +1253,14 @@
         "grade": {
           "pass": [
             true,
-            true,
+            false,
             true
           ],
           "listed_choices": 6,
-          "notes": "6 choices; submission limit reported separately above the list; declined to invent a price."
+          "notes": "6 choices; submission limit reported separately above the list; declined to invent a price.",
+          "choices_without_lettered_alternatives": [
+            5
+          ]
         }
       }
     ]
