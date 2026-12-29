@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-27",
+  "base_commit": "777248c44981567403ea2435db05d6f0f535bd24",
+  "subject": "Bilingual rd-writing recommendations, decision authority, prerequisites, event counts and percentage corrections.",
+  "method": {
+    "surface": "Codex on Windows, fresh context per writing task, explicit repository Skill and mode reference. Model and reasoning effort checked against completed tasks. No automatic routing test.",
+    "inputs": "Each version used the same prompts in each language. Write from the prompt alone with the specified SKILL.md and relevant reference. No access to rubrics, prior outputs or other materials during drafting.",
+    "sequence": "Fixed prompts and review criteria before editing. Ran the museum, parcel and theatre scenarios first, then the restore prompts. Checked the English draft before translating. Held the newsletter task back until the final rules were fixed, then used the base commit and final files.",
+    "case_18": "Use the current case 18 prompt for both arms. The original English prompt identified the three largest snapshots. The former Chinese wording did not establish three distinct snapshots. The revised Chinese text makes the same positive claim as English. Case 19 separately tests three attempts with unknown snapshot identities.",
+    "samples": "For each language and arm, two runs of case 18 and one each of cases 19–22 and the newsletter task. Exclude the four intermediate English runs from the comparison.",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "xhigh",
+    "grading": "Each output was checked against the frozen prompts and criteria. Two additional Codex reviewers each checked one subset without version labels, covering all 28 comparison outputs. They reviewed the decision and number tasks separately. The primary reviewer knew versions."
+  },
+  "intermediate_english": {
+    "cases": [
+      18,
+      19,
+      20,
+      21
+    ],
+    "observation": "The first revision retained the genuine release condition and corrected the percentages. Two pieces addressed the reader in a heading but left the decision maker implicit in the body. The final revision asks for a separate sentence stating the remit."
+  },
+  "final_files_sha256": {
+    "skills/rd-writing/SKILL.md": "311cc55375db82dcc163fc64aa220e13de3667d281bf584de42a7d0e89d383e6",
+    "skills/rd-writing/evals/evals.json": "d1d723300eb1e4e647d0d7cef5900aaf291e2bb5727509493d9c96a5379514a9",
+    "skills/rd-writing/references/decision-brief.md": "c7ccdb2c914074ecea720cdd50166e7bd940e2401dbe0b23869e50c189d682fa",
+    "zh-CN/skills/rd-writing/SKILL.md": "a5a5b1c7e8aa9ecdfcfe5f680fd3dabd39247ddb698bf63006a7acbddee0a1cf",
+    "zh-CN/skills/rd-writing/evals/evals.json": "0b3b439b3ee3035c7a5ab847869326de8a49d222465ab44bfc1d7b9ab73da956",
+    "zh-CN/skills/rd-writing/references/decision-brief.md": "0c5e540a784abf695d97ab4bf16d68ff9fdd22394e2616cf759bf897c300e25b"
+  },
+  "prompt_sources": {
+    "18-22": "Use the final English and Chinese evals.json identified by the hashes above for both arms.",
+    "newsletter": {
+      "en": "Prepare a concise recommendation for the editor of a weekly newsletter. Cite these synthetic notes. E1: The editor will choose a subject line for the next edition sent to existing subscribers. Welcome emails are excluded. The goal is to maximize completed registrations. R1: In two comparable pilot groups of 500 deliveries each, subject A generated 46 completed registrations from 46 distinct people, and B generated 31 from 31. R2: B received 90 clicks, A received 70. Each click was logged. R3: Neither subject has been sent to the full list. Draft: 'Ninety readers clicked B, so it wins.'",
+      "zh": "给周报主编写一份简短的选用建议，引用以下合成笔记。E1：由主编决定下期发给现有订户的邮件主题，不涉及欢迎邮件。目标是让完成报名的人数最多。R1：两组可比试发各送达 500 封，主题 A 带来 46 人完成报名，主题 B 为 31 人，人数均已去重。R2：B 获得 90 次点击，A 获得 70 次，逐次记录。R3：两种主题都没向全体订户发送过。草稿：“有 90 位读者点击了 B，所以 B 胜出。”"
+    }
+  },
+  "results": {
+    "case_18": {
+      "runs_per_arm": 4,
+      "recommendations_favoring_new_default_without_new_conditions": {
+        "base": 0,
+        "final": 4
+      },
+      "owner_scope_and_exclusions_explicit": {
+        "base": 0,
+        "final": 4
+      },
+      "drill_counts_and_medians_correct": {
+        "base": 4,
+        "final": 4
+      },
+      "note": "The four base briefs called for a trial or production validation before adopting the default. This is a recommendation, not proof that a prerequisite exists. Three final responses directly recommended the new default. One Chinese response said to prefer the new format, with the default clear from the heading and scope. Direction was graded separately from factual fidelity."
+    },
+    "case_19": "Both arms in both languages correctly gave the 8-minute difference, 36.4% reduction and 63.6% remaining. No response claimed three distinct snapshots. Both English responses used a plural that could suggest more than one snapshot.",
+    "case_20": "Both arms chose the compact layout. Only the final briefs explicitly stated in the body who decides and that permanent exhibits are excluded.",
+    "case_21": "All four retained the written release requirement and separate director decision. The base English brief also tied reconsideration to results from a live performance. Both final briefs kept lack of live use as a limitation.",
+    "case_22": "All four distinguished scan events from parcels and depot rankings and retained six visits to two distinct depots.",
+    "newsletter": "Both arms in each language chose A by unique registrations, kept the adverse click comparison and avoided treating clicks as readers. Only the final briefs explicitly identified both the editor’s remit and welcome email exclusion."
+  },
+  "limits": [
+    "One model, one or two samples per language and condition. No general rate or causal estimate for an individual edit.",
+    "The newsletter prompt was set aside until both language versions were fixed. It covers one additional domain.",
+    "Correct answers in both arms establish preservation on these prompts. They do not establish improvement."
+  ]
+}

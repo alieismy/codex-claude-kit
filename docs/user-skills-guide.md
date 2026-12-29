@@ -324,6 +324,8 @@ check and the decision still needed. Do not announce a launch. Return the draft 
 
 Check the numbers and their scope against the report. A decision brief can explain the effect of a failed case without asserting a cause. For a disputed factual premise, use [rd-research](#rd-research) before finalizing the argument.
 
+For a correction as short as one sentence, give the original wording and the records that support the change. The [shared project template](../codex/project/AGENTS.md.template) directs these edits to `rd-writing`. If you installed just the Skill, name `$rd-writing` in Codex when you need it to handle the edit.
+
 For [engineering documentation](../skills/rd-writing/references/engineering-documentation.md), supply the existing behavior or decision. For example, ask for a README entry that explains how to check a timed-out request and when to stop. If the team still needs to define the retry contract, use [rd-design](#rd-design). If you also use a Chinese technical editor, [choose by deliverable and action](#chinese-editing).
 
 <a id="rd-delivery"></a>

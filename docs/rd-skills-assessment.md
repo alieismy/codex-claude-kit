@@ -34,7 +34,7 @@ The suite contains fifteen independently usable specialists and one explicit orc
 ## Ownership criteria
 
 - `rd-delivery` coordinates artifacts, dependencies, gates and handoffs only on explicit request. Each specialist owns its stage outputs.
-- `rd-writing` explains an adopted design or standard. Route new technical choices to `rd-solution`, implementation contracts to `rd-design` and normative clauses to `rd-specification`. `rd-research` supplies evidence and `rd-doc-review` assesses documents. Keep reviewer recommendations separate from stakeholder approvals.
+- `rd-writing` explains an adopted design or standard. Route new technical choices to `rd-solution`, implementation contracts to `rd-design` and normative clauses to `rd-specification`. Use `rd-research` to establish evidence, `rd-writing` to write a fact-check or correct a claim using that evidence, and `rd-doc-review` for an independent verdict. Keep reviewer recommendations separate from stakeholder approvals.
 - This table covers the kit's own workflows. For wording-only edits or a separate Chinese technical writing Skill, see the [optional writing split](user-skills-guide.md#chinese-editing).
 - Open-source and AI-tool research, infrastructure/configuration research, and fact-checking share the same evidence contract. They are modes under `rd-research`, with focused references loaded on demand, rather than three competing top-level Skills.
 - Research-report and article review are modes under `rd-doc-review` because they share findings, severity, remediation, and verdict mechanics.
@@ -127,9 +127,11 @@ The [bounded Codex pilot](agent-skills-pilot.md) ran six Chinese cases against e
 
 ## Implemented Quality Controls
 
-- Each language has 16 Skills with 198 trigger cases and 122 output cases. These counts describe evaluation definitions. Dated counts below retain their historical scope.
+- Each language has 16 Skills with 203 trigger cases and 128 output cases. These counts describe evaluation definitions. Dated counts below retain their historical scope.
 - The [2026-12-18 writing check](evidence/rd-writing-2026-12-18.json) summarizes results for cases 6–17 and classification of the 18 trigger prompts per language. Cases 12–17 pair direct findings with genuine uncertainty, repeated warnings with redundant prose, and valid ratios with comparisons that cannot be calculated. The record distinguishes initial tests, revisions and reruns. Native Skill selection was not tested.
 - The [2026-12-22 follow-up](evidence/rd-writing-2026-12-22.json) compares the consolidated editing rules with the preceding version on four new prompts and the existing cases, using Claude Opus 5.6. It found no added factual or authorization errors and fewer off-draft notes about routine edits. Case 18 covers a percentage that could be read as either the reduction or what remains.
+- The [2026-12-27 Codex check](evidence/rd-writing-2026-12-27.json) compared 14 pairs of English and Chinese drafts across five cases and a separate newsletter task. Case 18 scores the recommendation, evidence and authority separately. Case 19 requires both percentages. Cases 20–22 cover a choice, a required release and the difference between events and distinct items.
+- The [2026-12-27 routing and writing comparison](evidence/rd-writing-routing-2026-12-27.json) used 32 pairs of fresh Codex CLI sessions without naming a Skill. With the project template and Skill updated together, 26 of 26 writing sessions read the Skill and the relevant reference, up from 22. Neither version triggered on the six controls. In case 18, direct recommendations rose from one of six to six of six. Updating the Skill alone missed both short corrections in both languages when the catalog omitted descriptions.
 - At least eight positive/near-miss trigger cases per Skill, with at least three cases on each side; the 2026-08-31 canonical English and Chinese roots each contain 76 cases
 - At least three output-quality evals per Skill; after integrating the released v1.7.4 design eval, the 2026-09-17 canonical English and Chinese roots each contain 42 cases: 36 from v1.7.4 plus six fixture-backed adoption cases. The earlier pilot baseline contained 41 including those six.
 - Focused `references/` for specialist modes such as discovery, design, testing and review
