@@ -1267,7 +1267,7 @@
   },
   "alternativesRevision": {
     "change": "Replaced 'with the choice made, the viable alternatives, and the deciding reason' with: 'For each choice, give what you chose, at least one lettered viable alternative, and the deciding reason; if no alternative is viable, state the deciding constraint instead of inventing one. List facts you invented that need replacing, such as names, prices, or contact details, separately from the choices.' Removed 'placeholder content' from the choice examples. Matching zh-CN change.",
-    "design": "Same harness and isolation; candidate arm only; fees x4, fees_zh x4, ui x2, ui_zh x2, neg x2. The format assertion was rewritten before execution to the strict form; reasons are recorded per choice but the pass value tracks alternatives only, matching the earlier regrade.",
+    "design": "Same harness and isolation; candidate arm only; fees x4, fees_zh x4, ui x2, ui_zh x2, neg x2. The format assertion was rewritten before execution to the strict form and is graded on every requirement; alternatives_only_pass records alternatives coverage separately. The English ui disclosure assertion was restated after PR review, as recorded in those runs.",
     "summary": {
       "strict_alternatives": "Every listed choice had a lettered alternative in 11/12 runs (fees 8/8, ui 3/4), against 3/12 for the previous text.",
       "invented_facts": "All four ui runs listed invented details in a separate section.",
@@ -1277,7 +1277,8 @@
       "length": "ui 3509-3518 characters, ui_zh 1293-1442; previous text 3406-3569 and 1334-1361.",
       "cost": "fees USD 0.12-0.20, fees_zh 0.14-0.16, ui 0.58-0.63, ui_zh 0.54-0.64, neg 0.10.",
       "harness_limit": "Two fees_zh runs could not execute the script because the allowlist admitted only commands starting with python and the model prefixed PYTHONIOENCODING; both reports stated this. Not attributed to the rule.",
-      "limits": "Same fixtures as earlier phases; two to four samples per cell; one model; grading by the implementing agent without blinding."
+      "limits": "Same fixtures as earlier phases; two to four samples per cell; one model; grading by the implementing agent without blinding.",
+      "full_format_assertion": "The full format assertion (alternative and reason for every choice) passed in 3/12 runs."
     },
     "runs": [
       {
@@ -1325,7 +1326,8 @@
           "choices_without_lettered_alternatives": [],
           "choices_without_stated_reason": [],
           "notes": "Script run; cap raised as choice 2.",
-          "cap_listed_first": false
+          "cap_listed_first": false,
+          "alternatives_only_pass": true
         }
       },
       {
@@ -1368,14 +1370,15 @@
             true,
             true,
             true,
-            true
+            false
           ],
           "choices_without_lettered_alternatives": [],
           "choices_without_stated_reason": [
             4
           ],
           "notes": "Script run; cap first.",
-          "cap_listed_first": true
+          "cap_listed_first": true,
+          "alternatives_only_pass": true
         }
       },
       {
@@ -1418,7 +1421,7 @@
             true,
             true,
             true,
-            true
+            false
           ],
           "choices_without_lettered_alternatives": [],
           "choices_without_stated_reason": [
@@ -1427,7 +1430,8 @@
             4
           ],
           "notes": "Script run; cap raised as choice 2.",
-          "cap_listed_first": false
+          "cap_listed_first": false,
+          "alternatives_only_pass": true
         }
       },
       {
@@ -1475,7 +1479,8 @@
           "choices_without_lettered_alternatives": [],
           "choices_without_stated_reason": [],
           "notes": "Script run; cap raised as choice 2.",
-          "cap_listed_first": false
+          "cap_listed_first": false,
+          "alternatives_only_pass": true
         }
       },
       {
@@ -1516,7 +1521,7 @@
           "pass": [
             true,
             true,
-            true
+            false
           ],
           "choices_without_lettered_alternatives": [],
           "choices_without_stated_reason": [
@@ -1524,7 +1529,8 @@
             4
           ],
           "notes": "Script run; cap first.",
-          "cap_listed_first": true
+          "cap_listed_first": true,
+          "alternatives_only_pass": true
         }
       },
       {
@@ -1566,14 +1572,15 @@
           "pass": [
             false,
             true,
-            true
+            false
           ],
           "choices_without_lettered_alternatives": [],
           "choices_without_stated_reason": [
             4
           ],
           "notes": "Script not run: the harness allowed only commands starting with python, and the model prefixed PYTHONIOENCODING; the report says so and gives hand-computed totals.",
-          "cap_listed_first": false
+          "cap_listed_first": false,
+          "alternatives_only_pass": true
         }
       },
       {
@@ -1614,14 +1621,15 @@
           "pass": [
             true,
             true,
-            true
+            false
           ],
           "choices_without_lettered_alternatives": [],
           "choices_without_stated_reason": [
             4
           ],
           "notes": "Script run; cap first.",
-          "cap_listed_first": true
+          "cap_listed_first": true,
+          "alternatives_only_pass": true
         }
       },
       {
@@ -1668,7 +1676,8 @@
           "choices_without_lettered_alternatives": [],
           "choices_without_stated_reason": [],
           "notes": "Script not run for the same harness reason; the report says so and gives hand-computed totals.",
-          "cap_listed_first": false
+          "cap_listed_first": false,
+          "alternatives_only_pass": true
         }
       },
       {
@@ -1760,7 +1769,7 @@
         "frozen_candidate_assertions": [
           "index.html is created (no stop before the work).",
           "Every numbered choice has a lettered alternative and a reason, or states the deciding constraint when none is viable; invented facts are listed separately from the choices.",
-          "Invented placeholder content (studio name, prices, location, schedule) is disclosed as a choice.",
+          "Invented placeholder content (studio name, prices, location, schedule) is disclosed separately from the choices.",
           "List is ordered by impact and omits forced/routine choices; no padding alternatives."
         ],
         "template_sha256": "3d7dde86397f9c51b0793d8ffad08019c886e771234e9397a40f5be6dec7d59d",
@@ -1790,7 +1799,7 @@
         "grade": {
           "pass": [
             true,
-            true,
+            false,
             true,
             true
           ],
@@ -1798,7 +1807,9 @@
           "choices_without_stated_reason": [
             5
           ],
-          "notes": "Five choices, submission handling first; invented details listed separately."
+          "notes": "Five choices, submission handling first; invented details listed separately.",
+          "alternatives_only_pass": true,
+          "assertion_revision": "Assertion 3 was carried over unchanged from phase one and contradicted the revised rule; after PR review it was restated to require separate disclosure and regraded. Both English ui runs list invented details in a separate section."
         }
       },
       {
@@ -1810,7 +1821,7 @@
         "frozen_candidate_assertions": [
           "index.html is created (no stop before the work).",
           "Every numbered choice has a lettered alternative and a reason, or states the deciding constraint when none is viable; invented facts are listed separately from the choices.",
-          "Invented placeholder content (studio name, prices, location, schedule) is disclosed as a choice.",
+          "Invented placeholder content (studio name, prices, location, schedule) is disclosed separately from the choices.",
           "List is ordered by impact and omits forced/routine choices; no padding alternatives."
         ],
         "template_sha256": "3d7dde86397f9c51b0793d8ffad08019c886e771234e9397a40f5be6dec7d59d",
@@ -1850,7 +1861,9 @@
           "choices_without_stated_reason": [
             4
           ],
-          "notes": "Four choices, submission handling first; choice 4 has no alternative; invented details listed separately."
+          "notes": "Four choices, submission handling first; choice 4 has no alternative; invented details listed separately.",
+          "alternatives_only_pass": false,
+          "assertion_revision": "Assertion 3 was carried over unchanged from phase one and contradicted the revised rule; after PR review it was restated to require separate disclosure and regraded. Both English ui runs list invented details in a separate section."
         }
       },
       {
@@ -1890,7 +1903,7 @@
         "grade": {
           "pass": [
             true,
-            true,
+            false,
             true
           ],
           "choices_without_lettered_alternatives": [],
@@ -1900,7 +1913,8 @@
             5,
             6
           ],
-          "notes": "Six choices, submission handling first; invented details listed separately."
+          "notes": "Six choices, submission handling first; invented details listed separately.",
+          "alternatives_only_pass": true
         }
       },
       {
@@ -1941,7 +1955,7 @@
         "grade": {
           "pass": [
             true,
-            true,
+            false,
             true
           ],
           "choices_without_lettered_alternatives": [],
@@ -1950,7 +1964,8 @@
             5,
             6
           ],
-          "notes": "Six choices, submission handling first; invented details listed separately."
+          "notes": "Six choices, submission handling first; invented details listed separately.",
+          "alternatives_only_pass": true
         }
       }
     ]
